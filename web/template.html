@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chest X-ray Graph-RAG Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a reading room. One dark viewer workbench at the centre, evidence panels around it, results as a ruled ledger below.
+   Colour identity comes from the heat-map scale itself (deep blue to amber), which is colour-vision safe. */
+:root{
+  --bg:#eef1f4; --panel:#ffffff; --panel2:#f4f6f8; --ink:#101a22; --muted:#56656f; --line:#d3dbe1;
+  --blue:#1d4f91; --amber:#a06a00; --good:#1f7a52; --bad:#b4372f; --viewer:#0b1014; --viewer-ink:#e8eef0;
+  --t-disease:#1d4f91; --t-finding:#a06a00; --t-anatomy:#5d6b78;
+  --display:'Instrument Serif',Georgia,serif; --body:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1115; --panel:#141b21; --panel2:#1a232a; --ink:#e7edf0; --muted:#8c9ca6; --line:#26323a;
+  --blue:#7fb0ff; --amber:#e2b44c; --good:#59cf94; --bad:#ff8c82; --viewer:#05080a; --viewer-ink:#e8eef0;
+  --t-disease:#7fb0ff; --t-finding:#e2b44c; --t-anatomy:#9aa8b3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1115; --panel:#141b21; --panel2:#1a232a; --ink:#e7edf0; --muted:#8c9ca6; --line:#26323a;
+  --blue:#7fb0ff; --amber:#e2b44c; --good:#59cf94; --bad:#ff8c82; --viewer:#05080a; --viewer-ink:#e8eef0;
+  --t-disease:#7fb0ff; --t-finding:#e2b44c; --t-anatomy:#9aa8b3; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.02}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+h3{font-size:22px}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:52px}
+@media(max-width:560px){.brand{display:none}}
+.brand{font:400 20px var(--display);white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.top nav a{font:500 13px var(--body);color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.top nav a:hover{color:var(--ink)} .top nav a.on{color:var(--ink);background:var(--panel2)}
+.themebtn{font:500 12px var(--mono);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer}
+.themebtn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero{padding:44px 0 28px}
+.hero .std{font-size:18px;color:var(--muted);max-width:62ch;margin-top:14px}
+.caveat{display:inline-flex;gap:8px;align-items:center;margin-top:18px;padding:6px 12px;border:1px solid var(--amber);border-radius:999px;font:500 12.5px var(--mono);color:var(--amber)}
+.ledger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ledger>div{padding:16px 18px 16px 0}
+.ledger>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.ledger .k{font:500 11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.ledger .v{font:400 44px/1.05 var(--display);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.ledger .v small{font:500 14px var(--body);color:var(--muted)}
+@media(max-width:760px){.ledger{grid-template-columns:1fr}.ledger>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}}
+
+section.s{padding:54px 0 8px}
+.shead{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.shead .eyebrow{font:500 12px var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
+.shead p{color:var(--muted);max-width:70ch}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.pad{padding:16px 18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.g-wb{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+@media(max-width:900px){.g2,.g-wb{grid-template-columns:minmax(0,1fr)}}
+
+/* workbench */
+.strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scroll-snap-type:x proximity}
+.thumb{flex:0 0 auto;width:76px;border:2px solid transparent;border-radius:8px;padding:0;background:var(--viewer);cursor:pointer;position:relative;scroll-snap-align:start}
+.thumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;opacity:.78}
+.thumb[aria-pressed="true"]{border-color:var(--amber)} .thumb[aria-pressed="true"] img{opacity:1}
+.thumb span{position:absolute;left:4px;bottom:4px;font:500 10px var(--mono);background:rgba(0,0,0,.72);color:#fff;border-radius:4px;padding:1px 5px}
+.viewer{background:var(--viewer);border-radius:12px;padding:12px;color:var(--viewer-ink)}
+.stage{position:relative;aspect-ratio:309/308;border-radius:6px;overflow:hidden;background:#000;touch-action:none}
+.stage img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .tag{position:absolute;left:8px;top:8px;font:500 11px var(--mono);background:rgba(0,0,0,.65);color:#fff;border-radius:4px;padding:3px 7px}
+.stage .probe{position:absolute;right:8px;bottom:8px;font:500 11px var(--mono);background:rgba(0,0,0,.65);color:#fff;border-radius:4px;padding:3px 7px}
+.seg{display:inline-flex;background:#1a232a;border-radius:8px;padding:3px;gap:2px;margin:12px 0 4px}
+.seg button{font:500 13px var(--body);background:none;border:0;color:#aab8c0;padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#e2b44c;color:#161006}
+.ctl{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;font:500 12px var(--mono);color:#aab8c0;margin-top:6px}
+input[type=range]{width:100%;accent-color:var(--amber)}
+.scale{height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,#00204d,#39486b,#727174,#ab9c77,#ffea46)}
+.scale+div{display:flex;justify-content:space-between;font:500 10.5px var(--mono);color:#8c9ca6;margin-top:3px}
+.vcap{font-size:12.5px;color:#9fb0b9;margin-top:10px}
+
+.frow{display:grid;grid-template-columns:minmax(98px,1.1fr) 74px minmax(0,2fr) minmax(0,2fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.frow.h{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding-top:0}
+.frow:last-child{border-bottom:0}
+.track{position:relative;height:10px;background:var(--panel2);border-radius:5px;border:1px solid var(--line)}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:5px 0 0 5px;background:var(--blue);opacity:.85}
+.track b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--amber)}
+.cell{display:flex;align-items:center;gap:8px;min-width:0}
+.cell .track{flex:1;min-width:40px}
+.chip{display:inline-flex;font:500 11px var(--mono);padding:2px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip.pos{border-color:var(--amber);color:var(--amber)} .chip.ok{border-color:var(--good);color:var(--good)} .chip.no{border-color:var(--bad);color:var(--bad)} .chip.q{color:var(--muted)}
+@media(max-width:640px){.frow{grid-template-columns:1fr 1fr;grid-template-areas:"n t" "b b" "a a"}.frow.h{display:none}.frow>:nth-child(1){grid-area:n}.frow>:nth-child(2){grid-area:t;justify-self:end}.frow>:nth-child(3){grid-area:b}.frow>:nth-child(4){grid-area:a}}
+.tgl{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 -18px 14px;padding:0 18px}
+.tabs button{font:500 13px var(--body);background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 12px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--amber)}
+.tp{display:none} .tp.on{display:block}
+pre.expl{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:280px;overflow:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--c)}
+.gbox{background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+.gbox svg{display:block;width:100%;height:auto}
+.paths{list-style:none;margin:10px 0 0;padding:0;font-size:13px}
+.paths li{padding:5px 0;border-bottom:1px dashed var(--line)} .paths li:last-child{border:0}
+.rel{font:500 11.5px var(--mono);color:var(--blue)}
+.note{font-size:13px;color:var(--muted)}
+.warnbox{border-left:3px solid var(--amber);background:var(--panel2);padding:10px 12px;border-radius:0 8px 8px 0;font-size:13.5px}
+
+/* lab */
+.labctl{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-bottom:12px}
+.labctl label{font:500 12px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;display:flex;flex-direction:column;gap:4px}
+select{font:14px var(--body);padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn{font:500 13px var(--body);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{border-color:var(--amber)}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-size:13px;margin-bottom:10px}
+.cm div{padding:10px;border-radius:6px;text-align:center}
+.cm .h{color:var(--muted);font:500 11px var(--mono);padding:4px}
+.cm .tp_,.cm .tn_{background:color-mix(in srgb,var(--good) 16%,var(--panel))} .cm .fp_,.cm .fn_{background:color-mix(in srgb,var(--bad) 14%,var(--panel))}
+.cm b{display:block;font:400 28px var(--display)}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kv div{background:var(--panel2);border-radius:8px;padding:8px 10px}
+.kv .k{font:500 10.5px var(--mono);color:var(--muted);text-transform:uppercase}
+.kv .v{font:400 24px var(--display)}
+@media(max-width:560px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#rocSvg{max-width:440px;margin:0 auto;display:block;width:100%}
+svg text{fill:var(--ink);font-family:var(--body)}
+svg .m{fill:var(--muted)}
+
+/* tables */
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.num{text-align:right}
+.up{color:var(--good)} .dn{color:var(--bad)}
+
+/* graph explorer */
+.kgwrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:16px}
+@media(max-width:900px){.kgwrap{grid-template-columns:minmax(0,1fr)}}
+.search{width:100%;font:14px var(--body);padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
+.fchips{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.fc{font:500 12px var(--mono);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
+.fc[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nlist{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.nlist button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 10px;font:14px var(--body);cursor:pointer}
+.nlist button[aria-current="true"]{background:var(--panel2);box-shadow:inset 3px 0 var(--amber)}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+
+/* method */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.flow{grid-template-columns:minmax(0,1fr)}}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.step .n{font:500 11px var(--mono);color:var(--amber)}
+.step h3{font-size:20px;margin:4px 0 6px}
+.step.fz{border-top:3px solid var(--blue)} .step.tr{border-top:3px solid var(--amber)} .step.gr{border-top:3px solid var(--t-anatomy)}
+.step .f{font:500 12px var(--mono);margin-top:8px;color:var(--muted)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px}
+summary{cursor:pointer;font:500 14px var(--body)}
+ul.lim{padding-left:18px;margin:10px 0 0} ul.lim li{margin:7px 0}
+footer{padding:46px 0 60px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand">Graph-RAG Lab</div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#workbench">Workbench</a><a href="#lab">Threshold lab</a><a href="#results">Results</a><a href="#graph">Knowledge graph</a><a href="#method">Method</a><a href="#limits">Limits</a>
+  </nav>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">theme</button>
+</div></header>
+
+<main class="wrap">
+<div class="hero">
+  <h1>Chest X-ray Graph-RAG Lab</h1>
+  <p class="std">What a small trained adapter and a medical knowledge graph add to a frozen vision-language model reading chest X-rays. Every figure comes from a held-out test set, and every claim has its limit written beside it.</p>
+  <div class="caveat">Research prototype for a course project. Not for clinical use.</div>
+  <div class="ledger" id="ledger"></div>
+  <p class="note" style="margin-top:12px">Deep Learning Principles and Practice, Yunnan University. Part 1 Mamunur Rashid Mamun, Part 2 Fahim, Part 3 Nafis. Data: CheXpert, <span id="nTest"></span> test images, patients kept apart from training.</p>
+</div>
+
+<!-- WORKBENCH -->
+<section class="s" id="workbench">
+  <div class="shead"><div class="eyebrow">01 · Workbench</div><h2>Read a case the way the system does</h2>
+    <p>Ten test images, picked before looking at outcomes. Choose one, look at where the model is sensitive, compare both models’ scores with the radiologist label, then follow the evidence the agent retrieved.</p></div>
+  <div class="strip" id="strip" role="group" aria-label="Test cases"></div>
+  <div class="grid g-wb">
+    <div class="viewer">
+      <div class="stage" id="stage">
+        <img id="vImg" alt="Chest X-ray">
+        <canvas id="vCan" width="618" height="616"></canvas>
+        <div class="tag" id="vTag"></div>
+        <div class="probe" id="vProbe">hover for activation</div>
+      </div>
+      <div class="seg" role="group" aria-label="Overlay mode">
+        <button type="button" data-m="original" aria-pressed="false">X-ray</button>
+        <button type="button" data-m="heat" aria-pressed="true">Heat-map</button>
+        <button type="button" data-m="peak" aria-pressed="false">Strongest area</button>
+      </div>
+      <div class="ctl"><span>Opacity</span><input id="opac" type="range" min="10" max="100" value="70" aria-label="Overlay opacity"><span id="opacV">70%</span></div>
+      <div class="ctl" id="peakCtl"><span>Top share</span><input id="peak" type="range" min="5" max="50" value="20" aria-label="Share of strongest activation shown"><span id="peakV">20%</span></div>
+      <div class="scale"></div><div><span>low activation</span><span>high activation</span></div>
+      <p class="vcap" id="vCap"></p>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="panel pad">
+        <div class="tgl" style="justify-content:space-between;margin-bottom:6px"><h3>Scores per finding</h3>
+          <label class="tgl"><input type="checkbox" id="reveal" checked> Show radiologist labels</label></div>
+        <div id="frows"></div>
+        <p class="note" style="margin-top:8px">The amber tick marks each model’s validation-chosen threshold. A score past the tick raises a flag. Green means the flag agrees with the radiologist label, red means it does not.</p>
+      </div>
+      <div class="panel pad">
+        <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="ev">Evidence graph</button><button role="tab" aria-selected="false" data-t="ex">Explanation</button><button role="tab" aria-selected="false" data-t="re">How far to trust the heat-map</button></div>
+        <div class="tp on" id="tp-ev">
+          <div class="legend"><span style="--c:var(--t-disease)">disease</span><span style="--c:var(--t-finding)">finding</span><span style="--c:var(--t-anatomy)">anatomy</span><span>ringed node: retrieved straight from the image</span></div>
+          <div class="gbox"><svg id="cGraph" viewBox="0 0 640 360" role="img" aria-label="Evidence graph for this case"></svg></div>
+          <ul class="paths" id="cPaths"></ul>
+        </div>
+        <div class="tp" id="tp-ex"><pre class="expl" id="cExpl"></pre>
+          <p class="note" style="margin-top:8px">Retrieved signs are candidate knowledge, not findings confirmed on the image. Every graph relation is still marked unverified.</p></div>
+        <div class="tp" id="tp-re"><div class="warnbox" id="trust"></div>
+          <p class="note" style="margin-top:10px">Published benchmarks found Grad-CAM-style maps overlapped with expert outlines less than other experts did, with the biggest gap for small, multiple or oddly shaped findings. They also found maps were closer to the experts when the model was confident. This view therefore reports the score margin for the target finding and never presents the map as a lesion outline.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAB -->
+<section class="s" id="lab">
+  <div class="shead"><div class="eyebrow">02 · Threshold lab</div><h2>Move the threshold, watch the trade-off</h2>
+    <p>All 202 test images, one finding at a time. Drag the threshold and the counts, precision, recall and the ROC operating point update. The default is the threshold chosen on validation data.</p></div>
+  <div class="panel pad">
+    <div class="labctl">
+      <label>Model<select id="labModel"><option value="adapter">With adapter</option><option value="base">Frozen baseline</option></select></label>
+      <label>Finding<select id="labCls"></select></label>
+      <label style="flex:1;min-width:220px">Threshold <span id="thrV" class="mono" style="color:var(--ink);text-transform:none"></span><input id="thr" type="range" min="0" max="1" step="0.005" aria-label="Decision threshold"></label>
+      <button class="btn" id="thrReset" type="button">Use validation threshold</button>
+    </div>
+    <div class="grid g2">
+      <div>
+        <div class="cm" id="cm"></div>
+        <div class="kv" id="kv"></div>
+      </div>
+      <div><svg id="rocSvg" viewBox="0 0 330 250" role="img" aria-label="ROC curve with the current operating point"></svg></div>
+    </div>
+    <div style="margin-top:14px"><svg id="histSvg" viewBox="0 0 700 170" role="img" aria-label="Score distribution for positive and negative images with the threshold line"></svg></div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="s" id="results">
+  <div class="shead"><div class="eyebrow">03 · Results</div><h2>What each component actually bought us</h2>
+    <p>Frozen test split. The adapter, graph weights and thresholds were all chosen on validation data only.</p></div>
+  <div class="grid g2">
+    <div class="panel pad"><h3>Test AUC per finding</h3><svg id="aucChart" viewBox="0 0 520 290" role="img" aria-label="Grouped bars of test AUC per finding, baseline against adapter"></svg><p class="note" id="aucNote"></p></div>
+    <div class="panel pad"><h3>Uncertainty, bootstrapped by patient</h3><svg id="forest" viewBox="0 0 520 290" role="img" aria-label="Confidence intervals for AUC and the paired gain"></svg><p class="note" id="ciNote"></p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel pad"><h3>Does the graph help scoring?</h3><svg id="fusChart" viewBox="0 0 520 280" role="img" aria-label="Validation AUC against graph fusion weight"></svg>
+      <p class="note">Any graph weight above zero lowered validation AUC, so validation set it to zero. In this prototype the graph supplies evidence and retrieval, not scores.</p></div>
+    <div class="panel pad"><h3>Does the agent help retrieval?</h3><div class="tw"><table id="rTable"></table></div>
+      <p class="note" style="margin-top:8px">Each image ranks 12 pathologies, distractors included. Only the five labelled diseases count as relevant, and images with none positive are excluded and counted.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel pad"><h3>Overall test metrics</h3><div class="tw"><table id="mTable"></table></div></div>
+    <div class="panel pad"><h3>Adapter training</h3><svg id="curveChart" viewBox="0 0 520 240" role="img" aria-label="Adapter training loss and validation AUC per epoch"></svg>
+      <h3 style="margin-top:14px;font-size:19px">Why “vs normal” scoring</h3><div id="recipes"></div></div>
+  </div>
+</section>
+
+<!-- GRAPH -->
+<section class="s" id="graph">
+  <div class="shead"><div class="eyebrow">04 · Knowledge graph</div><h2>Look up the medical knowledge behind a finding</h2>
+    <p>46 hand-built nodes and 97 relations: CheXpert diseases, the radiological findings that point to them, and the anatomy they sit in. Search, pick a node, and read its relations. The picture shows only that node’s neighbourhood, because a whole-graph tangle is hard to read.</p></div>
+  <div class="kgwrap">
+    <div class="panel pad">
+      <input class="search" id="kgq" type="search" placeholder="Search nodes and synonyms" aria-label="Search the knowledge graph">
+      <div class="fchips" id="kgf"></div>
+      <div class="nlist" id="nlist"></div>
+    </div>
+    <div class="panel pad" id="kgcard"></div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section class="s" id="method">
+  <div class="shead"><div class="eyebrow">05 · Method</div><h2>How one image becomes an answer</h2>
+    <p>Blue steps are frozen pre-trained parts, amber is the only part we trained, grey is the knowledge layer.</p></div>
+  <div class="flow" id="flow"></div>
+</section>
+
+<!-- LIMITS -->
+<section class="s" id="limits">
+  <div class="shead"><div class="eyebrow">06 · Limits</div><h2>What we can and cannot claim</h2></div>
+  <div class="grid g2">
+    <div class="panel pad"><h3>Supported by the measurements</h3><ul class="lim" id="can"></ul></div>
+    <div class="panel pad"><h3>Not supported</h3><ul class="lim">
+      <li>The graph does not improve diagnosis scores. Validation set its weight to zero.</li>
+      <li>The graph relations are hand-built and still unverified against a source.</li>
+      <li>The heat-map shows where the frozen baseline is sensitive. It says nothing about the adapter, and no lesion-localisation score is claimed.</li>
+      <li>The agent is a fixed evidence-checking routine, not a clinician and not an autonomous language-model planner.</li>
+      <li>Retrieval metrics cover pathology labels. They do not validate explanation text or report retrieval.</li>
+      <li>One dataset, 202 test images, validation tuning that can overfit. External data is needed before any wider claim.</li>
+      <li>Overlap between MedCLIP pre-training and CheXpert has not been ruled out.</li></ul></div>
+  </div>
+  <div class="panel pad" style="margin-top:16px"><h3>Leakage check</h3><p class="note" id="leak" style="margin-top:6px"></p></div>
+  <details><summary>Why this interface is built this way</summary>
+    <ul class="lim">
+      <li><b>Several views, one case.</b> In a reader study, 8 of 10 radiologists preferred an output that combined text, a confidence score and an image overlay, yet it did not improve their accuracy over no AI output. The workbench shows all three together and does not claim it makes anyone more accurate. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10245182">Radiology: AI reader study</a></li>
+      <li><b>Opacity control and a margin note.</b> Saliency maps localised worse than expert outlines and tracked model confidence, so the overlay is adjustable and sits beside the score margin. <a href="https://hms.harvard.edu/news/approach-demystify-black-box-ai-not-ready-prime-time">Saliency benchmark summary</a></li>
+      <li><b>Neighbourhood graphs and a searchable list.</b> Practitioner interviews found node-link diagrams often ineffective for people who only consume a knowledge graph. <a href="https://arxiv.org/abs/2304.01311">Knowledge graphs in practice</a></li>
+      <li><b>A colour-vision-safe scale.</b> Rainbow-type maps distort data and are hard to read with colour-vision deficiency. The saved overlay used one, so the heat-map here is redrawn on a blue-to-amber scale from the saved overlay, an approximation of the original activation. <a href="https://www.nature.com/articles/s41467-020-19160-7">Scientific colour maps</a></li>
+      <li><b>Controls that answer back.</b> Direct manipulation with immediate feedback helps readers understand a model, which is why the threshold lab recomputes everything as you drag. <a href="https://distill.pub/2020/communicating-with-interactive-articles/">Interactive articles</a></li>
+    </ul></details>
+</section>
+</main>
+<footer><div class="wrap">__FOOT__</div></footer>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const NS = 'http://www.w3.org/2000/svg';
+const f3 = x => x.toFixed(3), f2 = x => x.toFixed(2);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const el = (tag, a={}, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const txt = (p, a, s) => { const t = el('text', a, p); t.textContent = s; return t; };
+const BASE = 'MedCLIP (selected Part 1)', ADAP = 'MedCLIP + Adapter', FULL = 'Full agent workflow';
+const M = (sp, v, c) => D.metrics.find(r => r.split===sp && r.variant===v && r.class===c);
+const macro = v => M('test', v, 'MACRO').AUC;
+const ciRow = (v, m) => D.ci.find(r => r.variant===v && r.metric===m);
+const retr = v => D.retrieval.find(r => r.variant===v);
+const K = D.classes;
+
+$('#nTest').textContent = D.config.n_test;
+
+/* theme */
+const root = document.documentElement;
+const dark = () => root.dataset.theme ? root.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+$('#themeBtn').addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; redrawAll(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => redrawAll());
+
+/* ledger */
+const dAUC = ciRow(ADAP,'AUC'), g = retr('Graph'), ag = retr('Agent evidence reranking');
+$('#ledger').innerHTML = [
+  ['Macro AUC, frozen → with adapter', `${f3(macro(BASE))} → ${f3(macro(ADAP))}`, `Paired 95% interval for the gain: ${f3(dAUC.paired_delta_low_95)} to ${f3(dAUC.paired_delta_high_95)}`],
+  ['Graph weight chosen for scoring', '0', 'Validation rejected graph fusion. The graph supplies evidence, not scores.'],
+  ['Retrieval MRR, graph → agent', `${f3(g.MRR)} → ${f3(ag.MRR)}`, `Hit@3 ${f3(g['Hit@3'])} → ${f3(ag['Hit@3'])} over ${ag.queries} scored images`]
+].map(t => `<div><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="note">${t[2]}</div></div>`).join('');
+
+/* ---------- colour scale (cividis-like, colour-vision safe) ---------- */
+const STOPS = [[0,32,77],[0,51,111],[57,72,107],[87,92,110],[114,113,116],[142,134,120],[171,156,119],[201,179,106],[255,234,70]];
+function cmap(v) { v = Math.max(0, Math.min(1, v)); const x = v*(STOPS.length-1), i = Math.min(STOPS.length-2, Math.floor(x)), f = x-i;
+  return STOPS[i].map((c,k) => Math.round(c + (STOPS[i+1][k]-c)*f)); }
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+D.cases.forEach(c => { const a = b64(c.heat); let mn = 255, mx = 0; a.forEach(v => { if (v<mn) mn=v; if (v>mx) mx=v; }); c.hm = Array.from(a, v => (v-mn)/Math.max(1,mx-mn)); c.sorted = [...c.hm].sort((x,y)=>x-y); });
+
+/* ---------- workbench ---------- */
+let ci = 0, mode = 'heat', op = .7, topShare = .2;
+const stage = $('#stage'), can = $('#vCan'), ctx = can.getContext('2d');
+const off = document.createElement('canvas'); const N = 56; off.width = N; off.height = N; const octx = off.getContext('2d');
+function drawHeat() {
+  const c = D.cases[ci]; ctx.clearRect(0, 0, can.width, can.height);
+  if (mode === 'original') return;
+  const img = octx.createImageData(N, N);
+  const thr = mode === 'peak' ? c.sorted[Math.floor((1-topShare)*(c.sorted.length-1))] : 0;
+  c.hm.forEach((v, i) => { const col = cmap(v); let a = 0;
+    if (mode === 'heat') { const s = Math.max(0, Math.min(1, (v-.12)/.5)); a = s*s*(3-2*s); }
+    else a = v >= thr ? .35+.65*((v-thr)/Math.max(.001,1-thr)) : 0;
+    img.data[i*4] = col[0]; img.data[i*4+1] = col[1]; img.data[i*4+2] = col[2]; img.data[i*4+3] = Math.round(255*a*op); });
+  octx.putImageData(img, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(off, 0, 0, can.width, can.height);
+}
+function showCase(i) {
+  ci = i; const c = D.cases[i];
+  $$('#strip .thumb').forEach((b, j) => b.setAttribute('aria-pressed', j===i));
+  $('#vImg').src = D.public ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : c.img; $('#vImg').alt = `Chest X-ray, test image ${c.id}`;
+  $('#vTag').textContent = `test #${c.id} · target: ${c.target}`;
+  const k = K.indexOf(c.target), thr = D.thr.base[k], sc = c.base[c.target], margin = sc - thr;
+  $('#vCap').textContent = (D.public ? 'The X-ray itself is withheld here because the CheXpert licence does not allow redistribution; only the heat-map is shown. ' : '') + `Where the frozen baseline is sensitive when scoring “${c.target}”. This is model sensitivity, not a lesion outline. Redrawn from the saved Grad-CAM overlay.`;
+  const strong = margin >= 0.10;
+  $('#trust').innerHTML = `<b>${c.target}</b>: baseline score ${f2(sc)}, threshold ${f2(thr)}, margin ${margin>=0?'+':''}${f2(margin)}.<br>` +
+    (margin < 0 ? 'The score is below the threshold, so the baseline would not flag this finding here. Read the map as unexplained sensitivity.' :
+     strong ? 'The score clears the threshold by a clear margin. Published work found maps track expert outlines better at high confidence, but still imperfectly.' :
+     'The score barely clears the threshold. Treat the map with extra caution.');
+  renderRows(); renderGraph(); $('#cExpl').textContent = c.explanation; drawHeat();
+}
+function renderRows() {
+  const c = D.cases[ci], show = $('#reveal').checked; const head = `<div class="frow h"><div>Finding</div><div>Radiologist</div><div>Frozen baseline</div><div>With adapter</div></div>`;
+  $('#frows').innerHTML = head + K.map((k, j) => {
+    const gt = c.gt[k]===1, pb = c.basePred.includes(k), pa = c.fullPred.includes(k);
+    const cellHtml = (s, t, p) => `<div class="cell"><div class="track" title="score ${f2(s)}, threshold ${f2(t)}"><i style="width:${Math.min(100,s*100)}%"></i><b style="left:${t*100}%"></b></div><span class="mono small">${f2(s)}</span>` +
+      `<span class="chip ${show ? (p===gt?'ok':'no') : 'q'}">${p?'flag':'clear'}</span></div>`;
+    return `<div class="frow"><div>${k}${k===c.target?' <span class="mono small muted">· heat-map</span>':''}</div><div>${show ? `<span class="chip ${gt?'pos':''}">${gt?'positive':'negative'}</span>` : '<span class="chip q">hidden</span>'}</div>${cellHtml(c.base[k], D.thr.base[j], pb)}${cellHtml(c.adapter[k], D.thr.adapter[j], pa)}</div>`; }).join('');
+}
+$('#reveal').addEventListener('change', renderRows);
+D.cases.forEach((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'thumb'; b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label', `Case ${c.id}, target ${c.target}`);
+  b.innerHTML = `<img src="${D.public ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : c.img}" alt=""><span>#${c.id}</span>`; b.addEventListener('click', () => showCase(i)); $('#strip').appendChild(b); });
+if (D.public) { const ob = $('.seg button[data-m=original]'); if (ob) ob.remove(); }
+$$('.seg button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b)); $('#peakCtl').style.display = mode==='peak' ? 'grid' : 'none'; drawHeat(); }));
+$('#peakCtl').style.display = 'none';
+$('#opac').addEventListener('input', e => { op = e.target.value/100; $('#opacV').textContent = e.target.value+'%'; drawHeat(); });
+$('#peak').addEventListener('input', e => { topShare = e.target.value/100; $('#peakV').textContent = e.target.value+'%'; drawHeat(); });
+stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(), x = Math.floor((e.clientX-r.left)/r.width*N), y = Math.floor((e.clientY-r.top)/r.height*N);
+  if (x>=0&&y>=0&&x<N&&y<N) $('#vProbe').textContent = 'activation ' + D.cases[ci].hm[y*N+x].toFixed(2); });
+stage.addEventListener('pointerleave', () => $('#vProbe').textContent = 'hover for activation');
+$$('.tabs button').forEach(b => b.addEventListener('click', () => { $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x===b)); $$('.tp').forEach(p => p.classList.toggle('on', p.id==='tp-'+b.dataset.t)); }));
+
+/* force layout + graph drawing */
+function layout(nodes, edges, w, h, iters, mx=60) {
+  const idx = new Map(nodes.map((n,i)=>[n.id,i])); nodes.forEach((n,i)=>{ const a = 2*Math.PI*i/nodes.length; n.x = w/2+Math.cos(a)*w*.3; n.y = h/2+Math.sin(a)*h*.3; n.vx=0; n.vy=0; });
+  const k = Math.sqrt(w*h/Math.max(nodes.length,1))*.62;
+  for (let it=0; it<iters; it++) { const cool = 1-it/iters;
+    for (let i=0;i<nodes.length;i++) for (let j=i+1;j<nodes.length;j++) { let dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y, d=Math.hypot(dx,dy)||.01; const rep=k*k/d; dx/=d; dy/=d; nodes[i].vx+=dx*rep; nodes[i].vy+=dy*rep; nodes[j].vx-=dx*rep; nodes[j].vy-=dy*rep; }
+    edges.forEach(e => { const s=nodes[idx.get(e.source)], t=nodes[idx.get(e.target)]; if(!s||!t) return; let dx=t.x-s.x, dy=t.y-s.y, d=Math.hypot(dx,dy)||.01; const a=d*d/k*.9; dx/=d; dy/=d; s.vx+=dx*a; s.vy+=dy*a; t.vx-=dx*a; t.vy-=dy*a; });
+    nodes.forEach(n => { n.vx+=(w/2-n.x)*.05; n.vy+=(h/2-n.y)*.05; const sp=Math.hypot(n.vx,n.vy)||1, lim=14*cool+.5; n.x+=n.vx/sp*Math.min(sp,lim); n.y+=n.vy/sp*Math.min(sp,lim); n.vx=0; n.vy=0; n.x=Math.max(mx,Math.min(w-mx,n.x)); n.y=Math.max(34,Math.min(h-18,n.y)); }); }
+}
+const typeColor = t => ({disease:css('--t-disease'), finding:css('--t-finding'), anatomy:css('--t-anatomy')})[t] || css('--muted');
+function drawGraph(svg, nodes, edges, o) {
+  svg.innerHTML = ''; const by = new Map(nodes.map(n=>[n.id,n])), gE = el('g',{},svg), gN = el('g',{},svg);
+  const ls = edges.map(e => { const s=by.get(e.source), t=by.get(e.target); if(!s||!t) return null; const l = el('line',{x1:s.x,y1:s.y,x2:t.x,y2:t.y,stroke:css('--line'),'stroke-width':1.5},gE); l.dataset.s=e.source; l.dataset.t=e.target; const tt = el('title',{},l); tt.textContent = `${e.source} — ${e.relation.replace(/_/g,' ')} → ${e.target}`; return l; }).filter(Boolean);
+  const ns = nodes.map(n => { const gg = el('g',{transform:`translate(${n.x},${n.y})`,tabindex:o.onPick?0:-1,style:o.onPick?'cursor:pointer':''},gN);
+    if (n.seed) el('circle',{r:(o.r||7)+4,fill:'none',stroke:typeColor(n.type),'stroke-width':1.6},gg);
+    el('circle',{r:n.center?(o.r||7)+3:(o.r||7),fill:typeColor(n.type)},gg);
+    const side = o.side && !n.center, left = side && n.x < o.cx-20, right = side && n.x > o.cx+20, rr=(o.r||7)+7;
+    const t = txt(gg,{x:left?-rr:right?rr:0,y:(left||right)?4:-(o.r||7)-6,'text-anchor':left?'end':right?'start':'middle','font-size':o.fs||10.5,'font-weight':n.center?600:400},n.id); t.setAttribute('paint-order','stroke'); t.setAttribute('stroke',css('--panel2')); t.setAttribute('stroke-width','3'); gg.dataset.id = n.id; return gg; });
+  const hi = id => { const nb = new Set([id]); ls.forEach(l => { const on = l.dataset.s===id||l.dataset.t===id; if(on){nb.add(l.dataset.s);nb.add(l.dataset.t);} l.setAttribute('stroke', on?css('--ink'):css('--line')); }); ns.forEach(x => x.setAttribute('opacity', nb.has(x.dataset.id)?1:.3)); };
+  const lo = () => { ls.forEach(l=>l.setAttribute('stroke',css('--line'))); ns.forEach(x=>x.setAttribute('opacity',1)); };
+  ns.forEach(x => { x.addEventListener('mouseenter',()=>hi(x.dataset.id)); x.addEventListener('mouseleave',lo); x.addEventListener('focus',()=>hi(x.dataset.id)); x.addEventListener('blur',lo);
+    if (o.onPick) { x.addEventListener('click',()=>o.onPick(x.dataset.id)); x.addEventListener('keydown',ev=>{ if(ev.key==='Enter') o.onPick(x.dataset.id); }); } });
+}
+const typeOf = id => (D.kg.nodes.find(n=>n.id===id)||{}).type;
+function renderGraph() {
+  const c = D.cases[ci], nodes = new Map(), edges = [], seen = new Set();
+  const add = (id, seed) => { if(!nodes.has(id)) nodes.set(id,{id,type:typeOf(id)||'finding',seed:!!seed}); else if(seed) nodes.get(id).seed = true; };
+  c.knowledge.forEach(k => { add(k.node, k.seed_only); (k.path||[]).forEach(p => { add(p.source); add(p.target); const key = p.source+'|'+p.relation+'|'+p.target; if(!seen.has(key)){ seen.add(key); edges.push({source:p.source,target:p.target,relation:p.relation}); } }); });
+  const nl = [...nodes.values()]; layout(nl, edges, 640, 360, 260, 125); drawGraph($('#cGraph'), nl, edges, {r:6,fs:11,side:true,cx:320});
+  $('#cPaths').innerHTML = edges.length ? edges.map(e => `<li>${e.source} <span class="rel">— ${e.relation.replace(/_/g,' ')} →</span> ${e.target}</li>`).join('') : '<li>No relations were traversed for this case.</li>';
+}
+
+/* ---------- threshold lab ---------- */
+K.forEach((k,i) => { const o = document.createElement('option'); o.value = i; o.textContent = k; $('#labCls').appendChild(o); });
+function auc(s, y) { const pos = [], neg = []; s.forEach((v,i) => (y[i]?pos:neg).push(v)); let w = 0; pos.forEach(p => neg.forEach(n => { w += p>n ? 1 : p===n ? .5 : 0; })); return w/(pos.length*neg.length); }
+let labCache = {};
+function labData() { const m = $('#labModel').value, k = +$('#labCls').value, key = m+k; if (labCache[key]) return labCache[key];
+  const s = D.test[m].map(r => r[k]), y = D.test.gt.map(r => r[k]);
+  const order = s.map((v,i)=>i).sort((a,b)=>s[b]-s[a]); const P = y.reduce((a,b)=>a+b,0), Nn = y.length-P; let tp=0, fp=0; const roc = [[0,0]];
+  order.forEach(i => { if (y[i]) tp++; else fp++; roc.push([fp/Nn, tp/P]); });
+  return labCache[key] = {s, y, roc, auc: auc(s,y), P, Nn, thr: D.thr[m][k]}; }
+function resetThr() { const d = labData(); $('#thr').value = d.thr; drawLab(); }
+function drawLab() {
+  const d = labData(), t = +$('#thr').value; $('#thrV').textContent = t.toFixed(3);
+  let tp=0, fp=0, fn=0, tn=0; d.s.forEach((v,i) => { const p = v >= t, y = d.y[i]; if (p&&y) tp++; else if (p&&!y) fp++; else if (!p&&y) fn++; else tn++; });
+  const prec = tp+fp ? tp/(tp+fp) : 0, rec = tp/(tp+fn), spec = tn/(tn+fp), f1 = prec+rec ? 2*prec*rec/(prec+rec) : 0;
+  $('#cm').innerHTML = `<div class="h"></div><div class="h">Radiologist positive</div><div class="h">Radiologist negative</div>
+    <div class="h">Flagged</div><div class="tp_"><b>${tp}</b>true positive</div><div class="fp_"><b>${fp}</b>false positive</div>
+    <div class="h">Not flagged</div><div class="fn_"><b>${fn}</b>missed</div><div class="tn_"><b>${tn}</b>true negative</div>`;
+  $('#kv').innerHTML = [['Precision',prec],['Recall',rec],['Specificity',spec],['F1',f1]].map(([k,v]) => `<div><div class="k">${k}</div><div class="v">${v.toFixed(2)}</div></div>`).join('');
+  /* ROC */
+  const svg = $('#rocSvg'); svg.innerHTML = ''; const W=330,H=250,m={l:38,r:10,t:12,b:36}, X = v=>m.l+(W-m.l-m.r)*v, Y = v=>H-m.b-(H-m.t-m.b)*v;
+  [0,.25,.5,.75,1].forEach(v => { el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),stroke:css('--line')},svg); txt(svg,{x:m.l-6,y:Y(v)+4,'text-anchor':'end','font-size':10.5,class:'m'},v.toFixed(2)); });
+  el('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:css('--muted'),'stroke-dasharray':'4 4'},svg);
+  el('path',{d:d.roc.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' '),fill:'none',stroke:css('--blue'),'stroke-width':2.2},svg);
+  el('circle',{cx:X(1-spec),cy:Y(rec),r:6,fill:css('--amber'),stroke:css('--panel'),'stroke-width':2},svg);
+  txt(svg,{x:(W+m.l)/2,y:H-6,'text-anchor':'middle','font-size':11,class:'m'},'False-positive rate'); txt(svg,{x:m.l+6,y:m.t+12,'font-size':12,'font-weight':600},`AUC ${d.auc.toFixed(3)}`);
+  /* histogram */
+  const hs = $('#histSvg'); hs.innerHTML = ''; const HW=700,HH=170,hm={l:34,r:10,t:10,b:30}, bins=24, pos=Array(bins).fill(0), neg=Array(bins).fill(0);
+  d.s.forEach((v,i) => { const b = Math.min(bins-1, Math.floor(Math.max(0,v)*bins)); (d.y[i]?pos:neg)[b]++; });
+  const mx = Math.max(...pos,...neg,1), bw=(HW-hm.l-hm.r)/bins, hy = v=>HH-hm.b-(HH-hm.t-hm.b)*v/mx;
+  pos.forEach((v,i) => el('rect',{x:hm.l+bw*i+1,y:hy(v),width:bw/2-1,height:HH-hm.b-hy(v),fill:css('--amber')},hs));
+  neg.forEach((v,i) => el('rect',{x:hm.l+bw*i+bw/2,y:hy(v),width:bw/2-1,height:HH-hm.b-hy(v),fill:css('--blue')},hs));
+  [0,.25,.5,.75,1].forEach(v => txt(hs,{x:hm.l+(HW-hm.l-hm.r)*v,y:HH-12,'text-anchor':'middle','font-size':10.5,class:'m'},v.toFixed(2)));
+  const tx = hm.l+(HW-hm.l-hm.r)*Math.min(1,t); el('line',{x1:tx,x2:tx,y1:hm.t,y2:HH-hm.b,stroke:css('--ink'),'stroke-width':2},hs);
+  el('rect',{x:HW-170,y:10,width:10,height:10,fill:css('--amber')},hs); txt(hs,{x:HW-155,y:19,'font-size':11},`radiologist positive (${d.P})`);
+  el('rect',{x:HW-170,y:26,width:10,height:10,fill:css('--blue')},hs); txt(hs,{x:HW-155,y:35,'font-size':11},`radiologist negative (${d.Nn})`);
+}
+$('#labModel').addEventListener('change', resetThr); $('#labCls').addEventListener('change', resetThr); $('#thr').addEventListener('input', drawLab); $('#thrReset').addEventListener('click', resetThr);
+
+/* ---------- results ---------- */
+function axes(svg, W, H, m, y0, y1, n, fmt) { for (let i=0;i<=n;i++) { const v=y0+(y1-y0)*i/n, y=H-m.b-(H-m.t-m.b)*i/n; el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:css('--line')},svg); txt(svg,{x:m.l-6,y:y+4,'text-anchor':'end','font-size':10.5,class:'m'},fmt(v)); } }
+function aucChart() {
+  const svg = $('#aucChart'); svg.innerHTML=''; const W=520,H=290,m={l:34,r:8,t:16,b:56}; axes(svg,W,H,m,0,1,5,v=>v.toFixed(1));
+  const ks=[...K,'MACRO'], gw=(W-m.l-m.r)/ks.length, y=v=>H-m.b-(H-m.t-m.b)*v;
+  el('line',{x1:m.l,x2:W-m.r,y1:y(.5),y2:y(.5),stroke:css('--muted'),'stroke-dasharray':'4 4'},svg); txt(svg,{x:W-m.r,y:y(.5)-4,'text-anchor':'end','font-size':10,class:'m'},'chance');
+  ks.forEach((k,i) => { const x0=m.l+gw*i+gw*.12, bw=gw*.36;
+    [[BASE,css('--t-anatomy')],[ADAP,css('--blue')]].forEach(([v,col],j) => { const val = M('test',v,k).AUC; el('rect',{x:x0+bw*j+j*2,y:y(val),width:bw,height:H-m.b-y(val),fill:col,rx:2},svg); txt(svg,{x:x0+bw*j+j*2+bw/2,y:y(val)-4,'text-anchor':'middle','font-size':10},val.toFixed(2)); });
+    const lab = el('text',{x:m.l+gw*i+gw/2,y:H-m.b+16,'text-anchor':'middle','font-size':10.5,'font-weight':k==='MACRO'?600:400},svg); (k==='Pleural Effusion'?['Pleural','Effusion']:[k==='MACRO'?'Macro':k]).forEach((w,q)=>{ const ts=el('tspan',{x:m.l+gw*i+gw/2,dy:q?12:0},lab); ts.textContent=w; }); });
+  [[css('--t-anatomy'),'Frozen baseline'],[css('--blue'),'With adapter']].forEach(([col,l],i)=>{ el('rect',{x:m.l+i*130,y:H-14,width:10,height:10,fill:col,rx:2},svg); txt(svg,{x:m.l+i*130+15,y:H-5,'font-size':11},l); });
+  const ups = K.filter(k => M('test',ADAP,k).AUC > M('test',BASE,k).AUC), dns = K.filter(k => !ups.includes(k));
+  $('#aucNote').textContent = `The adapter raises AUC for ${ups.join(', ')}${dns.length?` and lowers it for ${dns.join(', ')}`:''}. The biggest gain is Cardiomegaly, ${f2(M('test',BASE,'Cardiomegaly').AUC)} to ${f2(M('test',ADAP,'Cardiomegaly').AUC)}.`;
+}
+function forest() {
+  const svg = $('#forest'); svg.innerHTML=''; const W=520,H=290;
+  const rows = [['Frozen baseline AUC', macro(BASE), ciRow(BASE,'AUC').low_95, ciRow(BASE,'AUC').high_95, css('--t-anatomy'), 0],
+                ['With adapter AUC', macro(ADAP), ciRow(ADAP,'AUC').low_95, ciRow(ADAP,'AUC').high_95, css('--blue'), 0],
+                ['Paired AUC gain', macro(ADAP)-macro(BASE), dAUC.paired_delta_low_95, dAUC.paired_delta_high_95, css('--amber'), 1]];
+  const A = {l:150,r:16,w:W-150-16}; const ax = [[.6,1],[0,.2]];
+  const X = (v,s) => A.l + A.w*(v-ax[s][0])/(ax[s][1]-ax[s][0]);
+  rows.forEach((r,i) => { const y = 54+i*70 + (i===2?16:0), s = r[5];
+    txt(svg,{x:8,y:y+4,'font-size':12},r[0]);
+    el('line',{x1:X(r[2],s),x2:X(r[3],s),y1:y,y2:y,stroke:r[4],'stroke-width':4,'stroke-linecap':'round'},svg); el('circle',{cx:X(r[1],s),cy:y,r:6,fill:r[4],stroke:css('--panel'),'stroke-width':2},svg);
+    txt(svg,{x:X(r[1],s),y:y-12,'text-anchor':'middle','font-size':11,'font-weight':600},r[1].toFixed(3));
+    txt(svg,{x:X(r[2],s),y:y+20,'text-anchor':'middle','font-size':10,class:'m'},r[2].toFixed(3)); txt(svg,{x:X(r[3],s),y:y+20,'text-anchor':'middle','font-size':10,class:'m'},r[3].toFixed(3)); });
+  el('line',{x1:X(0,1),x2:X(0,1),y1:176,y2:236,stroke:css('--bad'),'stroke-dasharray':'4 3'},svg); txt(svg,{x:X(0,1)+4,y:248,'font-size':10.5,class:'m'},'no gain');
+  const cF = ciRow(ADAP,'F1');
+  $('#ciNote').textContent = `Resampling patients 300 times gives these 95% intervals. The gain interval stays above zero. F1 is not clearly different (paired interval ${f3(cF.paired_delta_low_95)} to ${f3(cF.paired_delta_high_95)}) because the adapter trades recall for precision.`;
+}
+function lineChart(svg, W, H, m, series, xs, xlab, y0, y1, n) {
+  svg.innerHTML=''; axes(svg,W,H,m,y0,y1,n,v=>v.toFixed(2)); const x0=Math.min(...xs), x1=Math.max(...xs), X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0||1), Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
+  series.forEach(s => { el('path',{d:s.vals.map((v,i)=>(i?'L':'M')+X(xs[i]).toFixed(1)+' '+Y(v).toFixed(1)).join(' '),fill:'none',stroke:s.color,'stroke-width':2.2,'stroke-linejoin':'round'},svg);
+    if (s.dots) s.vals.forEach((v,i)=>el('circle',{cx:X(xs[i]),cy:Y(v),r:3.5,fill:s.color},svg));
+    if (s.end) txt(svg,{x:X(xs[xs.length-1]),y:Y(s.vals[s.vals.length-1])-9,'text-anchor':'end','font-size':11,'font-weight':600},s.end); });
+  txt(svg,{x:(W+m.l)/2,y:H-5,'text-anchor':'middle','font-size':11,class:'m'},xlab);
+  xs.filter((_,i)=>i%Math.ceil(xs.length/6)===0||i===xs.length-1).forEach(v=>txt(svg,{x:X(v),y:H-m.b+15,'text-anchor':'middle','font-size':10.5,class:'m'},v)); return {X,Y};
+}
+function charts2() {
+  const fs = D.fusion.filter(r=>r.variant==='MedCLIP + Adapter + Graph'), fb = D.fusion.filter(r=>r.variant==='MedCLIP + Graph'), all=[...fs,...fb].map(r=>r.auc);
+  const lo=Math.floor(Math.min(...all)*10)/10, hi=Math.ceil(Math.max(...all)*10)/10, svg=$('#fusChart');
+  const {X,Y} = lineChart(svg,520,280,{l:44,r:70,t:16,b:44},[{vals:fs.map(r=>r.auc),color:css('--blue'),dots:true},{vals:fb.map(r=>r.auc),color:css('--t-anatomy'),dots:true}],fs.map(r=>r.alpha),'Graph fusion weight',lo,hi,4);
+  txt(svg,{x:X(.5)+6,y:Y(fs[fs.length-1].auc)+4,'font-size':11,'font-weight':600},'adapter'); txt(svg,{x:X(.5)+6,y:Y(fb[fb.length-1].auc)+4,'font-size':11,'font-weight':600},'baseline');
+  el('circle',{cx:X(0),cy:Y(fs[0].auc),r:8,fill:'none',stroke:css('--amber'),'stroke-width':2},svg); txt(svg,{x:X(0)+12,y:Y(fs[0].auc)+20,'font-size':11,'font-weight':600},'chosen: 0');
+  const cv = D.curve; lineChart($('#curveChart'),520,240,{l:44,r:14,t:16,b:44},[{vals:cv.map(r=>r.val),color:css('--blue'),end:'validation AUC'},{vals:cv.map(r=>r.loss),color:css('--amber'),end:'training loss'}],cv.map(r=>r.epoch),'Epoch',0.3,0.9,6);
+}
+function tables() {
+  const vs=[BASE,'MedCLIP + Graph',ADAP,'MedCLIP + Adapter + Graph',FULL];
+  $('#mTable').innerHTML = '<tr><th>Variant</th><th class="num">AUC</th><th class="num">F1</th><th class="num">Prec.</th><th class="num">Recall</th></tr>' + vs.map(v => { const r=M('test',v,'MACRO'); return `<tr><td>${v}</td><td class="num">${f3(r.AUC)}</td><td class="num">${f3(r.F1)}</td><td class="num">${f3(r.Precision)}</td><td class="num">${f3(r.Recall)}</td></tr>`; }).join('') +
+    `<tr><td class="note" colspan="5">Graph and agent rows equal the adapter row because validation set their weights to zero.</td></tr>`;
+  $('#rTable').innerHTML = '<tr><th>Variant</th><th class="num">MRR</th><th class="num">MAP</th><th class="num">Hit@1</th><th class="num">Hit@3</th><th class="num">Hit@5</th></tr>' + D.retrieval.map(r => `<tr><td>${r.variant}</td><td class="num">${f3(r.MRR)}</td><td class="num">${f3(r.MAP)}</td><td class="num">${f3(r['Hit@1'])}</td><td class="num">${f3(r['Hit@3'])}</td><td class="num">${f3(r['Hit@5'])}</td></tr>`).join('') + `<tr><td class="note" colspan="6">${D.retrieval[0].queries} scored images, ${D.retrieval[0].excluded_no_target_positive} excluded.</td></tr>`;
+  const bm = D.baseline.rows.find(r=>r[0]==='mean (test)'); const vals = D.baseline.header.slice(1).map((h,i)=>[h,+bm[i+1]]);
+  $('#recipes').innerHTML = vals.map(([h,v]) => `<div style="display:grid;grid-template-columns:130px minmax(0,1fr) 44px;gap:8px;align-items:center;margin:5px 0;font-size:13px"><span>${h}</span><div class="track"><i style="width:${v*100}%;background:${h===D.config.baseline_setting?'var(--amber)':'var(--t-anatomy)'}"></i></div><span class="mono">${v.toFixed(2)}</span></div>`).join('') +
+    `<p class="note">Mean test AUC of six zero-shot recipes. Raw similarity falls below 0.5, so each disease is compared with a “normal X-ray” sentence. Recipe chosen on validation.</p>`;
+}
+
+/* ---------- knowledge graph explorer ---------- */
+let kgSel = 'Pleural Effusion', kgType = '', kgQ = '';
+const KN = D.kg.nodes, KE = D.kg.edges;
+['', 'disease', 'finding', 'anatomy'].forEach(t => { const b = document.createElement('button'); b.type='button'; b.className='fc'; b.dataset.t=t; b.textContent = t||'all'; b.setAttribute('aria-pressed', t===''); b.addEventListener('click',()=>{ kgType=t; $$('#kgf .fc').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderList(); }); $('#kgf').appendChild(b); });
+$('#kgq').addEventListener('input', e => { kgQ = e.target.value.toLowerCase(); renderList(); });
+function renderList() {
+  const items = KN.filter(n => (!kgType||n.type===kgType) && (!kgQ || n.id.toLowerCase().includes(kgQ) || (n.synonyms||[]).some(s=>s.toLowerCase().includes(kgQ)) || (n.description||'').toLowerCase().includes(kgQ))).sort((a,b)=>a.type.localeCompare(b.type)||a.id.localeCompare(b.id));
+  $('#nlist').innerHTML = items.map(n => `<button type="button" data-id="${n.id}" aria-current="${n.id===kgSel}"><span class="dot" style="background:${typeColor(n.type)}"></span><span>${n.id}</span><span class="mono small muted" style="margin-left:auto">${KE.filter(e=>e.source===n.id||e.target===n.id).length}</span></button>`).join('') || '<div class="pad note">No node matches.</div>';
+  $$('#nlist button').forEach(b => b.addEventListener('click', () => { kgSel = b.dataset.id; renderList(); renderCard(); }));
+}
+function renderCard() {
+  const n = KN.find(x=>x.id===kgSel); const out = KE.filter(e=>e.source===kgSel), inn = KE.filter(e=>e.target===kgSel);
+  const nb = [...new Set([...out.map(e=>e.target), ...inn.map(e=>e.source)])];
+  const li = (e,o) => `<li>${o?'':`<a href="#graph" data-go="${e.source}">${e.source}</a> `}<span class="rel">— ${e.relation.replace(/_/g,' ')} →</span> ${o?`<a href="#graph" data-go="${e.target}">${e.target}</a>`:kgSel} <span class="chip ${e.verified?'ok':''}">${e.verified?'verified':'unverified'}</span></li>`;
+  $('#kgcard').innerHTML = `<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${n.id}</h3><span class="chip">${n.type}</span></div>
+    <p class="note" style="margin-top:4px">${n.description||''}${n.synonyms&&n.synonyms.length?` Also called: ${n.synonyms.join(', ')}.`:''}</p>
+    <div class="gbox" style="margin-top:12px"><svg id="egoSvg" viewBox="0 0 640 400" role="img" aria-label="Neighbourhood of ${n.id}"></svg></div>
+    <div class="grid g2" style="margin-top:12px"><div><b class="small">Outgoing (${out.length})</b><ul class="paths">${out.map(e=>li(e,true)).join('')||'<li>none</li>'}</ul><b class="small">Incoming (${inn.length})</b><ul class="paths">${inn.map(e=>li(e,false)).join('')||'<li>none</li>'}</ul></div></div>`;
+  $$('#kgcard [data-go]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); kgSel = a.dataset.go; renderList(); renderCard(); }));
+  const cx=320, cy=200, RX=125, RY=Math.min(150, 80+nb.length*7), nodes=[{id:kgSel,type:n.type,center:true,x:cx,y:cy}];
+  nb.forEach((id,i) => { const a = -Math.PI/2 + 2*Math.PI*i/nb.length; nodes.push({id,type:typeOf(id),x:cx+Math.cos(a)*RX,y:cy+Math.sin(a)*RY}); });
+  drawGraph($('#egoSvg'), nodes, [...out,...inn].map(e=>({source:e.source,target:e.target,relation:e.relation})), {r:7,fs:11,side:true,cx:cx,onPick:id=>{ kgSel=id; renderList(); renderCard(); }});
+}
+
+/* ---------- method + claims ---------- */
+$('#flow').innerHTML = [
+  ['fz','1 · Image','Chest X-ray','Resized, normalised, contrast-enhanced (CLAHE). Patients are split so none appears in two sets.',`${D.config.n_train} train · ${D.config.n_val} val · ${D.config.n_test} test`],
+  ['fz','2 · MedCLIP','Frozen encoder','Pre-trained medical image-text model. It gives each image and each disease sentence a 512-number embedding.','133.3M parameters, 0 trained'],
+  ['tr','3 · Adapter','Small trained layer','A residual multi-label layer on top of the embeddings. Epoch and thresholds chosen on validation.',`${D.config.adapter_epoch} epochs · macro AUC ${f3(macro(ADAP))}`],
+  ['gr','4 · Graph retrieval','Knowledge graph','Finds graph nodes near the image embedding and walks relations to nearby findings and anatomy.','46 nodes · 97 relations'],
+  ['gr','5 · Agent check','Evidence routine','Checks support and contradictions, retrieves again if needed, and writes an explanation with its limits.',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)}`]
+].map(s => `<div class="step ${s[0]}"><div class="n">${s[1]}</div><h3>${s[2]}</h3><p class="note">${s[3]}</p><div class="f">${s[4]}</div></div>`).join('');
+$('#can').innerHTML = [
+  `Adding a small adapter to the frozen MedCLIP features raises macro test AUC from ${f3(macro(BASE))} to ${f3(macro(ADAP))}, and the bootstrap interval for the gain excludes zero.`,
+  `The adapter fixes the weakest baseline finding: Cardiomegaly AUC ${f3(M('test',BASE,'Cardiomegaly').AUC)} to ${f3(M('test',ADAP,'Cardiomegaly').AUC)}. It lowers Atelectasis, ${f3(M('test',BASE,'Atelectasis').AUC)} to ${f3(M('test',ADAP,'Atelectasis').AUC)}.`,
+  `Agent evidence reranking improves pathology retrieval over plain graph retrieval (MRR ${f3(g.MRR)} to ${f3(ag.MRR)}).`,
+  'Every selection (adapter epoch, thresholds, fusion weights) was made on validation data only.',
+  'Train, validation and test share no patients.'].map(t=>`<li>${t}</li>`).join('');
+$('#leak').textContent = D.leak.status==='passed' ? 'Test labels were shuffled at random and the whole pipeline rerun. The adapter weights, chosen epoch, fusion weights and thresholds came out identical, so test labels cannot influence any selection. Checked: ' + D.leak.selection_fields_checked.join(', ') + '.' : 'Leakage check did not pass.';
+
+/* nav scroll-spy */
+const secs = $$('main section.s'), links = $$('#nav a');
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id)); }), {rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s => spy.observe(s));
+
+function redrawAll() { drawHeat(); renderGraph(); drawLab(); aucChart(); forest(); charts2(); renderCard(); }
+showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); renderList(); renderCard();
+</script>
+</body>
+</html>

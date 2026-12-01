@@ -1,0 +1,66 @@
+{
+  "seed": 42,
+  "device": "cpu",
+  "baseline_setting": "vs_normal + CLAHE",
+  "adapter_epoch": 30,
+  "graph_alpha": 0.0,
+  "adapter_graph_alpha": 0.0,
+  "agent_beta": 0.0,
+  "n_train": 3320,
+  "n_val": 977,
+  "n_test": 202,
+  "bootstrap_reps": 300,
+  "baseline_sha256": "addda9aee17cdb94ca7e836c10df9021cc025eed0ad116795f894cf6a332e73b",
+  "classes": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Pleural Effusion"
+  ],
+  "thresholds": {
+    "MedCLIP (selected Part 1)": [
+      0.4618275761604309,
+      0.35331910848617554,
+      0.6300344467163086,
+      0.5953177809715271,
+      0.6497758626937866
+    ],
+    "MedCLIP + Graph": [
+      0.4618275761604309,
+      0.35331910848617554,
+      0.6300344467163086,
+      0.5953177809715271,
+      0.6497758626937866
+    ],
+    "MedCLIP + Adapter": [
+      0.3331165313720703,
+      0.3229571580886841,
+      0.14574380218982697,
+      0.46565163135528564,
+      0.27861976623535156
+    ],
+    "MedCLIP + Adapter + Graph": [
+      0.3331165313720703,
+      0.3229571580886841,
+      0.14574380218982697,
+      0.46565163135528564,
+      0.27861976623535156
+    ],
+    "Full agent workflow": [
+      0.3331165313720703,
+      0.3229571580886841,
+      0.14574380218982697,
+      0.46565163135528564,
+      0.27861976623535156
+    ]
+  },
+  "versions": {
+    "python": "3.12.15",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "torch": "2.15.0"
+  },
+  "llm_enabled": false,
+  "clinical_use": false
+}

@@ -1,0 +1,1309 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "graph": {
+    "name": "Chest Radiology KG"
+  },
+  "nodes": [
+    {
+      "type": "disease",
+      "description": "no abnormality seen on the chest radiograph",
+      "synonyms": [
+        "normal chest",
+        "no acute cardiopulmonary process"
+      ],
+      "is_chexpert_label": true,
+      "id": "No Finding"
+    },
+    {
+      "type": "disease",
+      "description": "widening of the cardiac and mediastinal contour",
+      "synonyms": [
+        "widened mediastinum",
+        "mediastinal widening"
+      ],
+      "is_chexpert_label": true,
+      "id": "Enlarged Cardiomediastinum"
+    },
+    {
+      "type": "disease",
+      "description": "enlargement of the cardiac silhouette",
+      "synonyms": [
+        "enlarged heart",
+        "cardiac enlargement"
+      ],
+      "is_chexpert_label": true,
+      "id": "Cardiomegaly"
+    },
+    {
+      "type": "disease",
+      "description": "focal lesion of the lung such as a nodule or mass",
+      "synonyms": [
+        "nodule",
+        "mass",
+        "pulmonary lesion"
+      ],
+      "is_chexpert_label": true,
+      "id": "Lung Lesion"
+    },
+    {
+      "type": "disease",
+      "description": "area of increased density in the lung",
+      "synonyms": [
+        "opacity",
+        "airspace opacity",
+        "haziness"
+      ],
+      "is_chexpert_label": true,
+      "id": "Lung Opacity"
+    },
+    {
+      "type": "disease",
+      "description": "fluid in the lung interstitium or air spaces",
+      "synonyms": [
+        "pulmonary edema",
+        "interstitial edema",
+        "vascular congestion"
+      ],
+      "is_chexpert_label": true,
+      "id": "Edema"
+    },
+    {
+      "type": "disease",
+      "description": "air spaces filled with fluid, pus or cells",
+      "synonyms": [
+        "airspace consolidation",
+        "airspace disease"
+      ],
+      "is_chexpert_label": true,
+      "id": "Consolidation"
+    },
+    {
+      "type": "disease",
+      "description": "infection of the lung parenchyma",
+      "synonyms": [
+        "infection",
+        "infectious process"
+      ],
+      "is_chexpert_label": true,
+      "id": "Pneumonia"
+    },
+    {
+      "type": "disease",
+      "description": "partial or complete collapse of lung tissue",
+      "synonyms": [
+        "collapse",
+        "volume loss",
+        "subsegmental atelectasis"
+      ],
+      "is_chexpert_label": true,
+      "id": "Atelectasis"
+    },
+    {
+      "type": "disease",
+      "description": "air in the pleural space",
+      "synonyms": [
+        "collapsed lung",
+        "ptx"
+      ],
+      "is_chexpert_label": true,
+      "id": "Pneumothorax"
+    },
+    {
+      "type": "disease",
+      "description": "fluid in the pleural space",
+      "synonyms": [
+        "effusion",
+        "pleural fluid"
+      ],
+      "is_chexpert_label": true,
+      "id": "Pleural Effusion"
+    },
+    {
+      "type": "disease",
+      "description": "other pleural abnormality such as thickening or plaque",
+      "synonyms": [
+        "pleural thickening",
+        "pleural plaque"
+      ],
+      "is_chexpert_label": true,
+      "id": "Pleural Other"
+    },
+    {
+      "type": "disease",
+      "description": "break in a bone visible on the chest film",
+      "synonyms": [
+        "rib fracture",
+        "broken rib"
+      ],
+      "is_chexpert_label": true,
+      "id": "Fracture"
+    },
+    {
+      "type": "disease",
+      "description": "medical lines, tubes or devices in the chest",
+      "synonyms": [
+        "line",
+        "tube",
+        "catheter",
+        "pacemaker"
+      ],
+      "is_chexpert_label": true,
+      "id": "Support Devices"
+    },
+    {
+      "type": "finding",
+      "description": "heart shadow wider than about half of the chest width on a PA film",
+      "synonyms": [
+        "increased cardiothoracic ratio"
+      ],
+      "is_chexpert_label": false,
+      "id": "Enlarged cardiac silhouette"
+    },
+    {
+      "type": "finding",
+      "description": "mediastinum appears wider than expected",
+      "synonyms": [
+        "mediastinal widening"
+      ],
+      "is_chexpert_label": false,
+      "id": "Widened mediastinal contour"
+    },
+    {
+      "type": "finding",
+      "description": "the sharp angle between diaphragm and chest wall is lost",
+      "synonyms": [
+        "costophrenic blunting"
+      ],
+      "is_chexpert_label": false,
+      "id": "Blunted costophrenic angle"
+    },
+    {
+      "type": "finding",
+      "description": "curved upper edge of fluid tracking along the chest wall",
+      "synonyms": [
+        "fluid meniscus"
+      ],
+      "is_chexpert_label": false,
+      "id": "Meniscus sign"
+    },
+    {
+      "type": "finding",
+      "description": "air-filled bronchi visible inside dense lung",
+      "synonyms": [
+        "air bronchograms"
+      ],
+      "is_chexpert_label": false,
+      "id": "Air bronchogram"
+    },
+    {
+      "type": "finding",
+      "description": "loss of a normal border because adjacent lung is dense",
+      "synonyms": [
+        "loss of border"
+      ],
+      "is_chexpert_label": false,
+      "id": "Silhouette sign"
+    },
+    {
+      "type": "finding",
+      "description": "short horizontal lines at the lung periphery",
+      "synonyms": [
+        "septal lines"
+      ],
+      "is_chexpert_label": false,
+      "id": "Kerley B lines"
+    },
+    {
+      "type": "finding",
+      "description": "thickened bronchial walls seen end-on",
+      "synonyms": [
+        "bronchial wall thickening"
+      ],
+      "is_chexpert_label": false,
+      "id": "Peribronchial cuffing"
+    },
+    {
+      "type": "finding",
+      "description": "upper lung vessels larger than normal",
+      "synonyms": [
+        "cephalization"
+      ],
+      "is_chexpert_label": false,
+      "id": "Upper lobe vascular redistribution"
+    },
+    {
+      "type": "finding",
+      "description": "thin white line of the lung edge separated from the chest wall",
+      "synonyms": [
+        "pleural line"
+      ],
+      "is_chexpert_label": false,
+      "id": "Visceral pleural line"
+    },
+    {
+      "type": "finding",
+      "description": "no lung vessels seen beyond the lung edge",
+      "synonyms": [
+        "absent lung markings"
+      ],
+      "is_chexpert_label": false,
+      "id": "Absent peripheral lung markings"
+    },
+    {
+      "type": "finding",
+      "description": "abnormally deep lateral costophrenic angle on a supine film",
+      "synonyms": [
+        "deep sulcus"
+      ],
+      "is_chexpert_label": false,
+      "id": "Deep sulcus sign"
+    },
+    {
+      "type": "finding",
+      "description": "part of the lung is smaller than expected",
+      "synonyms": [
+        "reduced lung volume"
+      ],
+      "is_chexpert_label": false,
+      "id": "Volume loss"
+    },
+    {
+      "type": "finding",
+      "description": "mediastinum displaced to one side",
+      "synonyms": [
+        "tracheal deviation"
+      ],
+      "is_chexpert_label": false,
+      "id": "Mediastinal shift"
+    },
+    {
+      "type": "finding",
+      "description": "one side of the diaphragm sits higher than normal",
+      "synonyms": [
+        "raised hemidiaphragm"
+      ],
+      "is_chexpert_label": false,
+      "id": "Elevated hemidiaphragm"
+    },
+    {
+      "type": "finding",
+      "description": "hazy increased density that does not hide vessels",
+      "synonyms": [
+        "ground glass"
+      ],
+      "is_chexpert_label": false,
+      "id": "Ground-glass opacity"
+    },
+    {
+      "type": "finding",
+      "description": "round opacity up to 3 cm",
+      "synonyms": [
+        "nodule"
+      ],
+      "is_chexpert_label": false,
+      "id": "Pulmonary nodule"
+    },
+    {
+      "type": "finding",
+      "description": "round opacity larger than 3 cm",
+      "synonyms": [
+        "mass"
+      ],
+      "is_chexpert_label": false,
+      "id": "Pulmonary mass"
+    },
+    {
+      "type": "finding",
+      "description": "discontinuity of the bone outline",
+      "synonyms": [
+        "cortical disruption"
+      ],
+      "is_chexpert_label": false,
+      "id": "Cortical break"
+    },
+    {
+      "type": "finding",
+      "description": "thickened pleura along the chest wall",
+      "synonyms": [
+        "pleural plaque"
+      ],
+      "is_chexpert_label": false,
+      "id": "Pleural thickening"
+    },
+    {
+      "type": "finding",
+      "description": "a man-made linear device visible on the film",
+      "synonyms": [
+        "catheter",
+        "endotracheal tube"
+      ],
+      "is_chexpert_label": false,
+      "id": "Line or tube projecting over chest"
+    },
+    {
+      "type": "anatomy",
+      "description": "the heart",
+      "synonyms": [],
+      "is_chexpert_label": false,
+      "id": "Heart"
+    },
+    {
+      "type": "anatomy",
+      "description": "central compartment of the chest",
+      "synonyms": [],
+      "is_chexpert_label": false,
+      "id": "Mediastinum"
+    },
+    {
+      "type": "anatomy",
+      "description": "the functional lung tissue",
+      "synonyms": [
+        "lung"
+      ],
+      "is_chexpert_label": false,
+      "id": "Lung parenchyma"
+    },
+    {
+      "type": "anatomy",
+      "description": "lower part of the lungs",
+      "synonyms": [
+        "lower lung zone"
+      ],
+      "is_chexpert_label": false,
+      "id": "Lung base"
+    },
+    {
+      "type": "anatomy",
+      "description": "upper part of the lungs",
+      "synonyms": [
+        "upper lobe"
+      ],
+      "is_chexpert_label": false,
+      "id": "Upper lung zone"
+    },
+    {
+      "type": "anatomy",
+      "description": "outer edge of the lungs",
+      "synonyms": [],
+      "is_chexpert_label": false,
+      "id": "Lung periphery"
+    },
+    {
+      "type": "anatomy",
+      "description": "space between lung and chest wall",
+      "synonyms": [
+        "pleura"
+      ],
+      "is_chexpert_label": false,
+      "id": "Pleural space"
+    },
+    {
+      "type": "anatomy",
+      "description": "angle between diaphragm and chest wall",
+      "synonyms": [],
+      "is_chexpert_label": false,
+      "id": "Costophrenic angle"
+    },
+    {
+      "type": "anatomy",
+      "description": "muscle under the lungs",
+      "synonyms": [
+        "hemidiaphragm"
+      ],
+      "is_chexpert_label": false,
+      "id": "Diaphragm"
+    },
+    {
+      "type": "anatomy",
+      "description": "bones of the chest wall",
+      "synonyms": [
+        "bony thorax"
+      ],
+      "is_chexpert_label": false,
+      "id": "Ribs"
+    },
+    {
+      "type": "anatomy",
+      "description": "airways inside the lungs",
+      "synonyms": [],
+      "is_chexpert_label": false,
+      "id": "Bronchi"
+    }
+  ],
+  "edges": [
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Enlarged Cardiomediastinum",
+      "target": "Enlarged Cardiomediastinum",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Cardiomegaly",
+      "target": "Cardiomegaly",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Lung Lesion",
+      "target": "Lung Lesion",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Lung Opacity",
+      "target": "Lung Opacity",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Edema",
+      "target": "Edema",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Consolidation",
+      "target": "Consolidation",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Pneumonia",
+      "target": "Pneumonia",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Atelectasis",
+      "target": "Atelectasis",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Pneumothorax",
+      "target": "Pneumothorax",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Pleural Other",
+      "target": "Pleural Other",
+      "key": "excludes"
+    },
+    {
+      "relation": "excludes",
+      "weight": 0.3,
+      "verified": false,
+      "source": "No Finding",
+      "reference_hint": "Radiopaedia / Fleischner glossary: No Finding - Fracture",
+      "target": "Fracture",
+      "key": "excludes"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Enlarged Cardiomediastinum",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Enlarged Cardiomediastinum - Cardiomegaly",
+      "target": "Cardiomegaly",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Enlarged Cardiomediastinum",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Enlarged Cardiomediastinum - Mediastinum",
+      "target": "Mediastinum",
+      "key": "located_in"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Cardiomegaly",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cardiomegaly - Edema",
+      "target": "Edema",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Cardiomegaly",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cardiomegaly - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Cardiomegaly",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Enlarged Cardiomediastinum - Cardiomegaly",
+      "target": "Enlarged Cardiomediastinum",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Cardiomegaly",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cardiomegaly - Heart",
+      "target": "Heart",
+      "key": "located_in"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Lung Lesion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Lung Lesion - Pneumonia",
+      "target": "Pneumonia",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Lung Lesion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Lung Lesion - Lung parenchyma",
+      "target": "Lung parenchyma",
+      "key": "located_in"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Lung Opacity",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Lung Opacity - Lung parenchyma",
+      "target": "Lung parenchyma",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Edema - Lung Opacity",
+      "target": "Lung Opacity",
+      "key": "indicates"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cardiomegaly - Edema",
+      "target": "Cardiomegaly",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Edema - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Edema",
+      "target": "Pneumonia",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Edema",
+      "target": "Consolidation",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Edema",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Edema - Lung parenchyma",
+      "target": "Lung parenchyma",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Pneumonia",
+      "target": "Pneumonia",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Lung Opacity",
+      "target": "Lung Opacity",
+      "key": "indicates"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Atelectasis",
+      "target": "Atelectasis",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Atelectasis",
+      "target": "Atelectasis",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Edema",
+      "target": "Edema",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Consolidation",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Lung parenchyma",
+      "target": "Lung parenchyma",
+      "key": "located_in"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pneumonia",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Pneumonia",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Atelectasis",
+      "target": "Atelectasis",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Pneumonia",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Edema",
+      "target": "Edema",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Pneumonia",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Lung Lesion - Pneumonia",
+      "target": "Lung Lesion",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pneumonia",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Lung parenchyma",
+      "target": "Lung parenchyma",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Atelectasis - Lung Opacity",
+      "target": "Lung Opacity",
+      "key": "indicates"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Atelectasis",
+      "target": "Pleural Effusion",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Atelectasis",
+      "target": "Consolidation",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Consolidation - Atelectasis",
+      "target": "Consolidation",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Atelectasis",
+      "target": "Pneumonia",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Atelectasis",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Atelectasis - Lung base",
+      "target": "Lung base",
+      "key": "located_in"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pneumothorax",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Fracture - Pneumothorax",
+      "target": "Fracture",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pneumothorax",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumothorax - Pleural space",
+      "target": "Pleural space",
+      "key": "located_in"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cardiomegaly - Pleural Effusion",
+      "target": "Cardiomegaly",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Edema - Pleural Effusion",
+      "target": "Edema",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Atelectasis",
+      "target": "Atelectasis",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pneumonia - Pleural Effusion",
+      "target": "Pneumonia",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Pleural Other",
+      "target": "Pleural Other",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Pleural space",
+      "target": "Pleural space",
+      "key": "located_in"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pleural Effusion",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Costophrenic angle",
+      "target": "Costophrenic angle",
+      "key": "located_in"
+    },
+    {
+      "relation": "differential_diagnosis",
+      "weight": 0.5,
+      "verified": false,
+      "source": "Pleural Other",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Effusion - Pleural Other",
+      "target": "Pleural Effusion",
+      "key": "differential_diagnosis"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pleural Other",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural Other - Pleural space",
+      "target": "Pleural space",
+      "key": "located_in"
+    },
+    {
+      "relation": "co_occurs_with",
+      "weight": 0.6,
+      "verified": false,
+      "source": "Fracture",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Fracture - Pneumothorax",
+      "target": "Pneumothorax",
+      "key": "co_occurs_with"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Fracture",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Fracture - Ribs",
+      "target": "Ribs",
+      "key": "located_in"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Support Devices",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Support Devices - Mediastinum",
+      "target": "Mediastinum",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Enlarged cardiac silhouette",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Enlarged cardiac silhouette - Cardiomegaly",
+      "target": "Cardiomegaly",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Enlarged cardiac silhouette",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Enlarged cardiac silhouette - Heart",
+      "target": "Heart",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Widened mediastinal contour",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Widened mediastinal contour - Enlarged Cardiomediastinum",
+      "target": "Enlarged Cardiomediastinum",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Widened mediastinal contour",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Widened mediastinal contour - Mediastinum",
+      "target": "Mediastinum",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Blunted costophrenic angle",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Blunted costophrenic angle - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Blunted costophrenic angle",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Blunted costophrenic angle - Costophrenic angle",
+      "target": "Costophrenic angle",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Meniscus sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Meniscus sign - Pleural Effusion",
+      "target": "Pleural Effusion",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Meniscus sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Meniscus sign - Lung base",
+      "target": "Lung base",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Air bronchogram",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Air bronchogram - Consolidation",
+      "target": "Consolidation",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Air bronchogram",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Air bronchogram - Bronchi",
+      "target": "Bronchi",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Silhouette sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Silhouette sign - Consolidation",
+      "target": "Consolidation",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Silhouette sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Silhouette sign - Atelectasis",
+      "target": "Atelectasis",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Kerley B lines",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Kerley B lines - Edema",
+      "target": "Edema",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Kerley B lines",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Kerley B lines - Lung periphery",
+      "target": "Lung periphery",
+      "key": "located_in"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Kerley B lines",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Kerley B lines - Lung base",
+      "target": "Lung base",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Peribronchial cuffing",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Peribronchial cuffing - Edema",
+      "target": "Edema",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Peribronchial cuffing",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Peribronchial cuffing - Bronchi",
+      "target": "Bronchi",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Upper lobe vascular redistribution",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Upper lobe vascular redistribution - Edema",
+      "target": "Edema",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Upper lobe vascular redistribution",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Upper lobe vascular redistribution - Upper lung zone",
+      "target": "Upper lung zone",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Visceral pleural line",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Visceral pleural line - Pneumothorax",
+      "target": "Pneumothorax",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Visceral pleural line",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Visceral pleural line - Lung periphery",
+      "target": "Lung periphery",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Absent peripheral lung markings",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Absent peripheral lung markings - Pneumothorax",
+      "target": "Pneumothorax",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Absent peripheral lung markings",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Absent peripheral lung markings - Lung periphery",
+      "target": "Lung periphery",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Deep sulcus sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Deep sulcus sign - Pneumothorax",
+      "target": "Pneumothorax",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Deep sulcus sign",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Deep sulcus sign - Costophrenic angle",
+      "target": "Costophrenic angle",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Volume loss",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Volume loss - Atelectasis",
+      "target": "Atelectasis",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Mediastinal shift",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Mediastinal shift - Atelectasis",
+      "target": "Atelectasis",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Mediastinal shift",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Mediastinal shift - Mediastinum",
+      "target": "Mediastinum",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Elevated hemidiaphragm",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Elevated hemidiaphragm - Atelectasis",
+      "target": "Atelectasis",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Elevated hemidiaphragm",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Elevated hemidiaphragm - Diaphragm",
+      "target": "Diaphragm",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Ground-glass opacity",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Ground-glass opacity - Lung Opacity",
+      "target": "Lung Opacity",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Pulmonary nodule",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pulmonary nodule - Lung Lesion",
+      "target": "Lung Lesion",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Pulmonary mass",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pulmonary mass - Lung Lesion",
+      "target": "Lung Lesion",
+      "key": "indicates"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Cortical break",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cortical break - Fracture",
+      "target": "Fracture",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Cortical break",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Cortical break - Ribs",
+      "target": "Ribs",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Pleural thickening",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural thickening - Pleural Other",
+      "target": "Pleural Other",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Pleural thickening",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Pleural thickening - Pleural space",
+      "target": "Pleural space",
+      "key": "located_in"
+    },
+    {
+      "relation": "indicates",
+      "weight": 1.0,
+      "verified": false,
+      "source": "Line or tube projecting over chest",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Line or tube projecting over chest - Support Devices",
+      "target": "Support Devices",
+      "key": "indicates"
+    },
+    {
+      "relation": "located_in",
+      "weight": 0.4,
+      "verified": false,
+      "source": "Line or tube projecting over chest",
+      "reference_hint": "Radiopaedia / Fleischner glossary: Line or tube projecting over chest - Mediastinum",
+      "target": "Mediastinum",
+      "key": "located_in"
+    }
+  ]
+}

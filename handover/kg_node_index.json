@@ -1,0 +1,278 @@
+[
+  {
+    "index": 0,
+    "node": "Absent peripheral lung markings",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 1,
+    "node": "Air bronchogram",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 2,
+    "node": "Atelectasis",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 3,
+    "node": "Blunted costophrenic angle",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 4,
+    "node": "Bronchi",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 5,
+    "node": "Cardiomegaly",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 6,
+    "node": "Consolidation",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 7,
+    "node": "Cortical break",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 8,
+    "node": "Costophrenic angle",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 9,
+    "node": "Deep sulcus sign",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 10,
+    "node": "Diaphragm",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 11,
+    "node": "Edema",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 12,
+    "node": "Elevated hemidiaphragm",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 13,
+    "node": "Enlarged Cardiomediastinum",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 14,
+    "node": "Enlarged cardiac silhouette",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 15,
+    "node": "Fracture",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 16,
+    "node": "Ground-glass opacity",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 17,
+    "node": "Heart",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 18,
+    "node": "Kerley B lines",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 19,
+    "node": "Line or tube projecting over chest",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 20,
+    "node": "Lung Lesion",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 21,
+    "node": "Lung Opacity",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 22,
+    "node": "Lung base",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 23,
+    "node": "Lung parenchyma",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 24,
+    "node": "Lung periphery",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 25,
+    "node": "Mediastinal shift",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 26,
+    "node": "Mediastinum",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 27,
+    "node": "Meniscus sign",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 28,
+    "node": "No Finding",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 29,
+    "node": "Peribronchial cuffing",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 30,
+    "node": "Pleural Effusion",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 31,
+    "node": "Pleural Other",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 32,
+    "node": "Pleural space",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 33,
+    "node": "Pleural thickening",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 34,
+    "node": "Pneumonia",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 35,
+    "node": "Pneumothorax",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 36,
+    "node": "Pulmonary mass",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 37,
+    "node": "Pulmonary nodule",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 38,
+    "node": "Ribs",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 39,
+    "node": "Silhouette sign",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 40,
+    "node": "Support Devices",
+    "type": "disease",
+    "is_chexpert_label": true
+  },
+  {
+    "index": 41,
+    "node": "Upper lobe vascular redistribution",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 42,
+    "node": "Upper lung zone",
+    "type": "anatomy",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 43,
+    "node": "Visceral pleural line",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 44,
+    "node": "Volume loss",
+    "type": "finding",
+    "is_chexpert_label": false
+  },
+  {
+    "index": 45,
+    "node": "Widened mediastinal contour",
+    "type": "finding",
+    "is_chexpert_label": false
+  }
+]
