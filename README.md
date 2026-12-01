@@ -2,7 +2,7 @@
 
 Deep Learning Principles and Practice, School of Software and Artificial Intelligence, Yunnan University.
 
-**Live demo:** `https://<github-user>.github.io/<repo-name>/` (GitHub Pages, built from [`docs/`](docs/index.html))
+**Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html))
 
 A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small trained adapter improves its scores, a hand-built medical knowledge graph supplies background evidence, and a deterministic evidence-checking agent writes an explanation with its limits. Everything is evaluated on a held-out, patient-level test split.
 
