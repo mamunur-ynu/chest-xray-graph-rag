@@ -1,5 +1,8 @@
 # Kaggle setup
 
+**Team notebook (all three members have access):** https://www.kaggle.com/code/fahimm2882/deep-learning
+It now holds the final version (version 15, run on GPU T4 x2, all scoreboard lines OK; adapter AUC 0.8552 on GPU vs 0.8561 on CPU, a tiny floating-point difference). Older versions stay in its version history. Mamun's own copy is described below.
+
 **Already done and verified:** private notebook `Chest X-ray Graph-RAG - Final Team Notebook` (owner `mamunurrashidmim`, shared with `fahimm2882`) attached to the private dataset `Mamun Part 1 verified cache`. Version 3 ran on CPU in 208 s without errors. Its team scoreboard printed OK for baseline AUC 0.7433, adapter AUC 0.8561, graph weight 0 and retrieval MRR 0.319 to 0.388 (128 scored, 74 excluded).
 
 https://www.kaggle.com/code/mamunurrashidmim/chest-x-ray-graph-rag-final-team-notebook
