@@ -1,0 +1,70 @@
+{
+  "Atelectasis": [
+    "minimal trace atelectasis at the left lung zone",
+    " trace atelectasis at the left lower lobe",
+    " subsegmental atelectasis at the left lung base",
+    "minimal retrocardiac atelectasis at the right lower lobe",
+    "mild subsegmental atelectasis at the mid lung zone",
+    " residual atelectasis at the right lung zone",
+    " bandlike atelectasis at the bilateral lung bases",
+    " bibasilar atelectasis at the right lung base",
+    "minimal retrocardiac atelectasis at the left lower lobe",
+    " trace atelectasis at the left lung base"
+  ],
+  "Cardiomegaly": [
+    " ap erect chest radiograph demonstrates the heart size is the upper limits of normal ",
+    " cardiac silhouette size is mildly enlarged ",
+    " heart size is at the upper limits of normal ",
+    " cardiomegaly which is unchanged ",
+    " redemonstration of cardiomegaly ",
+    " heart size is borderline enlarged ",
+    " cardiac silhouette size is upper limits of normal ",
+    " mildly enlarged cardiac silhouette, likely left ventricular enlargement. other chambers are less prominent ",
+    " cardiomegaly unchanged ",
+    " heart size remains at mildly enlarged "
+  ],
+  "Consolidation": [
+    "increased reticular consolidation at the right lower lobe",
+    "improved airspace consolidation at the upper lung zone",
+    "apperance of reticular consolidation at the left lower lobe",
+    " bilateral consolidation at the right lung base",
+    "improved partial consolidation at the left lung base",
+    "increased bilateral consolidation at the left lower lobe",
+    "apperance of airspace consolidation at the left lung base",
+    "apperance of retrocardiac consolidation at the right lung base",
+    "apperance of airspace consolidation at the right lower lobe",
+    "improved partial consolidation at the right lower lobe"
+  ],
+  "Edema": [
+    "moderate trace interstitial edema ",
+    "improvement in trace interstitial edema ",
+    "moderate pulmonary interstitial edema ",
+    "presistent pulmonary edema ",
+    "mild trace interstitial edema ",
+    "moderate pulmonary edema ",
+    " pulmonary edema ",
+    " pulmonary interstitial edema ",
+    "improvement in pulmonary edema ",
+    "mild pulmonary interstitial edema "
+  ],
+  "Pleural Effusion": [
+    "small tiny bilateral pleural effusion",
+    "small left bilateral pleural effusion",
+    "small right subpulmonic pleural effusion",
+    "increased right bilateral pleural effusion",
+    "stable right bilateral pleural effusion",
+    " tiny bilateral pleural effusion",
+    " right bilateral pleural effusion",
+    "stable tiny bilateral pleural effusion",
+    "increased right bilateral pleural effusion",
+    "stable right subpulmonic pleural effusion"
+  ],
+  "_normal": [
+    "no acute cardiopulmonary process",
+    "the lungs are clear",
+    "normal chest radiograph",
+    "no pleural effusion or pneumothorax",
+    "heart size is normal",
+    "no focal consolidation"
+  ]
+}

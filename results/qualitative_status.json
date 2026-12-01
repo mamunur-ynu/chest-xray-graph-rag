@@ -1,0 +1,62 @@
+[
+  {
+    "image_index": 4301,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4301_baseline_attribution.png"
+  },
+  {
+    "image_index": 4302,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4302_baseline_attribution.png"
+  },
+  {
+    "image_index": 4297,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4297_baseline_attribution.png"
+  },
+  {
+    "image_index": 4305,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4305_baseline_attribution.png"
+  },
+  {
+    "image_index": 4309,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4309_baseline_attribution.png"
+  },
+  {
+    "image_index": 4299,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4299_baseline_attribution.png"
+  },
+  {
+    "image_index": 4298,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4298_baseline_attribution.png"
+  },
+  {
+    "image_index": 4300,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4300_baseline_attribution.png"
+  },
+  {
+    "image_index": 4303,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4303_baseline_attribution.png"
+  },
+  {
+    "image_index": 4304,
+    "original_xray_available": false,
+    "baseline_overlay_available": true,
+    "figure": "case_4304_baseline_attribution.png"
+  }
+]

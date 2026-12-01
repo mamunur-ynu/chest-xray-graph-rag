@@ -1,0 +1,41 @@
+{
+  "backbone": "resnet",
+  "n_train_patients": 1500,
+  "val_fraction": 0.2,
+  "clahe_options": [
+    false,
+    true
+  ],
+  "seed": 42,
+  "eval_labels": [
+    "Atelectasis",
+    "Cardiomegaly",
+    "Consolidation",
+    "Edema",
+    "Pleural Effusion"
+  ],
+  "score_method": "vs_normal",
+  "use_clahe": true,
+  "val_auc_by_setting": {
+    "raw": 0.36497161381724397,
+    "softmax5": 0.5163872580553892,
+    "vs_normal": 0.6515024811372058,
+    "raw + CLAHE": 0.3726632709673424,
+    "softmax5 + CLAHE": 0.5248735331060183,
+    "vs_normal + CLAHE": 0.6620317787331104
+  },
+  "medclip_frozen": true,
+  "n_reports": 18771,
+  "image_size": 224,
+  "img_mean": 0.5862785803043838,
+  "img_std": 0.27950088968644304,
+  "uncertain_policy": {
+    "u_ones": [
+      "Atelectasis",
+      "Edema"
+    ],
+    "others": "u_zeros"
+  },
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1"
+}

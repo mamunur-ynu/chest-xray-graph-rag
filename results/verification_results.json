@@ -1,0 +1,62 @@
+[
+  {
+    "section": "Part 2.1 - Validate inputs and preserve the selected baseline",
+    "status": "passed",
+    "seconds": 2.26
+  },
+  {
+    "section": "Part 2.2 - Train a residual multilabel adapter; select the checkpoint on validation only",
+    "status": "passed",
+    "seconds": 2.75
+  },
+  {
+    "section": "Part 2.3 - Signed relation-aware graph evidence; no untrained GAT",
+    "status": "passed",
+    "seconds": 0.02
+  },
+  {
+    "section": "Part 2.4 - Actual evidence checks, per-candidate conflicts, and effective second retrieval",
+    "status": "passed",
+    "seconds": 2.19
+  },
+  {
+    "section": "Part 2.5 - Freeze validation-selected fusion weights; preserve nested ablations",
+    "status": "passed",
+    "seconds": 0.06
+  },
+  {
+    "section": "Part 2.6 - Evidence-grounded explanations with honest attribution and optional checked LLM rewriting",
+    "status": "passed",
+    "seconds": 0.0
+  },
+  {
+    "section": "Part 3.1 - Frozen test diagnosis metrics, per-label supports, and patient bootstrap uncertainty",
+    "status": "passed",
+    "seconds": 6.05
+  },
+  {
+    "section": "Part 3.2 - Retrieval among all pathology labels, including distractors",
+    "status": "passed",
+    "seconds": 0.04
+  },
+  {
+    "section": "Part 3.3 - Qualitative cases selected without looking at test outcomes",
+    "status": "passed",
+    "seconds": 0.79
+  },
+  {
+    "section": "Part 3.4 - Per-image predictions and explicit failure analysis",
+    "status": "passed",
+    "seconds": 0.1
+  },
+  {
+    "section": "Part 3.5 - Plots and a report generated from the measured results",
+    "status": "passed",
+    "seconds": 0.06
+  },
+  {
+    "section": "Part 3.6 - Regression checks and reproducible archive",
+    "status": "passed",
+    "seconds": 0.57
+  }
+]

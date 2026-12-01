@@ -1,0 +1,1153 @@
+[
+  {
+    "image_index": 4301,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64545/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: Atelectasis, Pleural Effusion\nCandidate knowledge (not confirmed visual findings):\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Lung parenchyma: Consolidation -[located_in]-> Lung parenchyma\n- Heart: Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly ; Cardiomegaly -[located_in]-> Heart\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Kerley B lines: direct semantic retrieval; no traversed edge\n- Bronchi: Peribronchial cuffing -[located_in]-> Bronchi\nUnresolved checks: Atelectasis, Pleural Effusion\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4301,
+      "predicted_labels": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "candidate_knowledge": [
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Heart",
+          "path": [
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Cardiomegaly",
+              "relation": "located_in",
+              "target": "Heart",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Kerley B lines",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Bronchi",
+          "path": [
+            {
+              "source": "Peribronchial cuffing",
+              "relation": "located_in",
+              "target": "Bronchi",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_00.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Atelectasis",
+      "Pleural Effusion"
+    ]
+  },
+  {
+    "image_index": 4302,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64546/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: Atelectasis, Pleural Effusion\nCandidate knowledge (not confirmed visual findings):\n- Consolidation: direct semantic retrieval; no traversed edge\n- Edema: direct semantic retrieval; no traversed edge\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\n- Pleural Other: direct semantic retrieval; no traversed edge\n- Pleural Effusion: Blunted costophrenic angle -[indicates]-> Pleural Effusion\n- Blunted costophrenic angle: direct semantic retrieval; no traversed edge\n- Cardiomegaly: Edema -[co_occurs_with]-> Cardiomegaly\n- Lung Lesion: Consolidation -[indicates]-> Pneumonia ; Pneumonia -[differential_diagnosis]-> Lung Lesion\nUnresolved checks: Atelectasis, Pleural Effusion\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4302,
+      "predicted_labels": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "candidate_knowledge": [
+        {
+          "node": "Consolidation",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Edema",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Pleural Other",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Pleural Effusion",
+          "path": [
+            {
+              "source": "Blunted costophrenic angle",
+              "relation": "indicates",
+              "target": "Pleural Effusion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Blunted costophrenic angle",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Cardiomegaly",
+          "path": [
+            {
+              "source": "Edema",
+              "relation": "co_occurs_with",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung Lesion",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Pneumonia",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Pneumonia",
+              "relation": "differential_diagnosis",
+              "target": "Lung Lesion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_01.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Atelectasis",
+      "Cardiomegaly"
+    ]
+  },
+  {
+    "image_index": 4297,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64541/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: Atelectasis\nCandidate knowledge (not confirmed visual findings):\n- Lung Lesion: Consolidation -[indicates]-> Pneumonia ; Pneumonia -[differential_diagnosis]-> Lung Lesion\n- Cardiomegaly: Widened mediastinal contour -[indicates]-> Enlarged Cardiomediastinum ; Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly\n- Lung Opacity: Consolidation -[indicates]-> Lung Opacity\n- Pleural Effusion: Consolidation -[indicates]-> Pneumonia ; Pneumonia -[co_occurs_with]-> Pleural Effusion\n- Elevated hemidiaphragm: direct semantic retrieval; no traversed edge\n- Diaphragm: Elevated hemidiaphragm -[located_in]-> Diaphragm\n- Enlarged Cardiomediastinum: Widened mediastinal contour -[indicates]-> Enlarged Cardiomediastinum\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4297,
+      "predicted_labels": [
+        "Atelectasis"
+      ],
+      "candidate_knowledge": [
+        {
+          "node": "Lung Lesion",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Pneumonia",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Pneumonia",
+              "relation": "differential_diagnosis",
+              "target": "Lung Lesion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Cardiomegaly",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "indicates",
+              "target": "Enlarged Cardiomediastinum",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung Opacity",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Lung Opacity",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Pleural Effusion",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Pneumonia",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Pneumonia",
+              "relation": "co_occurs_with",
+              "target": "Pleural Effusion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Elevated hemidiaphragm",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Diaphragm",
+          "path": [
+            {
+              "source": "Elevated hemidiaphragm",
+              "relation": "located_in",
+              "target": "Diaphragm",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Enlarged Cardiomediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "indicates",
+              "target": "Enlarged Cardiomediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_02.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Cardiomegaly"
+    ]
+  },
+  {
+    "image_index": 4305,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64548/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: Atelectasis, Pleural Effusion\nCandidate knowledge (not confirmed visual findings):\n- Consolidation: direct semantic retrieval; no traversed edge\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\n- Lung parenchyma: Consolidation -[located_in]-> Lung parenchyma\n- Bronchi: Peribronchial cuffing -[located_in]-> Bronchi\n- Pleural space: Pleural thickening -[located_in]-> Pleural space\n- Lung base: Mediastinal shift -[indicates]-> Atelectasis ; Atelectasis -[located_in]-> Lung base\nUnresolved checks: Atelectasis, Pleural Effusion\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4305,
+      "predicted_labels": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "candidate_knowledge": [
+        {
+          "node": "Consolidation",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Bronchi",
+          "path": [
+            {
+              "source": "Peribronchial cuffing",
+              "relation": "located_in",
+              "target": "Bronchi",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Pleural space",
+          "path": [
+            {
+              "source": "Pleural thickening",
+              "relation": "located_in",
+              "target": "Pleural space",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung base",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Atelectasis",
+              "relation": "located_in",
+              "target": "Lung base",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [
+        "Atelectasis",
+        "Pleural Effusion"
+      ],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_03.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Pleural Effusion"
+    ]
+  },
+  {
+    "image_index": 4309,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64552/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: Consolidation, Pleural Effusion\nCandidate knowledge (not confirmed visual findings):\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Enlarged Cardiomediastinum: direct semantic retrieval; no traversed edge\n- Pneumonia: direct semantic retrieval; no traversed edge\n- Bronchi: Peribronchial cuffing -[located_in]-> Bronchi\n- Lung parenchyma: Consolidation -[located_in]-> Lung parenchyma\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Lung base: Mediastinal shift -[indicates]-> Atelectasis ; Atelectasis -[located_in]-> Lung base\nUnresolved checks: Consolidation, Pleural Effusion\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4309,
+      "predicted_labels": [
+        "Consolidation",
+        "Pleural Effusion"
+      ],
+      "candidate_knowledge": [
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Enlarged Cardiomediastinum",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Pneumonia",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Bronchi",
+          "path": [
+            {
+              "source": "Peribronchial cuffing",
+              "relation": "located_in",
+              "target": "Bronchi",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung base",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Atelectasis",
+              "relation": "located_in",
+              "target": "Lung base",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [
+        "Consolidation",
+        "Pleural Effusion"
+      ],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_04.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Consolidation",
+      "Edema",
+      "Pleural Effusion"
+    ]
+  },
+  {
+    "image_index": 4299,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64543/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: No target label crossed its validation-selected threshold.\nCandidate knowledge (not confirmed visual findings):\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Lung parenchyma: Consolidation -[located_in]-> Lung parenchyma\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Kerley B lines: direct semantic retrieval; no traversed edge\n- Pneumonia: Consolidation -[indicates]-> Pneumonia\n- Lung base: Kerley B lines -[located_in]-> Lung base\n- Consolidation: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4299,
+      "predicted_labels": [],
+      "candidate_knowledge": [
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Kerley B lines",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Pneumonia",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Pneumonia",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung base",
+          "path": [
+            {
+              "source": "Kerley B lines",
+              "relation": "located_in",
+              "target": "Lung base",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Consolidation",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_05.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": [
+      "Edema"
+    ]
+  },
+  {
+    "image_index": 4298,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64542/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: No target label crossed its validation-selected threshold.\nCandidate knowledge (not confirmed visual findings):\n- Silhouette sign: direct semantic retrieval; no traversed edge\n- Pleural Other: direct semantic retrieval; no traversed edge\n- Lung Opacity: Silhouette sign -[indicates]-> Consolidation ; Consolidation -[indicates]-> Lung Opacity\n- Cardiomegaly: Widened mediastinal contour -[indicates]-> Enlarged Cardiomediastinum ; Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly\n- Pleural space: Pleural Other -[located_in]-> Pleural space\n- Costophrenic angle: Pleural Other -[differential_diagnosis]-> Pleural Effusion ; Pleural Effusion -[located_in]-> Costophrenic angle\n- Pleural Effusion: Pleural Other -[differential_diagnosis]-> Pleural Effusion\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4298,
+      "predicted_labels": [],
+      "candidate_knowledge": [
+        {
+          "node": "Silhouette sign",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Pleural Other",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Lung Opacity",
+          "path": [
+            {
+              "source": "Silhouette sign",
+              "relation": "indicates",
+              "target": "Consolidation",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Consolidation",
+              "relation": "indicates",
+              "target": "Lung Opacity",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Cardiomegaly",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "indicates",
+              "target": "Enlarged Cardiomediastinum",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Pleural space",
+          "path": [
+            {
+              "source": "Pleural Other",
+              "relation": "located_in",
+              "target": "Pleural space",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Costophrenic angle",
+          "path": [
+            {
+              "source": "Pleural Other",
+              "relation": "differential_diagnosis",
+              "target": "Pleural Effusion",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Pleural Effusion",
+              "relation": "located_in",
+              "target": "Costophrenic angle",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Pleural Effusion",
+          "path": [
+            {
+              "source": "Pleural Other",
+              "relation": "differential_diagnosis",
+              "target": "Pleural Effusion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_06.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": []
+  },
+  {
+    "image_index": 4300,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64544/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: No target label crossed its validation-selected threshold.\nCandidate knowledge (not confirmed visual findings):\n- Cardiomegaly: Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Enlarged Cardiomediastinum: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Heart: Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly ; Cardiomegaly -[located_in]-> Heart\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Pleural Effusion: Pleural Other -[differential_diagnosis]-> Pleural Effusion\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4300,
+      "predicted_labels": [],
+      "candidate_knowledge": [
+        {
+          "node": "Cardiomegaly",
+          "path": [
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Enlarged Cardiomediastinum",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Heart",
+          "path": [
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Cardiomegaly",
+              "relation": "located_in",
+              "target": "Heart",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Pleural Effusion",
+          "path": [
+            {
+              "source": "Pleural Other",
+              "relation": "differential_diagnosis",
+              "target": "Pleural Effusion",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_07.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": []
+  },
+  {
+    "image_index": 4303,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64547/study1/view1_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: No target label crossed its validation-selected threshold.\nCandidate knowledge (not confirmed visual findings):\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Enlarged Cardiomediastinum: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Lung parenchyma: Kerley B lines -[indicates]-> Edema ; Edema -[located_in]-> Lung parenchyma\n- Kerley B lines: direct semantic retrieval; no traversed edge\n- Lung base: Kerley B lines -[located_in]-> Lung base\n- Cardiomegaly: Enlarged Cardiomediastinum -[differential_diagnosis]-> Cardiomegaly\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4303,
+      "predicted_labels": [],
+      "candidate_knowledge": [
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Enlarged Cardiomediastinum",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Kerley B lines",
+              "relation": "indicates",
+              "target": "Edema",
+              "verified": false,
+              "source_reference": ""
+            },
+            {
+              "source": "Edema",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Kerley B lines",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Lung base",
+          "path": [
+            {
+              "source": "Kerley B lines",
+              "relation": "located_in",
+              "target": "Lung base",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Cardiomegaly",
+          "path": [
+            {
+              "source": "Enlarged Cardiomediastinum",
+              "relation": "differential_diagnosis",
+              "target": "Cardiomegaly",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_08.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": []
+  },
+  {
+    "image_index": 4304,
+    "image_path": "/kaggle/input/datasets/ashery/chexpert/valid/patient64547/study1/view2_frontal.jpg",
+    "explanation": "Research prototype only; not for clinical use.\nModel-supported labels: No target label crossed its validation-selected threshold.\nCandidate knowledge (not confirmed visual findings):\n- Widened mediastinal contour: direct semantic retrieval; no traversed edge\n- Enlarged Cardiomediastinum: Widened mediastinal contour -[indicates]-> Enlarged Cardiomediastinum\n- Mediastinal shift: direct semantic retrieval; no traversed edge\n- Kerley B lines: direct semantic retrieval; no traversed edge\n- Mediastinum: Widened mediastinal contour -[located_in]-> Mediastinum\n- Lung parenchyma: Consolidation -[located_in]-> Lung parenchyma\n- Lung base: Kerley B lines -[located_in]-> Lung base\n- Atelectasis: Mediastinal shift -[indicates]-> Atelectasis\nUnresolved checks: none under this heuristic check\nHeatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.\nKG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.\nValidation-selected predictive graph weights: {\"graph_alpha\": 0.0, \"adapter_graph_alpha\": 0.0, \"agent_beta\": 0.0}",
+    "source": "template",
+    "payload": {
+      "image_index": 4304,
+      "predicted_labels": [],
+      "candidate_knowledge": [
+        {
+          "node": "Widened mediastinal contour",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Enlarged Cardiomediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "indicates",
+              "target": "Enlarged Cardiomediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Mediastinal shift",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Kerley B lines",
+          "path": [],
+          "seed_only": true
+        },
+        {
+          "node": "Mediastinum",
+          "path": [
+            {
+              "source": "Widened mediastinal contour",
+              "relation": "located_in",
+              "target": "Mediastinum",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung parenchyma",
+          "path": [
+            {
+              "source": "Consolidation",
+              "relation": "located_in",
+              "target": "Lung parenchyma",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Lung base",
+          "path": [
+            {
+              "source": "Kerley B lines",
+              "relation": "located_in",
+              "target": "Lung base",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        },
+        {
+          "node": "Atelectasis",
+          "path": [
+            {
+              "source": "Mediastinal shift",
+              "relation": "indicates",
+              "target": "Atelectasis",
+              "verified": false,
+              "source_reference": ""
+            }
+          ],
+          "seed_only": false
+        }
+      ],
+      "unresolved_checks": [],
+      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_09.png",
+      "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
+      "predictive_graph_weights": {
+        "graph_alpha": 0.0,
+        "adapter_graph_alpha": 0.0,
+        "agent_beta": 0.0
+      },
+      "caution": "KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray."
+    },
+    "ground_truth_evaluation_only": []
+  }
+]
