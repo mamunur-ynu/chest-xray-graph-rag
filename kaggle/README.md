@@ -1,4 +1,10 @@
-# Kaggle setup (one time, about 10 minutes)
+# Kaggle setup
+
+**Already done and verified:** private notebook `Chest X-ray Graph-RAG - Final Team Notebook` (owner `mamunurrashidmim`, shared with `fahimm2882`) attached to the private dataset `Mamun Part 1 verified cache`. Version 1 ran on CPU in 172 s without errors and reproduced baseline macro AUC 0.7433, adapter 0.8561 and retrieval MRR 0.319 to 0.388 (128 scored, 74 excluded).
+
+https://www.kaggle.com/code/mamunurrashidmim/chest-x-ray-graph-rag-final-team-notebook
+
+The steps below recreate it from scratch (about 10 minutes).
 
 The notebook needs the Part 1 export (a 142 MB ZIP of embeddings, splits, graph and reports). It contains report text derived from CheXpert Plus, so keep it **private**.
 
