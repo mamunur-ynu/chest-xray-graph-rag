@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "test": "Randomize held-out test labels; require identical trained weights, checkpoint selection, fusion and thresholds.",
+  "selection_fields_checked": [
+    "baseline_setting",
+    "adapter_epoch",
+    "graph_alpha",
+    "adapter_graph_alpha",
+    "agent_beta",
+    "thresholds",
+    "baseline_sha256"
+  ],
+  "all_adapter_tensors_identical": true
+}
