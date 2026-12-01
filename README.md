@@ -49,7 +49,7 @@ report/          final team report (added when finished)
 
 ## Reproduce
 
-1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/mamunurrashidmim/chest-x-ray-graph-rag-final-team-notebook) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough.
+1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/fahimm2882/deep-learning) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough.
 2. Rebuild the site locally: `python web/build_site.py`, then open `docs/index.html`.
 
 ## Data and licences
