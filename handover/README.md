@@ -1,7 +1,7 @@
 # Part 1 output: MedCLIP backbone, dataset and knowledge graph
 
 Project: Agentic Graph-RAG for Explainable Visual-Textual Chest X-ray Diagnosis
-Author: Md Mamunur Rashid Mamun (20243120032), Yunnan University
+Author: Md Mamunur Rashid Mamun, Yunnan University
 
 ## Files
 

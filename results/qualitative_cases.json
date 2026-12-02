@@ -103,7 +103,7 @@
         "Atelectasis",
         "Pleural Effusion"
       ],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_00.png",
+      "baseline_heatmap": "handover/heatmaps/test_00.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -213,7 +213,7 @@
         "Atelectasis",
         "Pleural Effusion"
       ],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_01.png",
+      "baseline_heatmap": "handover/heatmaps/test_01.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -357,7 +357,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_02.png",
+      "baseline_heatmap": "handover/heatmaps/test_02.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -482,7 +482,7 @@
         "Atelectasis",
         "Pleural Effusion"
       ],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_03.png",
+      "baseline_heatmap": "handover/heatmaps/test_03.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -594,7 +594,7 @@
         "Consolidation",
         "Pleural Effusion"
       ],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_04.png",
+      "baseline_heatmap": "handover/heatmaps/test_04.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -694,7 +694,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_05.png",
+      "baseline_heatmap": "handover/heatmaps/test_05.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -827,7 +827,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_06.png",
+      "baseline_heatmap": "handover/heatmaps/test_06.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -936,7 +936,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_07.png",
+      "baseline_heatmap": "handover/heatmaps/test_07.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -1037,7 +1037,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_08.png",
+      "baseline_heatmap": "handover/heatmaps/test_08.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
@@ -1139,7 +1139,7 @@
         }
       ],
       "unresolved_checks": [],
-      "baseline_heatmap": "/Users/mim/Desktop/DESKTOP-ORGANIZED/02-ACADEMIC/SEMESTER-5/02 🧠 DEEP LEARNING PRINCIPLES & PRACTICE [3 CREDITS]/output/fixed/final_notebook_work/handover/heatmaps/test_09.png",
+      "baseline_heatmap": "handover/heatmaps/test_09.png",
       "attribution_scope": "Heatmap explains the frozen MedCLIP zero-shot prediction, not the adapter or graph agent.",
       "predictive_graph_weights": {
         "graph_alpha": 0.0,
