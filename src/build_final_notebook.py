@@ -110,7 +110,7 @@ Change `USE_COMPLETED_PART1` to `False` only if you want to rebuild Part 1 from 
 '''
 
 P1_MD = '''---
-# 🟦 PART 1 — Data and vision (Mamunur Rashid Mamun)
+# 🟦 PART 1 — Data and vision (Md Mamunur Rashid Mamun)
 
 **Goal:** prepare everything the other parts need.
 **Input:** CheXpert chest X-rays, CheXpert Plus reports. **Output:** embeddings, heat-maps, knowledge graph.
