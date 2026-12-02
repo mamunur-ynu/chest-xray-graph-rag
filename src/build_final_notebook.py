@@ -61,24 +61,24 @@ NOTES = {
     27: ["Step 1.8: build the graph, check it, and save it."],
     29: ["Step 1.9: analyze_xray(). One function: X-ray in, scores and heat-map out."],
     31: ["Step 1.10: save everything Part 2 needs (config, README, zip file)."],
-    35: ["Step 2.1 (Fahim): check that the inputs are correct and keep the baseline scores unchanged."],
-    37: ["Step 2.2 (Fahim): train a small adapter on top of the frozen features.",
+    35: ["Step 2.1 (Md Fahim): check that the inputs are correct and keep the baseline scores unchanged."],
+    37: ["Step 2.2 (Md Fahim): train a small adapter on top of the frozen features.",
          "Only TRAINING patients are used. The best epoch is chosen on VALIDATION."],
-    39: ["Step 2.3 (Fahim): graph evidence.",
+    39: ["Step 2.3 (Md Fahim): graph evidence.",
          "A relation can support a finding (+) or argue against it (-). Both are used."],
-    41: ["Step 2.4 (Fahim): the agent checks the evidence, finds conflicts, and searches a second time if needed."],
-    43: ["Step 2.5 (Fahim): choose the mixing weights on VALIDATION only.",
+    41: ["Step 2.4 (Md Fahim): the agent checks the evidence, finds conflicts, and searches a second time if needed."],
+    43: ["Step 2.5 (Md Fahim): choose the mixing weights on VALIDATION only.",
          "Result: the graph weight is 0. Validation says the graph does not improve the scores."],
-    45: ["Step 2.6 (Fahim): write an explanation from the evidence.",
+    45: ["Step 2.6 (Md Fahim): write an explanation from the evidence.",
          "The text says what is known and what is only background knowledge."],
-    48: ["Step 3.1 (Nafis): final TEST scores (AUC, F1, precision, recall).",
+    48: ["Step 3.1 (Md Imamul Hasan): final TEST scores (AUC, F1, precision, recall).",
          "Bootstrap = resample the patients 300 times. It gives a range (a 95% interval) for each score."],
-    50: ["Step 3.2 (Nafis): retrieval test. Rank 12 diseases (7 are wrong choices on purpose).",
+    50: ["Step 3.2 (Md Imamul Hasan): retrieval test. Rank 12 diseases (7 are wrong choices on purpose).",
          "Scores: MRR, MAP, Hit@1, Hit@3, Hit@5."],
-    52: ["Step 3.3 (Nafis): pick example cases BEFORE looking at the results, so we do not cherry-pick."],
-    54: ["Step 3.4 (Nafis): save every prediction and a list of the failures."],
-    56: ["Step 3.5 (Nafis): make the plots and the written report from the measured numbers."],
-    58: ["Step 3.6 (Nafis): final checks and a zip file with all results."],
+    52: ["Step 3.3 (Md Imamul Hasan): pick example cases BEFORE looking at the results, so we do not cherry-pick."],
+    54: ["Step 3.4 (Md Imamul Hasan): save every prediction and a list of the failures."],
+    56: ["Step 3.5 (Md Imamul Hasan): make the plots and the written report from the measured numbers."],
+    58: ["Step 3.6 (Md Imamul Hasan): final checks and a zip file with all results."],
 }
 
 # ---- Text cells -------------------------------------------------------------
@@ -88,9 +88,9 @@ Deep Learning Principles and Practice · School of Software and Artificial Intel
 
 | Part | Who | What this part does | Main result |
 |---|---|---|---|
-| **1. Data and vision** | Mamunur Rashid Mamun | Data, frozen MedCLIP, CLAHE, Grad-CAM, knowledge graph | Baseline AUC **0.743** |
-| **2. Retrieval and agent** | Fahim | Small adapter, graph evidence, evidence-checking agent | Adapter AUC **0.856** |
-| **3. Evaluation** | Nafis | Ablation, uncertainty, retrieval test, explanations | Agent retrieval MRR **0.388** |
+| **1. Data and vision** | Md Mamunur Rashid Mamun | Data, frozen MedCLIP, CLAHE, Grad-CAM, knowledge graph | Baseline AUC **0.743** |
+| **2. Retrieval and agent** | Md Fahim | Small adapter, graph evidence, evidence-checking agent | Adapter AUC **0.856** |
+| **3. Evaluation** | Md Imamul Hasan | Ablation, uncertainty, retrieval test, explanations | Agent retrieval MRR **0.388** |
 
 ## ▶ How to run (3 steps, about 3 minutes, CPU only)
 1. Check the right side of the page: the dataset **Mamun Part 1 verified cache** must be listed under *Input*.
@@ -98,7 +98,7 @@ Deep Learning Principles and Practice · School of Software and Artificial Intel
 3. Click **Run All**. At the end, read the **Team scoreboard** cell.
 
 ## 🗺 Map of this notebook
-`Settings` → `Part 1 (Mamun)` → `Part 2 (Fahim)` → `Part 3 (Nafis)` → `Team scoreboard`
+`Settings` → `Part 1 (Mamun)` → `Part 2 (Md Fahim)` → `Part 3 (Md Imamul Hasan)` → `Team scoreboard`
 
 > ⚠ Research prototype for a course project. It is **not** a medical tool.
 > What we cannot claim: the graph did not improve the scores (its weight is 0), the graph relations are not yet checked against a source, and the heat-map is a hint, not a lesion outline.
@@ -141,7 +141,7 @@ except Exception as error:  # this check is only a helper, so it never stops the
 '''
 
 P2_MD = '''---
-# 🟩 PART 2 — Retrieval, adapter and agent (Fahim)
+# 🟩 PART 2 — Retrieval, adapter and agent (Md Fahim)
 
 **Goal:** make the diagnosis scores better and add checked evidence.
 **Input:** Part 1 files. **Output:** adapter scores, graph evidence, agent explanations.
@@ -157,7 +157,7 @@ P2_MD = '''---
 '''
 
 P3_MD = '''---
-# 🟧 PART 3 — Evaluation and explanations (Nafis)
+# 🟧 PART 3 — Evaluation and explanations (Md Imamul Hasan)
 
 **Goal:** measure honestly what each part gives us.
 **Input:** Part 2 scores. **Output:** tables, plots, report, zip file.
@@ -201,10 +201,10 @@ cfg = json.load(open(result_dir + "/config.json"))  # NOT the Part 1 config
 
 print("PART 1 (Mamun): frozen MedCLIP baseline")
 show("  macro AUC, baseline", test.loc["MedCLIP (selected Part 1)", "AUC"], 0.7433)
-print("PART 2 (Fahim): adapter and graph")
+print("PART 2 (Md Fahim): adapter and graph")
 show("  macro AUC, with adapter", test.loc["MedCLIP + Adapter", "AUC"], 0.8560)
 show("  graph weight chosen on validation", cfg["graph_alpha"], 0.0, tol=1e-9)
-print("PART 3 (Nafis): retrieval over 12 diseases")
+print("PART 3 (Md Imamul Hasan): retrieval over 12 diseases")
 show("  MRR, graph only", ret.loc["Graph", "MRR"], 0.3192)
 show("  MRR, agent evidence reranking", ret.loc["Agent evidence reranking", "MRR"], 0.3879)
 print()

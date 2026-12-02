@@ -8,9 +8,9 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 | Part | Content | Member |
 |---|---|---|
-| 1 | CheXpert subset, frozen MedCLIP, CLAHE, Grad-CAM, 46-node knowledge graph, embeddings, handover export | Mamunur Rashid Mamun |
-| 2 | Graph-RAG retrieval and agent | Fahim |
-| 3 | Explanation, ablation, evaluation | Nafis |
+| 1 | CheXpert subset, frozen MedCLIP, CLAHE, Grad-CAM, 46-node knowledge graph, embeddings, handover export | Md Mamunur Rashid Mamun |
+| 2 | Graph-RAG retrieval and agent | Md Fahim |
+| 3 | Explanation, ablation, evaluation | Md Imamul Hasan |
 
 ## Headline results (test split, 202 images, patients disjoint from training)
 
