@@ -1,0 +1,6 @@
+model,selected_setting,params,epochs_run,best_epoch,val_macro_AUC,train_seconds,test_macro_AUC,test_macro_F1,test_macro_precision,test_macro_recall,test_brier,test_ECE
+"Zero-shot baseline (frozen, no training)",vs normal + CLAHE,0,0,0,0.6620,0.0000,0.7433,0.5189,0.4180,0.7405,0.2719,0.2861
+Linear probe,lr=0.003,2565,30,30,0.8027,1.4909,0.8624,0.5192,0.7006,0.5080,0.1553,0.1303
+MLP probe,"hidden=512, lr=0.003",265221,30,29,0.8112,6.4608,0.8619,0.5199,0.6482,0.5266,0.1479,0.1095
+Zero-shot + linear residual,lr=0.003,2565,30,30,0.8001,1.4804,0.8610,0.5889,0.6482,0.6098,0.1555,0.1293
+Residual adapter (ours),"hidden=512, lr=0.0002",525312,30,24,0.8095,11.5555,0.8539,0.5010,0.6693,0.5445,0.1525,0.1164

@@ -1,0 +1,26 @@
+model,finding,test_AUC
+Linear probe,Atelectasis,0.8627
+Linear probe,Cardiomegaly,0.7565
+Linear probe,Consolidation,0.8875
+Linear probe,Edema,0.8940
+Linear probe,Pleural Effusion,0.9112
+MLP probe,Atelectasis,0.8255
+MLP probe,Cardiomegaly,0.7812
+MLP probe,Consolidation,0.8807
+MLP probe,Edema,0.9028
+MLP probe,Pleural Effusion,0.9192
+Zero-shot + linear residual,Atelectasis,0.8618
+Zero-shot + linear residual,Cardiomegaly,0.7561
+Zero-shot + linear residual,Consolidation,0.8849
+Zero-shot + linear residual,Edema,0.8912
+Zero-shot + linear residual,Pleural Effusion,0.9111
+Residual adapter (ours),Atelectasis,0.8055
+Residual adapter (ours),Cardiomegaly,0.7742
+Residual adapter (ours),Consolidation,0.8824
+Residual adapter (ours),Edema,0.8958
+Residual adapter (ours),Pleural Effusion,0.9118
+Zero-shot baseline (frozen no training),Atelectasis,0.8901
+Zero-shot baseline (frozen no training),Cardiomegaly,0.4364
+Zero-shot baseline (frozen no training),Consolidation,0.8585
+Zero-shot baseline (frozen no training),Edema,0.6808
+Zero-shot baseline (frozen no training),Pleural Effusion,0.8509
