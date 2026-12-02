@@ -25,11 +25,21 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 | Graph retrieval | 0.319 | 0.307 | 0.078 | 0.414 |
 | Agent evidence reranking | **0.388** | 0.352 | 0.172 | 0.469 |
 
+## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s)
+
+Four models on the same frozen features, every setting chosen on validation, test used once (test macro AUC): linear probe **0.862** (2,565 parameters), MLP probe 0.862, zero-shot + linear residual 0.861, residual adapter 0.854 (525,312 parameters, validation-selected). Frozen baseline: 0.743.
+
+- The adapter is clearly better than the frozen model but **not better than a linear probe** (paired patient-level bootstrap, adapter minus linear probe: -0.009, 95% interval -0.018 to +0.002). The gain comes from supervised learning on the features, not from the adapter design.
+- 32-run grid (4 learning rates x 3 hidden sizes x 4 model families), long training (30, 100, 200 epochs: best epoch 24 each time), 5 seeds (std of test AUC at most 0.002), adapter ablation and calibration (Brier, ECE).
+- Limits: the best learning rate of three families sits at the edge of the grid; training times were measured once on CPU; the MLP curve file is incomplete (first 19 epochs); 300 bootstrap repetitions.
+- Raw files: `results/extra_*_kaggle_v18.csv`, printed tables in `results/part4_kaggle_v18_printed.md`, code in `src/extra_experiments.py`.
+
 What the measurements do **not** support:
 - The graph does not improve diagnosis scores. Validation set its fusion weight to 0, so the graph supplies evidence and retrieval only.
 - The adapter lowers Atelectasis AUC even though the macro AUC rises.
 - All 97 graph relations are hand-built and still unverified against a source.
 - Grad-CAM shows where the frozen baseline is sensitive. It is not a lesion outline and says nothing about the adapter.
+- The adapter does no better than a simple linear probe on the same features (Part 4).
 - One dataset and 202 test images. Not a clinical tool.
 
 A label-randomisation check (shuffle test labels, rerun everything) leaves every validation-chosen setting unchanged, see [`results/heldout_independence_check.json`](results/heldout_independence_check.json).
@@ -40,16 +50,16 @@ A label-randomisation check (shuffle test labels, rerun everything) leaves every
 docs/            GitHub Pages site (public build, no X-ray pixels)
 web/             site template, data and build script (python web/build_site.py)
 notebooks/       Chest_XRay_GraphRAG_Final_Team.ipynb (run this one); extra/ has the GPU full rerun
-src/             pipeline.py, cache loader, build_final_notebook.py
+src/             pipeline.py, cache loader, extra_experiments.py (Part 4), build_final_notebook.py
 results/         verified metrics, bootstrap CIs, predictions, qualitative cases
 handover/        small Part 1 artefacts: knowledge graph, prompts, baseline AUCs
 kaggle/          how to set up the Kaggle dataset and notebook
-report/          final team report (added when finished)
+report/          course report template (the final report and slides contain CheXpert X-ray figures, so they are shared by the team outside this public repository)
 ```
 
 ## Reproduce
 
-1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/fahimm2882/deep-learning) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough.
+1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/fahimm2882/deep-learning) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough (about 8 to 9 minutes).
 2. Rebuild the site locally: `python web/build_site.py`, then open `docs/index.html`. Run `python web/tools/check_numbers.py` to confirm every number on the site matches `results/` (the deploy workflow runs this check too).
 
 ## Data and licences
