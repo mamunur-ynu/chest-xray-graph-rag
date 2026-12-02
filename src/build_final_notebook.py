@@ -92,7 +92,7 @@ Deep Learning Principles and Practice · School of Software and Artificial Intel
 | **2. Retrieval and agent** | Md Fahim | Small adapter, graph evidence, evidence-checking agent | Adapter AUC **0.856** |
 | **3. Evaluation** | Md Imamul Hasan | Ablation, uncertainty, retrieval test, explanations | Agent retrieval MRR **0.388** |
 
-## ▶ How to run (3 steps, about 3 minutes, CPU only)
+## ▶ How to run (3 steps, about 8 to 9 minutes, CPU only)
 1. Check the right side of the page: the dataset **Mamun Part 1 verified cache** must be listed under *Input*.
 2. Leave the settings cell as it is.
 3. Click **Run All**. At the end, read the **Team scoreboard** cell.
@@ -172,6 +172,23 @@ P3_MD = '''---
 | 3.6 | final checks and a zip file |
 '''
 
+P4_MD = '''---
+# 🟪 PART 4 — Extra experiments (team)
+
+**Goal:** compare our adapter with other simple models, test many settings, and check that the result is stable.
+**Rule:** every setting is chosen on validation data. The test set is used only to report.
+**Time:** about 8 to 9 minutes on CPU for the whole notebook (Version 18 on Kaggle took 8 min 23 s).
+
+| Step | What happens |
+|---|---|
+| 4.1 | sweep: 4 model types x several sizes x 4 learning rates (validation only) |
+| 4.2 | best setting of each model, one test report (AUC, F1, calibration, time) |
+| 4.3 | longer training: does the adapter finish learning? |
+| 4.4 | 5 random seeds: is the result stable? |
+| 4.5 | adapter ablation: shift penalty and dropout |
+| 4.6 | paired bootstrap by patient: is the gap between models real? |
+'''
+
 SCORE_MD = '''---
 # 🏁 Team scoreboard
 One table for all three parts. Each line says **OK** when it matches the verified run.
@@ -245,6 +262,8 @@ for i, c in enumerate(cells):
         c = dict(c)
         c['source'] = (header + body).splitlines(keepends=True)
     out.append(c)
+out.append(new_cell('markdown', P4_MD))
+out.append(new_cell('code', (ROOT / 'src' / 'extra_experiments.py').read_text()))
 out.append(new_cell('markdown', SCORE_MD))
 out.append(new_cell('code', SCORE_CODE))
 nb['cells'] = out
