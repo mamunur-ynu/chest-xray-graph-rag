@@ -14,7 +14,7 @@ The notebook needs the Part 1 export (a 142 MB ZIP of embeddings, splits, graph 
 ## 1. Create the private dataset
 1. Kaggle, **Datasets**, **New Dataset**, upload `mamunur_part1_handover (1).zip`.
 2. Title: `chest-xray-part1-handover`. Visibility: **Private**.
-3. **Share** the dataset with Fahim and Nafis (Contributors, view only is enough).
+3. **Share** the dataset with Fahim and Imamul (Contributors, view only is enough).
 
 You can also do it from a terminal: edit `dataset-metadata.json` (put your Kaggle username in `id`), put the ZIP in a folder with that file, then `kaggle datasets create -p <folder>`.
 
@@ -23,12 +23,12 @@ You can also do it from a terminal: edit `dataset-metadata.json` (put your Kaggl
 2. **Add Input**, choose the dataset from step 1. Optionally also add the CheXpert dataset to show original X-ray panels.
 3. Settings: Accelerator **None** (CPU is enough), Internet **Off**.
 4. **Run All**. Expected check at the start: baseline macro AUC `0.7433`. Expected finish: adapter `0.856`, retrieval MRR `0.319` to `0.388`.
-5. **Share**, add Fahim and Nafis as collaborators.
+5. **Share**, add Fahim and Imamul as collaborators.
 
 ## 3. Which notebook is which
 | File | Use |
 |---|---|
-| `notebooks/Chest_XRay_GraphRAG_Final_Team.ipynb` | **Run this one.** Part 1 (Mamun), Part 2 (Fahim), Part 3 (Nafis) and a team scoreboard. CPU only, about 3 minutes. |
+| `notebooks/Chest_XRay_GraphRAG_Final_Team.ipynb` | **Run this one.** Part 1 (Mamun), Part 2 (Fahim), Part 3 (Imamul Hasan) and a team scoreboard. CPU only, about 3 minutes. |
 | `notebooks/extra/full_rerun_gpu.ipynb` | Optional. Recomputes Part 1 from scratch (GPU and internet needed). |
 | `notebooks/extra/source_team_notebook.ipynb` | Input for `src/build_final_notebook.py`. Do not run. |
 
