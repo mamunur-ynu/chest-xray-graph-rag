@@ -19,6 +19,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Check that website numbers match the result files
+        run: |
+          pip install pandas
+          python3 web/tools/check_numbers.py
       - name: Rebuild the public site
         run: python3 web/build_site.py
       - uses: actions/configure-pages@v5

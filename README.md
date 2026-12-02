@@ -2,7 +2,7 @@
 
 Deep Learning Principles and Practice, School of Software and Artificial Intelligence, Yunnan University.
 
-**Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html))
+**Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html)). It has a 30-second tour, a model-facts summary, chart export as PNG, data downloads and a QR code.
 
 A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small trained adapter improves its scores, a hand-built medical knowledge graph supplies background evidence, and a deterministic evidence-checking agent writes an explanation with its limits. Everything is evaluated on a held-out, patient-level test split.
 
@@ -50,7 +50,7 @@ report/          final team report (added when finished)
 ## Reproduce
 
 1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/fahimm2882/deep-learning) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough.
-2. Rebuild the site locally: `python web/build_site.py`, then open `docs/index.html`.
+2. Rebuild the site locally: `python web/build_site.py`, then open `docs/index.html`. Run `python web/tools/check_numbers.py` to confirm every number on the site matches `results/` (the deploy workflow runs this check too).
 
 ## Data and licences
 
