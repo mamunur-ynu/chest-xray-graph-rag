@@ -489,7 +489,7 @@ TEST_SUMMARY = DIAGNOSIS[(DIAGNOSIS['split'] == 'test') & (DIAGNOSIS['class'] ==
 print(TEST_SUMMARY[['variant','AUC','F1','Precision','Recall']].to_string(index=False))
 # Same sampled patient clusters for every variant: paired CIs, no test-driven selection.
 # Bootstrap: draw the test PATIENTS again and again (with replacement) to see how much a number can move.
-bootstrap_reps = int(globals().get('BOOTSTRAP_REPS', 300))
+bootstrap_reps = int(globals().get('BOOTSTRAP_REPS', 2000))
 patients = split_df.iloc[TEST]['patient'].to_numpy()
 unique_patients = np.unique(patients)
 patient_rows = {p: np.flatnonzero(patients == p) for p in unique_patients}
@@ -511,6 +511,8 @@ for name in VARIANTS:
                         'paired_delta_high_95': float(np.nanpercentile(values-base_values,97.5)),
                         'bootstrap_unit':'patient','bootstrap_reps':bootstrap_reps})
 pd.DataFrame(ci_rows).to_csv(RESULTS_DIR / 'patient_bootstrap_ci.csv', index=False)
+print('PATIENT BOOTSTRAP 95%% INTERVALS (test, %d resamples of patients)' % bootstrap_reps)
+print(pd.DataFrame(ci_rows)[['variant', 'metric', 'low_95', 'high_95', 'paired_delta_low_95', 'paired_delta_high_95']].round(4).to_string(index=False))
 
 # %% Part 3.2 - Retrieval among all pathology labels, including distractors
 # Full graph score: direct semantics plus incoming positive support, minus strong exclusion.

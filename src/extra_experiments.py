@@ -223,6 +223,7 @@ pd.DataFrame(abl_rows).to_csv(EX_DIR / 'extra_adapter_ablation.csv', index=False
 print(pd.DataFrame(abl_rows)[['variant', 'val_macro_AUC', 'test_macro_AUC', 'test_macro_F1']].round(4).to_string())
 
 # ---- 4.6 paired patient-level bootstrap of the AUC gap between models -------------------------------------------
+N_BOOT_GAP = int(globals().get('BOOTSTRAP_REPS', 2000))   # same number of patient resamples as Part 3.1
 rng = np.random.default_rng(0)
 patients = split_df.iloc[TEST]['patient'].to_numpy()
 by_patient = {p: np.flatnonzero(patients == p) for p in np.unique(patients)}
@@ -236,7 +237,7 @@ pairs = {'adapter minus linear probe': SEL_SCORES['Linear probe'], 'adapter minu
          'adapter minus zero-shot + linear residual': SEL_SCORES['Zero-shot + linear residual'],
          'adapter minus zero-shot baseline': BASELINE}
 deltas = {k: [] for k in pairs}
-for _ in range(300):
+for _ in range(N_BOOT_GAP):
     pick = rng.choice(len(names), len(names), replace=True)
     idx = np.concatenate([by_patient[names[i]] for i in pick])
     a = boot_macro(ours, idx)
