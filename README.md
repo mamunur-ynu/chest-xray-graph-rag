@@ -24,6 +24,9 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 |---|---|---|---|---|
 | Graph retrieval | 0.319 | 0.307 | 0.078 | 0.414 |
 | Agent evidence reranking | **0.388** | 0.352 | 0.172 | 0.469 |
+| Paired gain, 95% patient-bootstrap interval | +0.069 (0.027 to 0.113) | | +0.094 (0.031 to 0.156) | +0.055 (-0.008 to 0.117, includes 0) |
+
+The retrieval gain is clear for MRR and Hit@1 and not for Hit@3 or Hit@5 (Hit@5: +0.008, -0.039 to 0.055). MRR was the main metric; the test was added after the first results (post hoc), no multiple-testing correction. Files: `results/retrieval_paired_stats_kaggle_v20.csv`, `results/part4b_kaggle_v20_printed.md`, code `src/extra_retrieval_stats.py`.
 
 ## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s; Version 19 repeats it with identical results)
 
@@ -37,7 +40,7 @@ Four models on the same frozen features, every setting chosen on validation, tes
 What the measurements do **not** support:
 - The graph does not improve diagnosis scores. Validation set its fusion weight to 0, so the graph supplies evidence and retrieval only.
 - The adapter lowers Atelectasis AUC even though the macro AUC rises.
-- All 97 graph relations are hand-built and still unverified against a source.
+- The 97 graph relations are hand-built. A student spot-check of 23 of them against Radiopaedia and teaching pages (16 supported, 2 partly, 4 case-level only, 1 overstated) is in `results/graph_spot_check.md`; no clinician has reviewed the graph.
 - Grad-CAM shows where the frozen baseline is sensitive. It is not a lesion outline and says nothing about the adapter.
 - The adapter does no better than a simple linear probe on the same features (Part 4).
 - One dataset and 202 test images. Not a clinical tool.

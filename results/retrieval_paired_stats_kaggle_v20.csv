@@ -1,0 +1,5 @@
+metric,n_queries,mean_graph,mean_agent,mean_difference,patient_bootstrap_95_low,patient_bootstrap_95_high,permutation_p_two_sided,agent_better,graph_better,tied,exact_mcnemar_p
+MRR,128,0.3192,0.3879,0.0687,0.0265,0.1132,0.0022,24,24,80,
+Hit@1,128,0.0781,0.1719,0.0938,0.0312,0.1562,0.0075,15,3,110,0.0075
+Hit@3,128,0.4141,0.4688,0.0547,-0.0078,0.1172,0.1429,12,5,111,0.1435
+Hit@5,128,0.7109,0.7188,0.0078,-0.0391,0.0547,1.0000,5,4,119,1.0000
