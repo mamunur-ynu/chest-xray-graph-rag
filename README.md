@@ -28,13 +28,15 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 The retrieval gain is clear for MRR and Hit@1 and not for Hit@3 or Hit@5 (Hit@5: +0.008, -0.039 to 0.055). MRR was the main metric; the test was added after the first results (post hoc), no multiple-testing correction. Files: `results/retrieval_paired_stats_kaggle_v20.csv`, `results/part4b_kaggle_v20_printed.md`, code `src/extra_retrieval_stats.py`.
 
+**Part 4c: sensitivity of the retrieval gain (Kaggle Version 23).** The agent adds a bonus b when a finding supports a disease and a penalty p when something contradicts it; b = 0.10 and p = 0.20 were fixed before the test results. On a grid of b = 0 to 0.20 and p = 0 to 0.30 the MRR gain over graph-only is positive in every b > 0 setting on both the 751 validation queries (+0.061 to +0.100) and the 128 test queries (+0.041 to +0.069). The best setting on validation (b = 0.20, p = 0) gives the same test gain (+0.069) as the primary one. **The penalty never changes anything: the contradiction check flagged 0 of 977 validation and 0 of 202 test images**, so the gain comes only from the support bonus. Files: `results/part4c_sensitivity_kaggle_v23_printed.md`, code `src/extra_retrieval_sensitivity.py`.
+
 ## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s; Version 19 repeats it with identical results)
 
 Four models on the same frozen features, every setting chosen on validation, test used once (test macro AUC): linear probe **0.862** (2,565 parameters), MLP probe 0.862, zero-shot + linear residual 0.861, residual adapter 0.854 (525,312 parameters, validation-selected). Frozen baseline: 0.743.
 
-- The adapter is clearly better than the frozen model but **not better than a linear probe** (paired patient-level bootstrap, adapter minus linear probe: -0.009, 95% interval -0.018 to +0.002). The gain comes from supervised learning on the features, not from the adapter design.
+- The adapter is clearly better than the frozen model but **not better than a linear probe** (paired patient-level bootstrap, adapter minus linear probe: -0.008, 95% interval -0.018 to +0.001; 2000 resamples). The gain comes from supervised learning on the features, not from the adapter design.
 - 32-run grid (4 learning rates x 3 hidden sizes x 4 model families), long training (30, 100, 200 epochs: best epoch 24 each time), 5 seeds (std of test AUC at most 0.002), adapter ablation and calibration (Brier, ECE).
-- Limits: the best learning rate of three families sits at the edge of the grid; training times were measured once on CPU; the MLP curve file is incomplete (first 19 epochs); 300 bootstrap repetitions.
+- Limits: the best learning rate of three families sits at the edge of the grid; training times were measured once on CPU; the MLP curve file is incomplete (first 19 epochs); the extra bootstraps use 2000 patient resamples (the first runs used 300, which moved the intervals only in the third decimal).
 - Raw files: `results/extra_*_kaggle_v18.csv`, printed tables in `results/part4_kaggle_v18_printed.md`, code in `src/extra_experiments.py`.
 
 What the measurements do **not** support:
@@ -58,6 +60,7 @@ src/             code (every function has a short docstring and simple comments)
                    cache_loader.py          loads the Part 1 files
                    extra_experiments.py     Part 4: model comparison, sweep, seeds, ablation
                    extra_retrieval_stats.py Part 4b: paired statistics for the retrieval gain
+                   extra_retrieval_sensitivity.py Part 4c: how the retrieval gain depends on the two agent numbers
                    add_notes.py             adds the simple docstrings/comments (logic never changed)
                    build_final_notebook.py  builds the final Kaggle notebook from the pieces
 results/         verified metrics, bootstrap CIs, predictions, qualitative cases
