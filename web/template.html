@@ -589,7 +589,7 @@ function forest() {
     txt(svg,{x:X(r[2],s),y:y+20,'text-anchor':'middle','font-size':10,class:'m'},r[2].toFixed(3)); txt(svg,{x:X(r[3],s),y:y+20,'text-anchor':'middle','font-size':10,class:'m'},r[3].toFixed(3)); });
   el('line',{x1:X(0,1),x2:X(0,1),y1:176,y2:236,stroke:css('--bad'),'stroke-dasharray':'4 3'},svg); txt(svg,{x:X(0,1)+4,y:248,'font-size':10.5,class:'m'},'no gain');
   const cF = ciRow(ADAP,'F1');
-  $('#ciNote').textContent = `Resampling patients 300 times gives these 95% intervals. The gain interval stays above zero. F1 is not clearly different (paired interval ${f3(cF.paired_delta_low_95)} to ${f3(cF.paired_delta_high_95)}) because the adapter trades recall for precision.`;
+  $('#ciNote').textContent = `Resampling patients ${D.config.bootstrap_reps} times gives these 95% intervals. The gain interval stays above zero. F1 is not clearly different (paired interval ${f3(cF.paired_delta_low_95)} to ${f3(cF.paired_delta_high_95)}) because the adapter trades recall for precision.`;
 }
 function lineChart(svg, W, H, m, series, xs, xlab, y0, y1, n) {
   svg.innerHTML=''; axes(svg,W,H,m,y0,y1,n,v=>v.toFixed(2)); const x0=Math.min(...xs), x1=Math.max(...xs), X=v=>m.l+(W-m.l-m.r)*(v-x0)/(x1-x0||1), Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
@@ -647,7 +647,7 @@ $('#flow').innerHTML = [
   ['fz','2 · MedCLIP','Frozen encoder','Pre-trained medical image-text model. It gives each image and each disease sentence a 512-number embedding.','133.3M parameters, 0 trained'],
   ['tr','3 · Adapter','Small trained layer','A residual multi-label layer on top of the embeddings. Epoch and thresholds chosen on validation.',`${D.config.adapter_epoch} epochs · macro AUC ${f3(macro(ADAP))}`],
   ['gr','4 · Graph retrieval','Knowledge graph','Finds graph nodes near the image embedding and walks relations to nearby findings and anatomy.','46 nodes · 97 relations'],
-  ['gr','5 · Agent check','Evidence routine','Checks support and contradictions, retrieves again if needed, and writes an explanation with its limits.',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)}`]
+  ['gr','5 · Agent check','Evidence routine','Checks support and contradictions (no contradiction was found in our data), retrieves again if needed, and writes an explanation with its limits.',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)}`]
 ].map(s => `<div class="step ${s[0]}"><div class="n">${s[1]}</div><h3>${s[2]}</h3><p class="note">${s[3]}</p><div class="f">${s[4]}</div></div>`).join('');
 $('#can').innerHTML = [
   `Adding a small adapter to the frozen MedCLIP features raises macro test AUC from ${f3(macro(BASE))} to ${f3(macro(ADAP))}, and the bootstrap interval for the gain excludes zero.`,

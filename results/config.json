@@ -9,7 +9,7 @@
   "n_train": 3320,
   "n_val": 977,
   "n_test": 202,
-  "bootstrap_reps": 300,
+  "bootstrap_reps": 2000,
   "baseline_sha256": "addda9aee17cdb94ca7e836c10df9021cc025eed0ad116795f894cf6a332e73b",
   "classes": [
     "Atelectasis",
