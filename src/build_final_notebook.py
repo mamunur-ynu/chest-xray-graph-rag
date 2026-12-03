@@ -77,7 +77,7 @@ NOTES = {
     45: ["Step 2.6 (Md Fahim): write an explanation from the evidence.",
          "The text says what is known and what is only background knowledge."],
     48: ["Step 3.1 (Md Imamul Hasan): final TEST scores (AUC, F1, precision, recall).",
-         "Bootstrap = resample the patients 300 times. It gives a range (a 95% interval) for each score."],
+         "Bootstrap = resample the patients 2000 times. It gives a range (a 95% interval) for each score."],
     50: ["Step 3.2 (Md Imamul Hasan): retrieval test. Rank 12 diseases (7 are wrong choices on purpose).",
          "Scores: MRR, MAP, Hit@1, Hit@3, Hit@5."],
     52: ["Step 3.3 (Md Imamul Hasan): pick example cases BEFORE looking at the results, so we do not cherry-pick."],
@@ -277,6 +277,8 @@ out.append(new_cell('markdown', P4_MD))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_experiments.py').read_text()))
 out.append(new_cell('markdown', "## Part 4b: is the retrieval gain real? (paired statistics)\nSame 128 images, two systems. We compare them image by image and give a 95% range (patients are resampled, not images), a permutation test and, for Hit@k, an exact McNemar test. MRR is the one main metric; the others are descriptive."))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_retrieval_stats.py').read_text()))
+out.append(new_cell('markdown', "## Part 4c: how sensitive is the retrieval gain to the two hand-set agent numbers?\nThe agent adds a bonus (0.1) and a penalty (0.2) that were fixed before we looked at the test results. Here we try a small grid of other values and show validation and test side by side. The main results do not change."))
+out.append(new_cell('code', (ROOT / 'src' / 'extra_retrieval_sensitivity.py').read_text()))
 out.append(new_cell('markdown', SCORE_MD))
 out.append(new_cell('code', SCORE_CODE))
 nb['cells'] = out
