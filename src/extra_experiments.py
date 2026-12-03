@@ -14,39 +14,47 @@ TR_T = torch.as_tensor(TRAIN, device=DEVICE)
 class LinearProbe(nn.Module):
     """Linear classifier from scratch on the normalised frozen features."""
     def __init__(self):
+        """Set up the layers or the settings of this class."""
         super().__init__()
         self.fc = nn.Linear(X.shape[1], len(CLASS_NAMES))
     def forward(self, images, original_logits):
+        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
         return self.fc(nn.functional.normalize(images, dim=-1))
 
 
 class MLPProbe(nn.Module):
     """Two-layer MLP classifier from scratch on the normalised frozen features."""
     def __init__(self, hidden, dropout=.1):
+        """Set up the layers or the settings of this class."""
         super().__init__()
         self.net = nn.Sequential(nn.Linear(X.shape[1], hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden, len(CLASS_NAMES)))
     def forward(self, images, original_logits):
+        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
         return self.net(nn.functional.normalize(images, dim=-1))
 
 
 class ZeroShotPlusLinear(nn.Module):
     """Zero-shot logits plus a linear correction that starts at zero (a residual, but not through the text vectors)."""
     def __init__(self):
+        """Set up the layers or the settings of this class."""
         super().__init__()
         self.fc = nn.Linear(X.shape[1], len(CLASS_NAMES))
         nn.init.zeros_(self.fc.weight); nn.init.zeros_(self.fc.bias)
     def forward(self, images, original_logits):
+        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
         return original_logits + self.fc(nn.functional.normalize(images, dim=-1))
 
 
 class AdapterH(nn.Module):
     """Same residual adapter as Part 2, with a changeable hidden size and dropout."""
     def __init__(self, hidden=128, dropout=.1):
+        """Set up the layers or the settings of this class."""
         super().__init__()
         self.delta = nn.Sequential(nn.Linear(X.shape[1], hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden, X.shape[1]))
         nn.init.zeros_(self.delta[-1].weight); nn.init.zeros_(self.delta[-1].bias)
         self.register_buffer('class_text', torch.as_tensor(unit_rows(CLASS_EMB), dtype=torch.float32))
     def forward(self, images, original_logits):
+        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
         normalized = nn.functional.normalize(images, dim=-1)
         shift = self.delta(normalized)
         adapted = nn.functional.normalize(normalized + shift, dim=-1)
@@ -54,11 +62,13 @@ class AdapterH(nn.Module):
 
 
 def n_params(model):
+    """Count the trainable numbers (parameters) of a model."""
     return int(sum(p.numel() for p in model.parameters() if p.requires_grad))
 
 
 @torch.no_grad()
 def predict_all(model):
+    """Run a model on all images and return probabilities between 0 and 1."""
     model.eval()
     out = model(XT_ALL, LT_ALL)
     logits = out[0] if isinstance(out, tuple) else out
@@ -70,6 +80,7 @@ def train_run(make, lr, epochs=30, patience=8, seed=42, shift_w=0.0, batch=128):
     torch.manual_seed(seed)
     gen = torch.Generator().manual_seed(seed)
     model = make().to(DEVICE)
+    # AdamW is the optimizer. lr = learning rate = size of each step.
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-3)
     criterion = nn.BCEWithLogitsLoss()
     best_auc, best_state, best_epoch, wait, curve = -1.0, None, 0, 0, []
@@ -82,11 +93,13 @@ def train_run(make, lr, epochs=30, patience=8, seed=42, shift_w=0.0, batch=128):
             optimizer.zero_grad(set_to_none=True)
             out = model(XT_ALL[rows], LT_ALL[rows])
             logits, shift = out if isinstance(out, tuple) else (out, None)
+            # Loss = how wrong the scores are + a small penalty for a big shift.
             loss = criterion(logits, YT_ALL[rows])
             if shift is not None and shift_w > 0:
                 loss = loss + shift_w * shift.square().mean()
             loss.backward()
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            # Change the weights a little in the direction that lowers the loss.
             optimizer.step()
             total += float(loss.detach()) * len(rows)
         val_auc = macro_auc(Y[VAL], predict_all(model)[VAL])
@@ -106,6 +119,7 @@ def train_run(make, lr, epochs=30, patience=8, seed=42, shift_w=0.0, batch=128):
 
 
 def test_report(scores):
+    """Test macro AUC, F1, precision and recall. The thresholds come from VALIDATION only."""
     thresholds = validation_thresholds(Y[VAL], scores[VAL])            # thresholds from validation only
     out = diagnosis_metrics(Y[TEST], scores[TEST], thresholds)
     return {'test_macro_AUC': out['AUC'], 'test_macro_F1': out['F1'], 'test_macro_precision': out['Precision'], 'test_macro_recall': out['Recall']}
@@ -214,6 +228,7 @@ patients = split_df.iloc[TEST]['patient'].to_numpy()
 by_patient = {p: np.flatnonzero(patients == p) for p in np.unique(patients)}
 names = list(by_patient)
 def boot_macro(scores, idx):
+    """Macro AUC on the test images in idx (used for the bootstrap)."""
     vals = [roc_auc_score(Y[TEST][idx, j], scores[TEST][idx, j]) for j in range(len(CLASS_NAMES)) if np.unique(Y[TEST][idx, j]).size == 2]
     return float(np.mean(vals))
 ours = SEL_SCORES['Residual adapter (ours)']

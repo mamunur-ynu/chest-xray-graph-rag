@@ -3,8 +3,11 @@
 It only ADDS comments and text cells. The logic of every code cell is unchanged.
 Run:  python src/build_final_notebook.py
 """
-import json, uuid
+import json, uuid, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from add_notes import decorate, add_docstrings   # adds simple docstrings and comments (logic is not changed)
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'notebooks' / 'extra' / 'source_team_notebook.ipynb'
@@ -14,6 +17,7 @@ cells = nb['cells']
 
 
 def new_cell(kind, text):
+    """Make one notebook cell (markdown or code) from text."""
     c = {'cell_type': kind, 'metadata': {}, 'id': uuid.uuid4().hex[:8],
          'source': text.splitlines(keepends=True)}
     if kind == 'code':
@@ -22,6 +26,7 @@ def new_cell(kind, text):
 
 
 def text_of(i):
+    """Return the source text of cell number i of the original notebook."""
     return ''.join(cells[i]['source'])
 
 
@@ -199,6 +204,7 @@ import glob, json
 import pandas as pd
 
 def find_file(name):
+    """Find a result file by name under /kaggle/working or the current folder."""
     for root in ("/kaggle/working", "."):
         hits = glob.glob(root + "/**/" + name, recursive=True)
         if hits:
@@ -206,6 +212,7 @@ def find_file(name):
     return None
 
 def show(label, value, expected, tol=0.002):
+    """Print OK if our number is close to the verified number, otherwise CHECK."""
     ok = abs(value - expected) <= tol
     print(("OK   " if ok else "CHECK"), label.ljust(48), f"{value:.4f}", f"(expected {expected:.4f})")
 
@@ -254,6 +261,10 @@ for i, c in enumerate(cells):
     if c['cell_type'] == 'code' and i in NOTES:
         header = ''.join('# ' + line + '\n' for line in NOTES[i])
         body = text_of(i)
+        if 36 <= i <= 59:  # Part 2 and Part 3 cells: add docstrings and simple comments
+            body = decorate(body)
+        elif i < 36:  # Part 1 cells: add docstrings only (their comments are already good)
+            body = add_docstrings(body)
         if i == 3:  # remove a private laptop path that other people do not have
             import re
             pat = re.compile(r"( *)local = Path\('/Users/mim/[^\n]*\n *if local\.is_file\(\):\n *CACHE_INPUT = str\(local\)\n( *)elif input_root\.exists\(\):")

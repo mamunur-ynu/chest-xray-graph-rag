@@ -1,3 +1,17 @@
+# =====================================================================================
+# pipeline.py - Part 2 (Md Fahim) and Part 3 (Md Imamul Hasan) in one readable file.
+#
+# What happens, in order:
+#   2.1 check the inputs      2.2 train the small adapter    2.3 graph evidence
+#   2.4 evidence-checking agent   2.5 choose mixing weights on VALIDATION
+#   2.6 explanations          3.1 test metrics + bootstrap   3.2 retrieval test
+#   3.3 example cases         3.4 predictions + failures     3.5 plots + report
+#   3.6 final safety checks and a zip file
+#
+# The same code runs inside the Kaggle notebook (notebooks/Chest_XRay_GraphRAG_Final_Team.ipynb).
+# It expects the Part 1 files to be loaded already (X, Y, LABELS, KG, CLASS_EMB, split_df ...).
+# Rule used everywhere: choose things on VALIDATION, look at TEST only to report.
+# =====================================================================================
 # %% Part 2.1 - Validate inputs and preserve the selected baseline
 import os, json, math, copy, warnings, hashlib, platform, time
 from pathlib import Path
@@ -12,18 +26,23 @@ import matplotlib.pyplot as plt
 warnings.resetwarnings()
 
 def write_json(data, path):
+    """Save a Python dictionary or list to a JSON file."""
     Path(path).write_text(json.dumps(data, indent=2, ensure_ascii=False))
+# A fixed random seed. It makes every run give the same numbers.
 SEED = 42
 np.random.seed(SEED)
 torch.manual_seed(SEED)
 torch.set_num_threads(min(4, os.cpu_count() or 1))
+# Use the GPU if there is one, otherwise the CPU.
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 RESULTS_DIR = Path(OUT_DIR) / 'verified_evaluation'
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 CLASS_NAMES = [str(x) for x in CLASS_NAMES]
+# Y = true labels (0 or 1) of the 5 diseases. X = image vectors from the frozen MedCLIP.
 Y = np.asarray(LABELS, dtype=np.int64)
 X = np.asarray(IMG_EMB, dtype=np.float32)
 BASELINE = np.asarray(ZS_SCORES, dtype=np.float32).copy()  # The exact selected Part 1 scores, including CLAHE.
+# Find which rows belong to train, validation and test.
 SPLITS = split_df['split'].astype(str).str.lower().to_numpy()
 TRAIN, VAL, TEST = [np.flatnonzero(SPLITS == s) for s in ('train', 'val', 'test')]
 assert len(TRAIN) and len(VAL) and len(TEST), 'Train, validation and test splits are all required.'
@@ -35,23 +54,28 @@ if 'patient' not in split_df:
     split_df['patient'] = split_df['Path'].str.extract(r'(patient\d+)', expand=False)
 assert split_df['patient'].notna().all(), 'Patient IDs are required to check leakage and bootstrap uncertainty.'
 patient_sets = [set(split_df.iloc[idx]['patient']) for idx in (TRAIN, VAL, TEST)]
+# Safety check: one patient must never be in two splits (no leakage).
 assert not any(patient_sets[i] & patient_sets[j] for i, j in ((0, 1), (0, 2), (1, 2))), 'Patient leakage between splits.'
 BASELINE_SETTING = str(SCORE_METHOD) + (' + CLAHE' if USE_CLAHE else '')
 if 'ALL_SCORES' in globals() and BASELINE_SETTING in ALL_SCORES:
     np.testing.assert_allclose(BASELINE, ALL_SCORES[BASELINE_SETTING], rtol=1e-5, atol=1e-7)
 
 def macro_auc(y, scores):
+    """Average AUC over the labels. AUC tells how well the scores put real positives above real negatives (0.5 = coin flip, 1.0 = perfect). A label with only one class is skipped."""
     values = [roc_auc_score(y[:, j], scores[:, j]) for j in range(y.shape[1]) if np.unique(y[:, j]).size == 2]
     return float(np.mean(values)) if values else float('nan')
 
 def unit_rows(a):
+    """Make every row (vector) have length 1, so that a dot product is the cosine similarity."""
     a = np.asarray(a, dtype=np.float32)
     return a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-8)
 
 def sigmoid(a):
+    """Turn any number into a value between 0 and 1."""
     return 1.0 / (1.0 + np.exp(-np.clip(a, -30, 30)))
 
 def baseline_logits(scores):
+    """Turn the baseline scores into logits (the numbers before the sigmoid). The ranking of the images does not change."""
     if scores.min() >= 0 and scores.max() <= 1:
         p = np.clip(scores, 1e-5, 1 - 1e-5)
         return np.log(p / (1 - p)).astype(np.float32)
@@ -65,19 +89,23 @@ print('Images:', {s: int((SPLITS == s).sum()) for s in ('train', 'val', 'test')}
 
 # %% Part 2.2 - Train a residual multilabel adapter; select the checkpoint on validation only
 class ResidualAdapter(nn.Module):
+    """The only part we train. It learns a small shift for the image vector and turns the shift into a small change of the label scores. At the start the shift is zero, so the adapter starts exactly equal to the frozen baseline."""
     def __init__(self, image_dim, text_embeddings):
+        """Set up the layers or the settings of this class."""
         super().__init__()
         self.delta = nn.Sequential(nn.Linear(image_dim, 128), nn.ReLU(), nn.Dropout(.1), nn.Linear(128, image_dim))
         nn.init.zeros_(self.delta[-1].weight)
         nn.init.zeros_(self.delta[-1].bias)
         self.register_buffer('class_text', torch.as_tensor(unit_rows(text_embeddings), dtype=torch.float32))
     def forward(self, images, original_logits):
+        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
         normalized = nn.functional.normalize(images, dim=-1)
         shift = self.delta(normalized)
         adapted = nn.functional.normalize(normalized + shift, dim=-1)
         correction = 10.0 * ((adapted - normalized) @ self.class_text.T)
         return original_logits + correction, shift
 
+# Create the adapter and put the data on the device.
 adapter = ResidualAdapter(X.shape[1], CLASS_EMB).to(DEVICE)
 base_logits = baseline_logits(BASELINE)
 xt = torch.as_tensor(X[TRAIN], device=DEVICE)
@@ -85,6 +113,7 @@ lt = torch.as_tensor(base_logits[TRAIN], device=DEVICE)
 yt = torch.as_tensor(Y[TRAIN], dtype=torch.float32, device=DEVICE)
 xv = torch.as_tensor(X[VAL], device=DEVICE)
 lv = torch.as_tensor(base_logits[VAL], device=DEVICE)
+# AdamW is the optimizer. lr = learning rate = size of each step.
 optimizer = torch.optim.AdamW(adapter.parameters(), lr=2e-4, weight_decay=1e-3)
 # BCE handles independent positive and negative labels, including all-negative images.
 criterion = nn.BCEWithLogitsLoss()
@@ -94,6 +123,7 @@ best_state = copy.deepcopy(adapter.state_dict())
 training_history = []
 wait_epochs = 0
 generator = torch.Generator().manual_seed(SEED)
+# Train for at most 30 epochs. One epoch = one pass over all training images.
 for epoch in range(1, 31):
     adapter.train()
     order = torch.randperm(len(TRAIN), generator=generator)
@@ -102,9 +132,11 @@ for epoch in range(1, 31):
         ids = ids.to(DEVICE)
         optimizer.zero_grad(set_to_none=True)
         logits, shift = adapter(xt[ids], lt[ids])
+        # Loss = how wrong the scores are + a small penalty for a big shift.
         loss = criterion(logits, yt[ids]) + .01 * shift.square().mean()
         loss.backward()
         nn.utils.clip_grad_norm_(adapter.parameters(), 1.0)
+        # Change the weights a little in the direction that lowers the loss.
         optimizer.step()
         total_loss += float(loss.detach()) * len(ids)
     adapter.eval()
@@ -112,12 +144,14 @@ for epoch in range(1, 31):
         validation_scores = torch.sigmoid(adapter(xv, lv)[0]).cpu().numpy()
     value = macro_auc(Y[VAL], validation_scores)
     training_history.append({'epoch': epoch, 'train_BCE_plus_regularization': total_loss / len(TRAIN), 'validation_macro_AUC': value})
+    # Keep the best epoch by VALIDATION AUC. The test set is never used to choose.
     if value > best_adapter_auc + 1e-5:
         best_adapter_auc, best_adapter_epoch = value, epoch
         best_state = copy.deepcopy(adapter.state_dict())
         wait_epochs = 0
     else:
         wait_epochs += 1
+    # Stop early if validation has not improved for 6 epochs.
     if wait_epochs >= 6:
         break
 adapter.load_state_dict(best_state)
@@ -141,11 +175,13 @@ NODE_INDEX = {n: i for i, n in enumerate(NODE_NAMES)}
 assert len(NODE_NAMES) == len(set(NODE_NAMES)) == len(KG)
 assert all(n in KG for n in NODE_NAMES)
 assert set(CLASS_NAMES) <= set(NODE_NAMES)
+# Cosine similarity between every image and the text of every graph node.
 NODE_SIM = unit_rows(X) @ unit_rows(NODE_TXT_EMB).T
 # Label-free scaling fitted to TRAIN images only. These are evidence scores, not disease probabilities.
 node_center = NODE_SIM[TRAIN].mean(0)
 node_scale = np.maximum(NODE_SIM[TRAIN].std(0), .01)
 NODE_EVIDENCE = sigmoid((NODE_SIM - node_center) / node_scale)
+# "indicates" = strong support. "co_occurs_with" = weak support. "excludes" can only lower a score.
 POSITIVE_RELATIONS = {'indicates': 1.0, 'co_occurs_with': .15}
 NEGATIVE_RELATIONS = {'excludes', 'rules_out'}
 CONTEXT_RELATIONS = {'differential_diagnosis', 'located_in'}
@@ -161,6 +197,7 @@ all_diseases = sorted(n for n in NODE_NAMES if KG.nodes[n].get('type') == 'disea
 assert len(all_diseases) > 5, 'Retrieval must include distractors beyond the five target labels.'
 
 def graph_scores_for_nodes(nodes=None):
+    """Score the 5 diseases from the graph: half from the disease node itself and half from the finding nodes that support it. Strong "excludes" evidence can only lower a score."""
     scores = np.zeros_like(BASELINE)
     for j, disease in enumerate(CLASS_NAMES):
         direct = NODE_EVIDENCE[:, NODE_INDEX[disease]]
@@ -178,9 +215,11 @@ def graph_scores_for_nodes(nodes=None):
                 scores[:, j] *= 1 - .25 * strength
     return np.clip(scores, 0, 1)
 
+# Graph scores for all images.
 GRAPH_SCORES = graph_scores_for_nodes()
 
 def graph_retrieve(idx, top_seeds=4, max_hops=2):
+    """Start at the graph nodes most similar to the image and walk along the edges (at most max_hops steps). For every node keep the best path found."""
     allowed_seed_ids = [i for i, n in enumerate(NODE_NAMES) if KG.nodes[n].get('type') in {'finding', 'disease'}]
     seed_ids = sorted(allowed_seed_ids, key=lambda i: -float(NODE_SIM[idx, i]))[:top_seeds]
     queue = deque((NODE_NAMES[i], 0, [], 1.0) for i in seed_ids)
@@ -210,12 +249,14 @@ def graph_retrieve(idx, top_seeds=4, max_hops=2):
 # %% Part 2.4 - Actual evidence checks, per-candidate conflicts, and effective second retrieval
 
 def conflicting(a, b):
+    """True if the graph says that one of the two nodes excludes the other."""
     if a == b:
         return False
     return any(data.get('relation') in NEGATIVE_RELATIONS
                for u, v in ((a, b), (b, a)) for data in (KG.get_edge_data(u, v) or {}).values())
 
 def accept_compatible(candidates, max_nodes=8):
+    """Keep candidate nodes one by one (at most max_nodes), but skip a node that conflicts with a node we already kept."""
     accepted = []
     rejected = []
     for candidate in candidates:
@@ -226,6 +267,7 @@ def accept_compatible(candidates, max_nodes=8):
     return accepted, rejected
 
 def verification_state(idx, retrieval, visual_positive):
+    """Check every disease: which finding nodes support it, which contradict it, and which predicted diseases stay "unresolved"."""
     nodes = retrieval['nodes']
     positives = set(visual_positive)
     support, contradictions = {}, {}
@@ -240,6 +282,7 @@ def verification_state(idx, retrieval, visual_positive):
             'unresolved': sorted(d for d in positives if not support[d] or contradictions[d])}
 
 def validation_thresholds(y, scores):
+    """For every label choose the score cut-off that gives the best F1 on the validation set. The test set is never used here."""
     thresholds = []
     for j in range(y.shape[1]):
         if not y[:, j].any():
@@ -258,6 +301,7 @@ def validation_thresholds(y, scores):
 VISUAL_THRESHOLDS = validation_thresholds(Y[VAL], ADAPTER_SCORES[VAL])
 
 def agent_evidence(idx):
+    """The evidence-checking agent for ONE image: retrieve evidence, check it, search again if something is unresolved, then give every disease a gate between 0 and 1."""
     visual_positive = [c for j, c in enumerate(CLASS_NAMES) if ADAPTER_SCORES[idx, j] >= VISUAL_THRESHOLDS[j]]
     retrieval = graph_retrieve(idx, top_seeds=4, max_hops=2)
     check = verification_state(idx, retrieval, visual_positive)
@@ -282,6 +326,7 @@ def agent_evidence(idx):
             'rounds': rounds, 'retrieval': retrieval, 'verification': check,
             'accepted_candidates': accepted, 'rejected_candidates': rejected, 'gates': gates}
 
+# Run the agent on every image and keep its full trace.
 AGENT_RECORDS = [agent_evidence(i) for i in range(len(X))]
 AGENT_GATES = np.array([r['gates'] for r in AGENT_RECORDS], dtype=np.float32)
 # Predictions use the final retrieval, not stale round-1 evidence. Direct semantic scores remain available for every label.
@@ -301,10 +346,12 @@ for j, disease in enumerate(CLASS_NAMES):
 print('Agent second-round retrievals:', sum(len(r['rounds']) == 2 for r in AGENT_RECORDS))
 
 # %% Part 2.5 - Freeze validation-selected fusion weights; preserve nested ablations
+# Mixing weights to try. 0.0 means "ignore the graph".
 FUSION_GRID = (0.0, .025, .05, .1, .2, .35, .5)
 fusion_rows = []
 
 def choose_fusion(base, graph, gates, name):
+    """Try each mixing weight on VALIDATION and keep the best one. A weight of 0 means the graph did not help."""
     best_alpha, best_value = 0.0, macro_auc(Y[VAL], base[VAL])
     chosen = base.copy()
     for alpha in FUSION_GRID:
@@ -315,11 +362,13 @@ def choose_fusion(base, graph, gates, name):
             best_alpha, best_value, chosen = alpha, value, trial
     return chosen, best_alpha
 
+# In our run validation chose weight 0.0, so the graph does not change the scores.
 GRAPH_ONLY_SCORES, graph_alpha = choose_fusion(BASELINE, GRAPH_SCORES, 1.0, 'MedCLIP + Graph')
 ADAPTER_GRAPH_SCORES, adapter_graph_alpha = choose_fusion(ADAPTER_SCORES, GRAPH_SCORES, 1.0, 'MedCLIP + Adapter + Graph')
 # Beta=0 equals the preceding ablation, making incremental agent contributions identifiable.
 AGENT_TARGET = ADAPTER_SCORES + .5 * AGENT_GATES * (FINAL_RETRIEVAL_GRAPH - ADAPTER_SCORES)
 FULL_SCORES, agent_beta = choose_fusion(ADAPTER_GRAPH_SCORES, AGENT_TARGET, 1.0, 'Full agent workflow')
+# The 5 versions we compare. Each one adds one more part.
 VARIANTS = {
     'MedCLIP (selected Part 1)': BASELINE,
     'MedCLIP + Graph': GRAPH_ONLY_SCORES,
@@ -339,6 +388,7 @@ except FileNotFoundError:
 SAMPLE_BY_PATH = {s['image_path']: s for s in saved_samples}
 
 def heatmap_for_path(path):
+    """Find the saved Grad-CAM heat-map file of this image. Returns None if there is none."""
     sample = SAMPLE_BY_PATH.get(path, {})
     for key in ('heatmap_png', 'heatmap_npy'):
         candidate = sample.get(key)
@@ -347,6 +397,7 @@ def heatmap_for_path(path):
     return None
 
 def explanation_payload(idx):
+    """Collect everything an explanation may use: predicted labels, candidate knowledge, unresolved checks and the warnings."""
     record = AGENT_RECORDS[idx]
     predictions = [c for j, c in enumerate(CLASS_NAMES) if FULL_SCORES[idx, j] >= THRESHOLDS['Full agent workflow'][j]]
     allowed = record['accepted_candidates']
@@ -359,6 +410,7 @@ def explanation_payload(idx):
             'caution': 'KG relations are unverified medical background; retrieved findings are hypotheses, not observations in the X-ray.'}
 
 def template_explanation(payload):
+    """Write the explanation text from a fixed template. No language model is used."""
     lines = ['Research prototype only; not for clinical use.',
              'Model-supported labels: ' + (', '.join(payload['predicted_labels']) or 'No target label crossed its validation-selected threshold.'),
              'Candidate knowledge (not confirmed visual findings):']
@@ -374,6 +426,7 @@ def template_explanation(payload):
 ENABLE_LLM = bool(globals().get('ENABLE_LLM', False))
 
 def optional_llm_explanation(payload):
+    """Optionally let a language model reword the text. It is OFF by default. If anything goes wrong, the template text is used."""
     if not ENABLE_LLM:
         return template_explanation(payload), 'template'
     key = os.environ.get('GROQ_API_KEY', '')
@@ -409,6 +462,7 @@ def optional_llm_explanation(payload):
 # %% Part 3.1 - Frozen test diagnosis metrics, per-label supports, and patient bootstrap uncertainty
 
 def diagnosis_metrics(y, scores, thresholds):
+    """Macro AUC, F1, precision and recall for one set of scores and thresholds."""
     predicted = (scores >= thresholds).astype(int)
     return {'AUC': macro_auc(y, scores), 'F1': float(f1_score(y, predicted, average='macro', zero_division=0)),
             'Precision': float(precision_score(y, predicted, average='macro', zero_division=0)),
@@ -434,6 +488,7 @@ DIAGNOSIS.to_csv(RESULTS_DIR / 'diagnosis_metrics.csv', index=False)
 TEST_SUMMARY = DIAGNOSIS[(DIAGNOSIS['split'] == 'test') & (DIAGNOSIS['class'] == 'MACRO')].copy()
 print(TEST_SUMMARY[['variant','AUC','F1','Precision','Recall']].to_string(index=False))
 # Same sampled patient clusters for every variant: paired CIs, no test-driven selection.
+# Bootstrap: draw the test PATIENTS again and again (with replacement) to see how much a number can move.
 bootstrap_reps = int(globals().get('BOOTSTRAP_REPS', 300))
 patients = split_df.iloc[TEST]['patient'].to_numpy()
 unique_patients = np.unique(patients)
@@ -471,11 +526,14 @@ for j, disease in enumerate(all_diseases):
         if data.get('relation') in NEGATIVE_RELATIONS:
             DISEASE_RETRIEVAL[:,j] *= 1 - .25 * np.maximum(NODE_EVIDENCE[:,NODE_INDEX[u]]-.8,0)/.2
 
+# Rank the 12 diseases for every image (graph only).
 GRAPH_RANKINGS = [sorted(all_diseases, key=lambda n: (-float(DISEASE_RETRIEVAL[i, all_diseases.index(n)]), n)) for i in range(len(X))]
+# Same ranking, but the agent changes the score when a finding supports or contradicts a disease.
 AGENT_RANKINGS = []
 for i in range(len(X)):
     rec = AGENT_RECORDS[i]
     def ranking_score(disease):
+        """Retrieval score of one disease for this image. The agent adds a bonus when a finding supports the disease and a penalty when something contradicts it."""
         value = float(DISEASE_RETRIEVAL[i, all_diseases.index(disease)])
         if disease in CLASS_NAMES:
             if rec['verification']['supporting_findings'][disease]: value += .1
@@ -484,6 +542,7 @@ for i in range(len(X)):
     AGENT_RANKINGS.append(sorted(all_diseases, key=lambda n: (-ranking_score(n), n)))
 
 def retrieval_metrics(rankings, ids):
+    """Retrieval scores over the images that have at least one target disease: MRR, MAP and Hit@1, Hit@3, Hit@5. Images without a target disease are counted and left out."""
     hits = {1: [], 3: [], 5: []}
     rr = []
     ap = []
@@ -507,6 +566,7 @@ print(RETRIEVAL.to_string(index=False))
 
 # %% Part 3.3 - Qualitative cases selected without looking at test outcomes
 # Prefer the already exported ten sample cases; this makes existing heatmaps useful without inventing missing images.
+# Choose the example images from the saved sample list, not from the test results.
 path_index = {str(path): int(i) for i,path in enumerate(split_df['abs_path'])}
 qual_ids = list(dict.fromkeys(path_index[s['image_path']] for s in saved_samples if s['image_path'] in path_index and path_index[s['image_path']] in set(TEST)))[:10]
 if not qual_ids: qual_ids = list(TEST[:10])
@@ -635,6 +695,7 @@ config_out = {'seed':SEED,'device':DEVICE,'baseline_setting':BASELINE_SETTING,'a
 write_json(config_out, RESULTS_DIR/'config.json')
 
 # %% Part 3.6 - Regression checks and reproducible archive
+# Final safety checks: the baseline was not changed and all scores are valid numbers.
 assert np.array_equal(BASELINE,np.asarray(ZS_SCORES,dtype=np.float32)), 'Baseline was changed.'
 for name,scores in VARIANTS.items():
     assert scores.shape == Y.shape and np.isfinite(scores).all(), name
@@ -655,5 +716,6 @@ if 'No Finding' in KG:
         assert len(accepted)==1 and len(rejected)==1
 # No API credentials or raw patient reports are written to this export.
 import shutil
+# Pack all result files into one zip file.
 archive_path = shutil.make_archive(str(Path(OUT_DIR).parent/'verified_results'),'zip',RESULTS_DIR)
 print('VERIFIED PIPELINE COMPLETE:',archive_path)

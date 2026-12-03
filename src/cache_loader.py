@@ -8,6 +8,7 @@ CACHE_INPUT = str(globals().get('CACHE_INPUT', os.environ.get('PART1_CACHE', '')
 CACHE_IMAGE_ROOT = str(globals().get('CACHE_IMAGE_ROOT', '')).strip()
 input_root = Path('/kaggle/input')
 def bounded_find(root, pattern, max_depth=6):
+    """Look for files that match a pattern, at most max_depth folders deep."""
     import fnmatch
     found=[]
     folders=[Path(root)]
@@ -24,10 +25,7 @@ def bounded_find(root, pattern, max_depth=6):
         folders=next_folders
     return sorted(found)
 if not CACHE_INPUT:
-    local = Path('/Users/mim/Downloads/mamunur_part1_handover (1).zip')
-    if local.is_file():
-        CACHE_INPUT = str(local)
-    elif input_root.exists():
+    if input_root.exists():
         candidates = bounded_find(input_root,'image_embeddings.npz')
         complete = [p.parent for p in candidates if (p.parent/'config.json').is_file() and (p.parent/'sample_outputs_10.json').is_file()]
         # Prefer the export containing reports (the updated frozen/CLAHE Part 1).

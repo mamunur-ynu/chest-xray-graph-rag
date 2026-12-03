@@ -5,6 +5,7 @@
 from math import comb
 
 def _per_query(rankings, ids):
+    """One row per scored test image: reciprocal rank and Hit@1, Hit@3, Hit@5, plus the patient id."""
     rows = []
     for i in ids:
         relevant = {CLASS_NAMES[j] for j in range(len(CLASS_NAMES)) if Y[i, j] == 1}
@@ -40,6 +41,7 @@ _groups = [np.flatnonzero(_patients == p) for p in _unique]
 N_BOOT, N_PERM = 20000, 100000
 
 def _paired_summary(name, g, a):
+    """Compare the agent with the graph-only system on the same images: mean gap, patient bootstrap range, permutation p-value and the counts of better, worse and tied images."""
     d = a - g                                                    # positive = the agent is better
     n = len(d)
     boot = np.empty(N_BOOT)
