@@ -53,7 +53,13 @@ A label-randomisation check (shuffle test labels, rerun everything) leaves every
 docs/            GitHub Pages site (public build, no X-ray pixels)
 web/             site template, data and build script (python web/build_site.py)
 notebooks/       Chest_XRay_GraphRAG_Final_Team.ipynb (run this one); extra/ has the GPU full rerun
-src/             pipeline.py, cache loader, extra_experiments.py (Part 4), build_final_notebook.py
+src/             code (every function has a short docstring and simple comments)
+                   pipeline.py              Part 2 + Part 3: adapter, graph, agent, metrics (reference copy of the notebook code)
+                   cache_loader.py          loads the Part 1 files
+                   extra_experiments.py     Part 4: model comparison, sweep, seeds, ablation
+                   extra_retrieval_stats.py Part 4b: paired statistics for the retrieval gain
+                   add_notes.py             adds the simple docstrings/comments (logic never changed)
+                   build_final_notebook.py  builds the final Kaggle notebook from the pieces
 results/         verified metrics, bootstrap CIs, predictions, qualitative cases
 handover/        small Part 1 artefacts: knowledge graph, prompts, baseline AUCs
 kaggle/          how to set up the Kaggle dataset and notebook
