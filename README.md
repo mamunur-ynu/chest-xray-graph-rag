@@ -25,7 +25,7 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 | Graph retrieval | 0.319 | 0.307 | 0.078 | 0.414 |
 | Agent evidence reranking | **0.388** | 0.352 | 0.172 | 0.469 |
 
-## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s)
+## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s; Version 19 repeats it with identical results)
 
 Four models on the same frozen features, every setting chosen on validation, test used once (test macro AUC): linear probe **0.862** (2,565 parameters), MLP probe 0.862, zero-shot + linear residual 0.861, residual adapter 0.854 (525,312 parameters, validation-selected). Frozen baseline: 0.743.
 

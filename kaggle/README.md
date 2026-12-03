@@ -1,7 +1,7 @@
 # Kaggle setup
 
 **Team notebook (all three members have access):** https://www.kaggle.com/code/fahimm2882/deep-learning
-It now holds the final version (Version 18, run on CPU in 8 min 23 s, no errors, all five scoreboard lines OK, plus Part 4). Version 15 was a GPU run (adapter AUC 0.8552 vs 0.8561 on CPU, a tiny floating-point difference). Older versions stay in its version history. Mamun's own copy is described below.
+It now holds the final version (Version 19, CPU, 7 min 54 s, no errors, all five scoreboard lines OK, plus Part 4). Version 19 has the same code and results as Version 18 (8 min 23 s, the run shown in the report and slides); only the run-time text in the first cell was corrected to "about 8 to 9 minutes". Version 15 was a GPU run (adapter AUC 0.8552 vs 0.8561 on CPU, a tiny floating-point difference). Older versions stay in its version history. Mamun's own copy is described below.
 
 **Already done and verified:** private notebook `Chest X-ray Graph-RAG - Final Team Notebook` (owner `mamunurrashidmim`, shared with `fahimm2882`) attached to the private dataset `Mamun Part 1 verified cache`. Version 3 ran on CPU in 208 s without errors. Its team scoreboard printed OK for baseline AUC 0.7433, adapter AUC 0.8561, graph weight 0 and retrieval MRR 0.319 to 0.388 (128 scored, 74 excluded).
 
