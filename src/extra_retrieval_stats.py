@@ -3,6 +3,7 @@
 # We compare the two systems image by image (a "paired" comparison) and ask how large the gain is and how sure we are.
 # Nothing here changes any earlier result. It only reads the rankings made in Part 3.
 from math import comb
+from scipy.stats import t as _scipy_t
 
 def _per_query(rankings, ids):
     """One row per scored test image: reciprocal rank and Hit@1, Hit@3, Hit@5, plus the patient id."""
@@ -55,10 +56,11 @@ def _paired_summary(name, g, a):
     perm = np.abs((signs * d).mean(axis=1))
     p_perm = float((np.sum(perm >= abs(d.mean()) - 1e-12) + 1) / (len(perm) + 1))
     se = d.std(ddof=1) / np.sqrt(n)
+    t_crit = float(_scipy_t.ppf(0.975, n - 1))                   # 95% t value for n-1 degrees of freedom (1.979 when n = 128)
     return {'metric': name, 'n_queries': int(n), 'mean_graph': float(g.mean()), 'mean_agent': float(a.mean()),
             'mean_difference': float(d.mean()),
             'patient_bootstrap_95_low': float(np.percentile(boot, 2.5)), 'patient_bootstrap_95_high': float(np.percentile(boot, 97.5)),
-            't_95_low': float(d.mean() - 1.979 * se), 't_95_high': float(d.mean() + 1.979 * se),
+            't_95_low': float(d.mean() - t_crit * se), 't_95_high': float(d.mean() + t_crit * se),
             'permutation_p_two_sided': p_perm,
             'agent_better': int((d > 0).sum()), 'graph_better': int((d < 0).sum()), 'tied': int((d == 0).sum()),
             'exact_mcnemar_p': _exact_two_sided(int((d > 0).sum()), int((d < 0).sum())) if name.startswith('Hit') else None}
