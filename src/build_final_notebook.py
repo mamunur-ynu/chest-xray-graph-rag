@@ -264,6 +264,8 @@ for i, c in enumerate(cells):
     out.append(c)
 out.append(new_cell('markdown', P4_MD))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_experiments.py').read_text()))
+out.append(new_cell('markdown', "## Part 4b: is the retrieval gain real? (paired statistics)\nSame 128 images, two systems. We compare them image by image and give a 95% range (patients are resampled, not images), a permutation test and, for Hit@k, an exact McNemar test. MRR is the one main metric; the others are descriptive."))
+out.append(new_cell('code', (ROOT / 'src' / 'extra_retrieval_stats.py').read_text()))
 out.append(new_cell('markdown', SCORE_MD))
 out.append(new_cell('code', SCORE_CODE))
 nb['cells'] = out
