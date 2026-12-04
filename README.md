@@ -16,9 +16,9 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 | Measure | Frozen baseline | With adapter |
 |---|---|---|
-| Macro AUC | 0.743 (95% CI 0.714 to 0.773) | **0.856** (0.831 to 0.880) |
-| Paired AUC gain | | +0.113 (0.081 to 0.145) |
-| Macro F1 | 0.519 | 0.505 (paired difference not clear: -0.072 to 0.048) |
+| Macro AUC | 0.743 (95% CI 0.712 to 0.775) | **0.856** (0.831 to 0.880) |
+| Paired AUC gain | | +0.113 (0.079 to 0.145) |
+| Macro F1 | 0.519 | 0.505 (paired difference not clear: -0.070 to 0.045) |
 
 | Retrieval over 12 pathologies (128 scored images) | MRR | MAP | Hit@1 | Hit@3 |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 The retrieval gain is clear for MRR and Hit@1 and not for Hit@3 or Hit@5 (Hit@5: +0.008, -0.039 to 0.055). MRR was the main metric; the test was added after the first results (post hoc), no multiple-testing correction. Files: `results/retrieval_paired_stats_kaggle_v20.csv`, `results/part4b_kaggle_v20_printed.md`, code `src/extra_retrieval_stats.py`.
 
-**Part 4c: sensitivity of the retrieval gain (Kaggle Version 23).** The agent adds a bonus b when a finding supports a disease and a penalty p when something contradicts it; b = 0.10 and p = 0.20 were fixed before the test results. On a grid of b = 0 to 0.20 and p = 0 to 0.30 the MRR gain over graph-only is positive in every b > 0 setting on both the 751 validation queries (+0.061 to +0.100) and the 128 test queries (+0.041 to +0.069). The best setting on validation (b = 0.20, p = 0) gives the same test gain (+0.069) as the primary one. **The penalty never changes anything: the contradiction check flagged 0 of 977 validation and 0 of 202 test images**, so the gain comes only from the support bonus. Files: `results/part4c_sensitivity_kaggle_v23_printed.md`, code `src/extra_retrieval_sensitivity.py`.
+**Part 4c: sensitivity of the retrieval gain (Kaggle Version 23).** The agent adds a bonus b when a finding supports a disease and a penalty p when something contradicts it; b = 0.10 and p = 0.20 are fixed numbers written in the code (nothing tunes them). On a grid of b = 0 to 0.20 and p = 0 to 0.30 the MRR gain over graph-only is positive in every b > 0 setting on both the 751 validation queries (+0.061 to +0.100) and the 128 test queries (+0.041 to +0.069). The best setting on validation (b = 0.20, p = 0) gives the same test gain (+0.069) as the primary one. **The penalty never changes anything: the contradiction check flagged 0 of 977 validation and 0 of 202 test images**, so the gain comes only from the support bonus. Files: `results/part4c_sensitivity_kaggle_v23_printed.md`, code `src/extra_retrieval_sensitivity.py`.
 
 ## Part 4: is the adapter special? (team, Kaggle Version 18, CPU, 8 min 23 s; Version 19 repeats it with identical results)
 

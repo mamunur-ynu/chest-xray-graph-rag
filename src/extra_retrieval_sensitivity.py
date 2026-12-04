@@ -1,6 +1,6 @@
 # %% Part 4c - How sensitive is the retrieval gain to the two hand-set agent numbers?
 # Plain English: the agent adds a bonus b when a finding supports a disease and a penalty p when something contradicts it.
-# We fixed b = 0.1 and p = 0.2 BEFORE looking at the test results. Here we try a small grid of other values
+# b = 0.1 and p = 0.2 are fixed numbers written in the code; nothing in the code tunes them. Here we try a small grid of other values
 # and look at BOTH the validation images and the test images, so nobody has to trust one lucky choice.
 # Nothing here changes an earlier result. The main numbers in Part 3 stay the same.
 BONUS_GRID = (0.0, 0.05, 0.1, 0.2)
