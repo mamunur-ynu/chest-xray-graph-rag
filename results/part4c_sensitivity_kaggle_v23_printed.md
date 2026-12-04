@@ -1,7 +1,7 @@
 # Part 4c - sensitivity of the agent retrieval gain to the two hand-set numbers (Kaggle Version 23, printed)
 
 The agent adds a bonus b when a finding supports a disease and a penalty p when something contradicts it.
-Primary values (fixed before the test results were seen): b = 0.10, p = 0.20.
+Primary values (fixed numbers written in the code; nothing in the code tunes them): b = 0.10, p = 0.20.
 Graph only: validation MRR 0.2594 (751 queries) | test MRR 0.3192 (128 queries).
 
 | bonus b | penalty p | val MRR | val gain | test MRR | test gain |

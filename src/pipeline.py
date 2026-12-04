@@ -98,7 +98,7 @@ class ResidualAdapter(nn.Module):
         nn.init.zeros_(self.delta[-1].bias)
         self.register_buffer('class_text', torch.as_tensor(unit_rows(text_embeddings), dtype=torch.float32))
     def forward(self, images, original_logits):
-        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
+        """Run the model once. Returns the label scores (logits); the two adapter models also return the shift."""
         normalized = nn.functional.normalize(images, dim=-1)
         shift = self.delta(normalized)
         adapted = nn.functional.normalize(normalized + shift, dim=-1)

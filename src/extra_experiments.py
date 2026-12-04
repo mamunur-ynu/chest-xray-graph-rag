@@ -18,7 +18,7 @@ class LinearProbe(nn.Module):
         super().__init__()
         self.fc = nn.Linear(X.shape[1], len(CLASS_NAMES))
     def forward(self, images, original_logits):
-        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
+        """Run the model once. Returns the label scores (logits); the two adapter models also return the shift."""
         return self.fc(nn.functional.normalize(images, dim=-1))
 
 
@@ -29,7 +29,7 @@ class MLPProbe(nn.Module):
         super().__init__()
         self.net = nn.Sequential(nn.Linear(X.shape[1], hidden), nn.ReLU(), nn.Dropout(dropout), nn.Linear(hidden, len(CLASS_NAMES)))
     def forward(self, images, original_logits):
-        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
+        """Run the model once. Returns the label scores (logits); the two adapter models also return the shift."""
         return self.net(nn.functional.normalize(images, dim=-1))
 
 
@@ -41,7 +41,7 @@ class ZeroShotPlusLinear(nn.Module):
         self.fc = nn.Linear(X.shape[1], len(CLASS_NAMES))
         nn.init.zeros_(self.fc.weight); nn.init.zeros_(self.fc.bias)
     def forward(self, images, original_logits):
-        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
+        """Run the model once. Returns the label scores (logits); the two adapter models also return the shift."""
         return original_logits + self.fc(nn.functional.normalize(images, dim=-1))
 
 
@@ -54,7 +54,7 @@ class AdapterH(nn.Module):
         nn.init.zeros_(self.delta[-1].weight); nn.init.zeros_(self.delta[-1].bias)
         self.register_buffer('class_text', torch.as_tensor(unit_rows(CLASS_EMB), dtype=torch.float32))
     def forward(self, images, original_logits):
-        """Run the model once. Returns the new label scores (logits) and, for the adapter, the shift."""
+        """Run the model once. Returns the label scores (logits); the two adapter models also return the shift."""
         normalized = nn.functional.normalize(images, dim=-1)
         shift = self.delta(normalized)
         adapted = nn.functional.normalize(normalized + shift, dim=-1)

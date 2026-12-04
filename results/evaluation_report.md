@@ -16,7 +16,7 @@ MedCLIP + Adapter + Graph,0.8560226280803629,0.5049978981741996,0.67014996114996
 Full agent workflow,0.8560226280803629,0.5049978981741996,0.6701499611499612,0.5133988095238096
 ```
 The full model's macro AUC is higher than the selected baseline by 0.1127.
-The paired patient-bootstrap 95% interval for the AUC difference is [0.0808, 0.1445].
+The paired patient-bootstrap 95% interval for the AUC difference is [0.0787, 0.1445].
 This descriptive result is not a guarantee of generalization. No test-set result is used for model selection.
 
 ## Retrieval results
