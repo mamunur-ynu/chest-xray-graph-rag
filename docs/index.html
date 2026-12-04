@@ -6,7 +6,7 @@
 <title>Chest X-ray Graph-RAG Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 /* Layout idea: a research workstation. A fixed left rail for navigation, a slim top bar for context and commands,
@@ -16,15 +16,15 @@
   --bg:#f3f5f8; --rail:#eaeef3; --panel:#ffffff; --panel2:#eef2f6; --ink:#0f1720; --muted:#566677; --line:#d5dde5;
   --blue:#0369a1; --amber:#b45309; --good:#0f766e; --bad:#b91c1c; --viewer:#0b0f14; --viewer-ink:#e8eef2;
   --t-disease:#0369a1; --t-finding:#b45309; --t-anatomy:#5b6b7b; --accent:#0284c7;
-  --display:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:'Manrope','Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif; --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
 }
 :root[data-theme="dark"]{
   --bg:#0b0f14; --rail:#0e141b; --panel:#121821; --panel2:#18212c; --ink:#f5f7fa; --muted:#94a3b8; --line:#273241;
   --blue:#38bdf8; --amber:#f59e0b; --good:#2dd4bf; --bad:#f87171; --viewer:#05080b; --viewer-ink:#e8eef2;
   --t-disease:#38bdf8; --t-finding:#f59e0b; --t-anatomy:#94a3b8; --accent:#38bdf8; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:68px}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-feature-settings:'cv11','ss01','calt'}
 h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:-.015em}
 h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1}
 h2{font-size:clamp(22px,2.4vw,28px);line-height:1.2}
@@ -77,7 +77,7 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
 .themebtn:focus-visible,.cmdbtn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* hero */
-.hero{padding:34px 0 8px}
+.hero{padding-top:34px}
 .hero .std{font-size:16px;color:var(--muted);max-width:70ch;margin-top:10px}
 .layers{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .lay{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel)}
@@ -90,7 +90,6 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line);border-bottom-width:2
 @media(max-width:1100px){.ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ledger{grid-template-columns:1fr}}
 
-section.s{padding:44px 0 6px}
 .shead{display:flex;flex-direction:column;gap:5px;margin-bottom:16px}
 .shead .eyebrow{font:500 11.5px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
 .shead p{color:var(--muted);max-width:76ch}
@@ -124,7 +123,7 @@ section.s{padding:44px 0 6px}
 .stage .probe{position:absolute;right:8px;bottom:8px;font:500 11px var(--mono);background:rgba(0,0,0,.65);color:#fff;border-radius:5px;padding:3px 7px}
 .seg{display:inline-flex;background:#18212c;border-radius:9px;padding:3px;gap:2px;margin:12px 0 4px}
 .seg button{font:500 12.5px var(--body);background:none;border:0;color:#a9b6c3;padding:6px 12px;border-radius:7px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:#38bdf8;color:#04121c}
+.seg button[aria-pressed="true"]{background:#38bdf8;color:var(--onacc)}
 .ctl{display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:10px;align-items:center;font:500 12px var(--mono);color:#a9b6c3;margin-top:6px}
 input[type=range]{width:100%;accent-color:var(--accent)}
 .scale{height:8px;border-radius:4px;margin-top:10px;background:linear-gradient(90deg,#00204d,#39486b,#727174,#ab9c77,#ffea46)}
@@ -147,6 +146,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 -18px 14px;padding:0 18px;overflow-x:auto;scrollbar-width:none}
 .tabs button{font:500 13px var(--body);background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);padding:9px 11px;cursor:pointer;white-space:nowrap}
 .tabs button kbd{margin-left:6px;opacity:.7}
+@media(max-width:1500px){.tabs button kbd{display:none}.tabs button{padding:9px 9px}}
+.tabs button{transition:color .18s,border-color .25s}
+.ledger .v{font-size:clamp(22px,2.2vw,28px);white-space:nowrap}
 .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tp{display:none} .tp.on{display:block}
 pre.expl{white-space:pre-wrap;font:12.5px/1.6 var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:300px;overflow:auto}
@@ -192,7 +194,7 @@ th{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-
 .search{width:100%;font:14px var(--body);padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}
 .fchips{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
 .fc{font:500 12px var(--mono);border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer}
-.fc[aria-pressed="true"]{background:var(--accent);color:#04121c;border-color:var(--accent)}
+.fc[aria-pressed="true"]{background:var(--accent);color:var(--onacc);border-color:var(--accent)}
 .nlist{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 .nlist button{display:flex;width:100%;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 10px;font:14px var(--body);cursor:pointer}
 .nlist button[aria-current="true"]{background:var(--panel2);box-shadow:inset 3px 0 var(--accent)}
@@ -215,13 +217,13 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* skip link, tour, tools, team */
-.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#04121c;padding:8px 14px;border-radius:8px;font-weight:600;z-index:60}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--onacc);padding:8px 14px;border-radius:8px;font-weight:600;z-index:60}
 .skip:focus{left:12px}
 .tour{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:t}
 .tour li{counter-increment:t}
 .tour a{display:block;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);text-decoration:none}
 .tour a:hover{border-color:var(--accent)}
-.tour a::before{content:counter(t);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#04121c;font:600 12px var(--mono);margin-bottom:8px}
+.tour a::before{content:counter(t);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--accent);color:var(--onacc);font:600 12px var(--mono);margin-bottom:8px}
 .tour b{display:block;font:600 14.5px var(--display)} .tour span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .tour-h{margin-top:24px;font:500 11.5px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
 @media(max-width:900px){.tour{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -258,46 +260,406 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 @media(max-width:560px){.cmdbtn kbd{display:none}}
 @media(min-width:1100px){.top .topnav,.top .brand{display:none}}
 @media print{.top,.rail,.tools,.skip,.themebtn,.pal{display:none!important}.app{display:block}}
+
+/* ---------- pages: one tab = one page, with soft transitions ---------- */
+:root{--ease:cubic-bezier(.22,.8,.3,1)}
+main>section.s{display:none;padding:34px 0 40px}
+main>section.s.active{display:block}
+main>section.s:focus{outline:none}
+main>section.s.active>*{animation:rise .55s var(--ease) both;animation-delay:calc(var(--d,0)*70ms)}
+main>section.s.out{display:block;animation:leave .17s ease-in both;pointer-events:none}
+main>section.s.out>*{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes leave{to{opacity:0;transform:translateY(-6px)}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--good) 60%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}
+@keyframes scan{0%{top:-4%}100%{top:104%}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+main>section.s.active .panel svg{animation:wipe .9s var(--ease) .15s both}
+main>section.s.active .ledger>div{animation:pop .55s var(--ease) both;animation-delay:calc(.12s + var(--k,0)*80ms)}
+main>section.s.active .tour li{animation:rise .5s var(--ease) both;animation-delay:calc(.35s + var(--k,0)*70ms)}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--good);animation:pulse 2.2s ease-out infinite}
+.stage{position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;left:0;right:0;height:22%;top:-4%;pointer-events:none;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--accent) 16%,transparent) 55%,transparent);animation:scan 5.5s linear infinite;mix-blend-mode:screen}
+#vCan,#vImg{transition:opacity .35s ease}
+.tabpane,.tp{animation:fadein .3s ease both}
+.thumb{transition:transform .18s var(--ease),border-color .18s,background .18s}
+.thumb:hover{transform:translateX(2px);border-color:var(--accent)}
+.panel,.ledger>div,.step{transition:border-color .2s,transform .25s var(--ease),box-shadow .25s}
+.ledger>div:hover,.step:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-2px)}
+.rail a.navlink,.top .topnav a{transition:color .18s,background .18s,box-shadow .25s}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 16px;min-width:180px;color:var(--ink);transition:border-color .2s,transform .25s var(--ease)}
+.pager a:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pager a small{font:500 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pager a b{font:600 15px var(--display)}
+.pager a.nx{text-align:right;margin-left:auto}
+@media(max-width:560px){.pager{flex-direction:column}.pager a,.pager a.nx{text-align:left;margin-left:0}}
+@media print{main>section.s{display:block!important;animation:none!important}main>section.s>*,main>section.s svg{animation:none!important}.pager{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.stage::after{display:none}}
+
+/* =====================================================================
+   LINEAR-STYLE SHELL: inset rounded content panel, quiet sidebar with
+   icons and collapsible groups, dense 13px type, hairline borders,
+   grouped list rows with status icons.  (Layout and behaviour only;
+   no logo, name or asset of any product is used.)
+   ===================================================================== */
+:root{--onacc:#fff;--bg:#ffffff;--rail:#f3f4f6;--panel:#ffffff;--panel2:#f4f5f7;--ink:#1c1d21;--muted:#6a6e7a;--line:#e5e7ec;--accent:#5b66d4;
+  --display:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root[data-theme="dark"]{--onacc:#0b0c14;--bg:#101114;--rail:#08090b;--panel:#15161a;--panel2:#1c1d22;--ink:#eceef1;--muted:#8a8d98;--line:#25272d;--accent:#8089f0;--blue:#5fb3f5}
+body{font:13.5px/1.55 var(--body);background:var(--rail);letter-spacing:-.003em}
+h1,h2,h3{font-weight:600;letter-spacing:-.018em;font-family:var(--display)}
+h1{font-size:clamp(24px,2.6vw,30px)} h2{font-size:clamp(19px,2vw,23px)} h3{font-size:14.5px}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero .std{font-size:14.5px}
+.panel,.ledger>div,.step,.gbox{border-radius:8px}
+@media(max-width:1099px){body{background:var(--bg)}}
+@media(min-width:1100px){
+  body{overflow:hidden}
+  .app{grid-template-columns:240px minmax(0,1fr);height:100vh}
+  .rail{position:static;height:100vh;background:transparent;border:0;padding:10px 8px 10px 10px;overflow-y:auto}
+  .content{height:calc(100vh - 16px);margin:8px 8px 8px 0;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;scroll-padding-top:56px;scroll-behavior:auto}
+  .wrap{padding:0 28px}
+}
+.ws{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 10px}
+.wsb{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:7px;cursor:default}
+.wsb:hover{background:var(--panel2)}
+.wsb i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 10px var(--mono);font-style:normal;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c83f5)}
+.wsb b{font:600 13.5px var(--body)} .wsb .ic{width:12px;height:12px;color:var(--muted)}
+.ibtn{width:28px;height:28px;border:0;background:none;color:var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.ibtn:hover{background:var(--panel2);color:var(--ink)}
+.rail nav{display:flex;flex-direction:column;gap:1px}
+.rail a.navlink{height:28px;padding:0 8px;gap:9px;border-radius:7px;border:0;font:500 13px var(--body);color:var(--muted);box-shadow:none}
+.rail a.navlink:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.rail a.navlink.on{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);border:0;box-shadow:none}
+.rail a.navlink.on .ic{color:var(--accent)}
+.rail .lbl{flex:1}
+.rail .cnt{font:500 11px var(--mono);color:var(--muted)}
+.rail .grp{padding:0;margin-top:12px}
+.rail .gh{display:flex;align-items:center;gap:4px;width:100%;border:0;background:none;color:var(--muted);font:500 12px var(--body);padding:4px 8px;border-radius:6px;cursor:pointer;letter-spacing:.01em}
+.rail .gh:hover{color:var(--ink)}
+.rail .gh .ic{width:11px;height:11px;transition:transform .2s var(--ease)}
+.rail .gh[aria-expanded="false"] .ic{transform:rotate(-90deg)}
+.rail .gl{display:grid;gap:1px;overflow:hidden;transition:grid-template-rows .25s var(--ease)}
+.rail .gl.shut{display:none}
+.rail .badge{font:500 11.5px/1.45 var(--body);border-radius:8px}
+.rail .kh{display:flex;gap:4px;align-items:center;flex-wrap:wrap;font-size:11.5px}
+.top{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.top .wrap{height:44px}
+.cmdbtn{border-radius:7px;font:500 12px var(--body);padding:5px 9px;gap:7px}
+.cmdbtn .ic{width:13px;height:13px}
+.themebtn{border-radius:7px;font:500 12px var(--body);padding:5px 10px}
+.crumb{font-size:13px} .crumb b{font-weight:550}
+.top .topnav{display:none}
+@media(max-width:1099px){.top .topnav{display:flex}.crumb{display:none}}
+.brand{font-size:13.5px}
+kbd{border-radius:4px;font:500 10.5px var(--mono);padding:0 5px;border-bottom-width:1px}
+
+/* dashboard cards */
+.ledger{gap:10px;margin-top:20px}
+.ledger>div{padding:12px 14px;background:var(--panel)}
+.ledger .k{font:500 11px var(--body);text-transform:none;letter-spacing:0;color:var(--muted)}
+.ledger .v{font:600 26px/1.1 var(--display);margin:6px 0 4px;letter-spacing:-.03em}
+.ledger .note{font-size:12px;line-height:1.45}
+.ledger>div:hover{transform:none}
+
+/* grouped list (issue-list look) */
+.ll{margin-top:22px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.ll .gh2{display:flex;align-items:center;gap:8px;padding:0 14px;height:34px;background:var(--panel2);border-bottom:1px solid var(--line);font:550 12.5px var(--body)}
+.ll .gh2 .ct{color:var(--muted);font:500 12px var(--mono)}
+.ll .row{display:grid;grid-template-columns:52px 20px minmax(0,1fr) auto;align-items:center;gap:10px;padding:0 14px;min-height:40px;border-bottom:1px solid var(--line);transition:background .15s}
+.ll .row:last-child{border-bottom:0}
+.ll .row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.ll .id{font:500 11.5px var(--mono);color:var(--muted)}
+.ll .tt{padding:9px 0;min-width:0}
+.ll .tt b{font-weight:500}
+.ll .tt span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4}
+.ll .lab{font:500 11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.si{width:16px;height:16px}
+@media(max-width:700px){.ll .row{grid-template-columns:20px minmax(0,1fr)}.ll .id,.ll .lab{display:none}}
+.tour-h{margin-top:24px;font:550 12.5px var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+
+/* =====================================================================
+   VIEWER-STYLE WORKBENCH: top toolbar of icon tools, series panel on the
+   left, black viewport with four-corner annotations, orientation marks
+   and a colour bar, panels on the right.  Navy/black viewer palette.
+   ===================================================================== */
+main.flush{max-width:none;padding:0}
+main>section.s.flushpage,main>section.ohif.active,main>section.bloom.active,main>section.nlm.active{padding:0}
+body[data-page="workbench"] footer,body[data-page="chat"] footer,body[data-page="graph"] footer{display:none}
+.ohif>.pager,.bloom>.pager,.nlm>.pager{display:none}
+@media(min-width:1100px){:root{--hh:calc(100vh - 16px - 45px)}}
+.ohif{--panel:#041c4a;--panel2:#0a2a63;--ink:#e6edf7;--muted:#86b6d2;--line:#16397a;--accent:#5acce6;--onacc:#031225;--bg:#000;--o-d:#090c29;background:#000;color:var(--ink)}
+main>section.ohif.active{display:flex;flex-direction:column;height:var(--hh,auto);min-height:560px}
+.o-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--o-d);border-bottom:1px solid #16255a;padding:6px 14px;min-height:62px}
+.o-study{display:flex;flex-direction:column;min-width:160px}
+.o-study b{font:600 13px var(--body);color:#fff} .o-study span{font:500 11.5px var(--body);color:var(--muted)}
+.o-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.o-tools .sep{width:1px;align-self:stretch;background:#1b2c66;margin:3px 6px}
+.o-tools .tg{display:flex;gap:2px}
+.ohif .seg{display:inline-flex;gap:2px;background:none;padding:0;margin:0;border-radius:0}
+.ohif .seg button,.ohif .tb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px;padding:6px 8px 5px;border:0;border-radius:6px;background:transparent;color:#7fb0cc;font:500 11px var(--body);cursor:pointer;transition:background .15s,color .15s}
+.ohif .seg button:hover,.ohif .tb:hover{background:#13286b;color:#fff}
+.ohif .seg button[aria-pressed="true"],.ohif .tb[aria-pressed="true"]{background:#5acce6;color:#041c4a}
+.ohif .tb:active{transform:scale(.96)}
+.ohif .ic{width:18px;height:18px;stroke-width:1.5}
+.o-sl{display:flex;align-items:center;gap:8px;font:500 11px var(--body);color:#7fb0cc;padding:0 6px}
+.o-sl input{width:96px;accent-color:#5acce6} .o-sl span{min-width:30px;font:500 11px var(--mono);color:#cfe3f1}
+.o-grid{display:grid;grid-template-columns:168px minmax(0,1fr) 352px;flex:1;min-height:0}
+.o-series{background:var(--o-d);border-right:1px solid #16255a;overflow:auto;padding:8px 8px 14px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.o-side{background:var(--panel);border-left:1px solid #16255a;display:flex;flex-direction:column;min-height:0}
+.o-h{font:600 12px var(--body);color:#5acce6;padding:2px 2px 6px;display:flex;justify-content:space-between}
+.o-side>.o-h{padding:10px 14px;background:#031638;border-bottom:1px solid #16255a}
+.o-body{overflow:auto;padding:0 14px 16px;min-height:0;flex:1}
+.o-body .tabs{margin:0 -14px 12px;padding:0 14px;position:sticky;top:0;background:var(--panel);z-index:2}
+.ohif .tabs button{font:550 12.5px var(--body);color:#86b6d2} .ohif .tabs button[aria-selected="true"]{color:#fff;border-bottom-color:#5acce6}
+.ohif .strip{max-height:none;padding:0;gap:8px;overflow:visible}
+.ohif .thumb{display:block;padding:0;border:2px solid #16397a;border-radius:6px;background:#031638;overflow:hidden;color:#cfe3f1;transform:none}
+.ohif .thumb:hover{border-color:#3a6bd1;transform:none}
+.ohif .thumb[aria-pressed="true"]{border-color:#5acce6;box-shadow:0 0 0 1px #5acce6}
+.ohif .thumb canvas,.ohif .thumb img{width:100%;height:auto;aspect-ratio:1;border-radius:0}
+.ohif .thumb>span{display:block;padding:5px 8px 7px;text-align:left}
+.ohif .thumb .t1{font:500 11px var(--mono);color:#9fd4e6} .ohif .thumb .t2{font:500 11.5px var(--body);color:#e6edf7;line-height:1.25}
+.o-view{position:relative;background:#000;display:flex;flex-direction:column;min-width:0;min-height:0}
+.ohif .stage{flex:1;aspect-ratio:auto;border-radius:0;min-height:300px;container-type:size;cursor:crosshair;background:#000}
+.ohif .stage.zoomed{cursor:grab} .ohif .stage.zoomed:active{cursor:grabbing}
+.ohif .stage img,.ohif .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#zoomer{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(100cqw,100cqh*1.0032);aspect-ratio:309/308;transform-origin:50% 50%;will-change:transform}
+.stage .ov{position:absolute;font:500 11.5px/1.45 var(--body);color:#e4cf6b;pointer-events:none;text-shadow:0 1px 2px #000;white-space:pre-line;max-width:46%}
+.stage .ov.tl{left:12px;top:10px} .stage .ov.tr{right:34px;top:10px;text-align:right} .stage .ov.bl{left:12px;bottom:10px} .stage .ov.br{right:34px;bottom:10px;text-align:right;background:none;color:#8fe0f2;padding:0;border-radius:0}
+.stage .ori{position:absolute;top:50%;translate:0 -50%;font:600 13px var(--body);color:#e4cf6b;text-shadow:0 1px 2px #000;pointer-events:none}
+.stage .ori.l{left:12px;top:44%} .stage .ori.r{right:34px;top:44%}
+.stage.nolab .ov,.stage.nolab .ori{display:none}
+.o-cbar{position:absolute;right:8px;top:18%;bottom:18%;width:12px;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 9px var(--mono);color:#9fd4e6;pointer-events:none}
+.o-cbar i{flex:1;width:10px;border-radius:2px;background:linear-gradient(0deg,#00204d,#39486b,#727174,#ab9c77,#ffea46)}
+.o-cbar span{writing-mode:horizontal-tb;margin-right:0}
+.ohif .vcap{margin:0;padding:8px 14px;background:var(--o-d);border-top:1px solid #16255a;color:#86b6d2;font-size:12px}
+.ohif .stage::after{opacity:.55}
+.ohif .panel,.ohif .gbox{background:#031638;border-color:#16397a}
+.ohif .warnbox{background:#031638}
+@media(max-width:1500px){.o-grid{grid-template-columns:140px minmax(0,1fr) 330px}}
+@media(max-width:1099px){
+  main>section.ohif.active{height:auto}
+  .o-grid{grid-template-columns:minmax(0,1fr);}
+  .o-series{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #16255a}
+  .ohif .strip{flex-direction:row}
+  .ohif .thumb{width:96px;flex:none}
+  .ohif .stage{min-height:0;aspect-ratio:309/308;flex:none}
+  .o-side{border-left:0;border-top:1px solid #16255a}
+}
+
+/* =====================================================================
+   GRAPH-EXPLORER LAYOUT: full-bleed dark canvas with a dotted grid, a
+   floating search bar, a legend with filters on the left, an inspector
+   on the right, a scene toolbar at the bottom, round captioned nodes,
+   arrowed relationship lines with label pills.
+   ===================================================================== */
+.bloom{--bl-bg:#12151c;--bl-card:#1a1e27;--bl-line:#2b303b;--bl-ink:#e6ebf2;--bl-mut:#8d97a8;color:var(--bl-ink)}
+main>section.bloom.active{display:block;height:var(--hh,auto);min-height:560px;background:var(--bl-bg)}
+.bl-canvas{position:relative;height:100%;min-height:560px;overflow:hidden;background-color:var(--bl-bg);background-image:radial-gradient(circle,#2a303c 1px,transparent 1.2px);background-size:22px 22px}
+#blSvg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;user-select:none}
+#blSvg.panning{cursor:grabbing}
+#blSvg text{font-family:var(--body)}
+.bloom .nd{cursor:pointer;outline:none}
+.bloom .nd .halo{opacity:0;transition:opacity .15s}
+.bloom .nd.sel .halo{opacity:1} .bloom .nd.sel .main{stroke:#fff}
+.bloom .nd:focus-visible .halo{opacity:.7}
+.bloom .nd .pop{animation:nodepop .45s var(--ease) both;transform-box:fill-box;transform-origin:center}
+@keyframes nodepop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.bloom .hl .nd:not(.on){opacity:.22} .bloom .hl .ed:not(.on){opacity:.1}
+.bloom .ed.on path{stroke:#e6ebf2;stroke-width:2} .bloom .ed .lbl{pointer-events:none}
+.bloom .nd,.bloom .ed{transition:opacity .2s}
+.bl-search{position:absolute;left:16px;top:14px;width:min(420px,calc(100% - 32px));display:flex;align-items:center;gap:10px;background:var(--bl-card);border:1px solid var(--bl-line);border-radius:10px;padding:0 12px;height:42px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:5}
+.bl-search .ic{color:var(--bl-mut);width:16px;height:16px}
+.bl-search input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--bl-ink);font:14px var(--body)}
+.bl-drop{position:absolute;left:0;right:0;top:46px;background:var(--bl-card);border:1px solid var(--bl-line);border-radius:10px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.bl-drop div{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13.5px;cursor:pointer}
+.bl-drop div.on,.bl-drop div:hover{background:#242a36}
+.bl-drop i,.lg i,.nb i,.bl-title i{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.bl-drop em{margin-left:auto;font:500 11px var(--mono);color:var(--bl-mut);font-style:normal}
+.bl-drop .none{color:var(--bl-mut)}
+.bl-legend,.bl-insp{position:absolute;background:var(--bl-card);border:1px solid var(--bl-line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:4;font-size:13px}
+.bl-legend{left:16px;top:68px;width:208px;padding:12px;max-height:calc(100% - 150px);overflow:auto}
+.bl-insp{right:16px;top:14px;width:316px;max-height:calc(100% - 92px);overflow:auto;padding:14px 16px}
+.bl-h{font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--bl-mut);margin:0 0 8px}
+.bl-empty{color:var(--bl-mut);font-size:13px}
+.lg{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;border-radius:7px;color:var(--bl-ink);font:500 12.5px var(--body);padding:6px 6px;cursor:pointer;text-align:left}
+.lg:hover{background:#242a36} .lg em{margin-left:auto;font:500 11px var(--mono);color:var(--bl-mut);font-style:normal}
+.lg.off{opacity:.38} .lg .ln{width:14px;height:0;border-top:2px solid #7a8394;border-radius:0;background:none}
+.bl-title{display:flex;align-items:center;gap:12px;margin:2px 0 12px}
+.bl-title i{width:34px;height:34px} .bl-title h3{font-size:16px;color:var(--bl-ink)} .bl-title span{font:500 11.5px var(--mono);color:var(--bl-mut)}
+.bl-props{display:grid;grid-template-columns:86px minmax(0,1fr);gap:7px 10px;margin:0 0 14px;font-size:12.5px}
+.bl-props dt{color:var(--bl-mut)} .bl-props dd{margin:0;color:var(--bl-ink)}
+.bl-rel{list-style:none;margin:0 0 12px;padding:0;font-size:12.5px;color:var(--bl-mut)}
+.bl-rel li{padding:5px 0;border-bottom:1px solid #232834;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.bl-rel li b{color:#6b7587}
+.nb{display:inline-flex;align-items:center;gap:6px;background:#242a36;border:1px solid var(--bl-line);border-radius:999px;color:var(--bl-ink);font:500 12px var(--body);padding:2px 9px 2px 7px;cursor:pointer}
+.nb i{width:8px;height:8px} .nb em{font-style:normal;color:var(--bl-mut);font:600 12px var(--mono)} .nb:hover{border-color:#57c7e3}
+.bl-bar{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:flex;align-items:center;gap:4px;background:var(--bl-card);border:1px solid var(--bl-line);border-radius:12px;padding:5px;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:5;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center}
+.bl-bar button{display:grid;place-items:center;min-width:32px;height:30px;padding:0 11px;border:0;border-radius:8px;background:none;color:var(--bl-ink);font:500 12.5px var(--body);cursor:pointer;transition:background .15s}
+.bl-bar button:hover{background:#2a3140} .bl-bar button:active{transform:scale(.96)}
+.bl-bar i{width:1px;height:18px;background:var(--bl-line);margin:0 4px} .bl-bar span{font:500 11.5px var(--mono);color:var(--bl-mut);min-width:40px;text-align:center}
+.bl-bar .ic{width:15px;height:15px}
+.bl-hint{position:absolute;left:50%;bottom:68px;translate:-50% 0;font:500 11.5px var(--body);color:#6b7587;pointer-events:none;text-align:center;width:max-content;max-width:calc(100% - 40px)}
+.bloom :focus-visible{outline:2px solid #57c7e3;outline-offset:2px}
+@media(max-width:1099px){main>section.bloom.active{height:auto}.bl-canvas{height:78vh;min-height:520px}}
+@media(max-width:860px){.bl-legend{display:none}.bl-insp{top:auto;bottom:128px;left:12px;right:12px;width:auto;max-height:34%}.bl-hint{display:none}}
+
+/* =====================================================================
+   EVIDENCE-CHAT LAYOUT: three rounded panels (sources with checkboxes |
+   chat with a source guide, suggested questions and numbered citation
+   chips | notes), pill-shaped input, calm Material-style palette.
+   ===================================================================== */
+.nlm{--nl-bg:#eef2f8;--nl-pan:#ffffff;--nl-hov:#f0f4f9;--nl-ink:#1f1f1f;--nl-mut:#5f6368;--nl-line:#dfe3ea;--nl-acc:#0b57d0;--nl-chip:#d3e3fd;--nl-chipink:#041e49;--nl-user:#e9eef6;color:var(--nl-ink)}
+:root[data-theme="dark"] .nlm{--nl-bg:#131314;--nl-pan:#1e1f20;--nl-hov:#282a2c;--nl-ink:#e3e3e3;--nl-mut:#9aa0a6;--nl-line:#35373b;--nl-acc:#a8c7fa;--nl-chip:#0842a0;--nl-chipink:#d3e3fd;--nl-user:#282a2c}
+main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;background:var(--nl-bg)}
+.nl-grid{display:grid;grid-template-columns:292px minmax(0,1fr) 288px;gap:12px;height:100%;padding:12px}
+.nl-src,.nl-chat,.nl-studio{background:var(--nl-pan);border-radius:16px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.nl-ph,.nl-ch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.nl-ph h3,.nl-ch h3{font:500 15px 'Google Sans','Inter',sans-serif;letter-spacing:0;color:var(--nl-ink)}
+.nl-cnt{font:500 12px var(--body);color:var(--nl-mut)}
+.nl-all{display:flex;justify-content:space-between;align-items:center;margin:0 10px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--nl-mut);cursor:pointer}
+.nl-all:hover{background:var(--nl-hov)}
+.nl-all input,.src input{accent-color:var(--nl-acc);width:16px;height:16px}
+#srcList{overflow:auto;padding:4px 10px 14px;flex:1}
+.src{border-radius:12px;margin-bottom:2px;transition:background .15s}
+.src.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{background:var(--nl-chip)}100%{background:transparent}}
+.src>div.h{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;border-radius:12px}
+.src>div.h:hover{background:var(--nl-hov)}
+.src .k{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;font:700 11px var(--mono);color:#fff}
+.src .t{flex:1;min-width:0;font-size:13px;line-height:1.3} .src .t small{display:block;color:var(--nl-mut);font-size:11.5px}
+.src .n{font:500 11px var(--mono);color:var(--nl-mut)}
+.src .b{display:none;margin:0 10px 8px 46px;padding:8px 10px;border-left:2px solid var(--nl-acc);font-size:12.5px;line-height:1.55;color:var(--nl-ink);white-space:pre-wrap;background:var(--nl-hov);border-radius:0 8px 8px 0}
+.src.open .b{display:block;animation:fadein .25s ease both}
+.src.off .t,.src.off .k{opacity:.45}
+.nl-case{display:flex;align-items:center;gap:4px}
+.nl-case button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--nl-mut);font-size:18px;cursor:pointer} .nl-case button:hover{background:var(--nl-hov)}
+.nl-case select{border:1px solid var(--nl-line);background:var(--nl-pan);color:var(--nl-ink);border-radius:999px;padding:6px 12px;font:500 13px var(--body)}
+.nl-scroll{flex:1;overflow:auto;padding:4px 0 12px}
+.nl-scroll>*{max-width:760px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
+.nl-guide{background:var(--nl-hov);border-radius:20px;padding:18px 20px;margin-top:8px;margin-bottom:6px;width:calc(100% - 44px);padding-left:20px;padding-right:20px;animation:rise .5s var(--ease) both}
+.nl-guide .gt{display:flex;align-items:center;gap:8px;font:500 12px var(--body);color:var(--nl-mut);margin-bottom:6px}
+.nl-guide h2{font:500 20px 'Google Sans','Inter',sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.nl-guide p{font-size:14px;line-height:1.65}
+.nl-topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nl-topics span{border:1px solid var(--nl-line);background:var(--nl-pan);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--nl-mut)}
+.cite{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:10px;border:0;background:var(--nl-chip);color:var(--nl-chipink);font:600 11px var(--body);padding:0 5px;margin:0 2px;cursor:pointer;vertical-align:1px;transition:transform .15s}
+.cite:hover{transform:scale(1.12)}
+.msg{display:flex;margin:18px 0;animation:rise .4s var(--ease) both}
+.msg.u{justify-content:flex-end} .msg.u .bub{background:var(--nl-user);border-radius:22px 22px 6px 22px;padding:10px 16px;max-width:86%;font-size:14.5px}
+.msg.a .bub{font-size:14.5px;line-height:1.7;max-width:100%}
+.msg.a ul{margin:6px 0 0;padding-left:20px} .msg.a li{margin:3px 0}
+.msg .acts{display:flex;gap:2px;margin-top:8px}
+.msg .acts button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--nl-mut);border-radius:999px;padding:5px 10px;font:500 12px var(--body);cursor:pointer}
+.msg .acts button:hover{background:var(--nl-hov);color:var(--nl-ink)} .msg .acts .ic{width:14px;height:14px}
+.dots{display:inline-flex;gap:4px;padding:6px 0} .dots i{width:7px;height:7px;border-radius:50%;background:var(--nl-mut);animation:dotb 1s infinite ease-in-out} .dots i:nth-child(2){animation-delay:.15s} .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dotb{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.nl-foot{padding:6px 22px 14px;max-width:808px;width:100%;margin:0 auto}
+.nl-sugg{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.nl-sugg button{flex:none;border:1px solid var(--nl-line);background:var(--nl-pan);color:var(--nl-ink);border-radius:999px;padding:8px 14px;font:500 12.5px var(--body);cursor:pointer;transition:background .15s,border-color .15s}
+.nl-sugg button:hover{background:var(--nl-hov);border-color:var(--nl-acc)}
+.nl-in{display:flex;align-items:center;gap:10px;border:1px solid var(--nl-line);border-radius:28px;padding:6px 8px 6px 20px;background:var(--nl-pan);box-shadow:0 1px 3px rgba(0,0,0,.12);transition:box-shadow .2s,border-color .2s}
+.nl-in:focus-within{border-color:var(--nl-acc);box-shadow:0 2px 12px rgba(11,87,208,.18)}
+.nl-in input{flex:1;min-width:0;border:0;outline:none;background:none;color:var(--nl-ink);font:14.5px var(--body);padding:8px 0}
+.nl-in span{font:500 12px var(--body);color:var(--nl-mut);white-space:nowrap}
+.nl-in button{width:36px;height:36px;border-radius:50%;border:0;background:var(--nl-acc);color:var(--nl-pan);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.nl-in button:hover{transform:scale(1.06)} .nl-in button .ic{stroke:var(--nl-pan);stroke-width:1.8}
+.nl-note{font-size:11.5px;color:var(--nl-mut);text-align:center;margin-top:8px}
+#notes{overflow:auto;padding:4px 14px;flex:1}
+.nl-empty{color:var(--nl-mut);font-size:13px;padding:8px 4px}
+.note-c{background:var(--nl-hov);border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:12.5px;line-height:1.55;animation:pop .35s var(--ease) both}
+.note-c b{display:block;font-weight:550;margin-bottom:4px} .note-c .x{float:right;border:0;background:none;color:var(--nl-mut);cursor:pointer;font-size:15px}
+.nl-act{padding:10px 14px 14px;display:grid;gap:6px;border-top:1px solid var(--nl-line)}
+.nl-act button{display:flex;align-items:center;gap:10px;border:1px solid var(--nl-line);background:var(--nl-pan);color:var(--nl-ink);border-radius:12px;padding:10px 12px;font:500 12.5px var(--body);cursor:pointer;text-align:left}
+.nl-act button:hover{background:var(--nl-hov)} .nl-act .ic{width:16px;height:16px;color:var(--nl-acc)} .nl-act .dn{transform:rotate(180deg)}
+.nlm :focus-visible{outline:2px solid var(--nl-acc);outline-offset:2px}
+@media(max-width:1280px){.nl-grid{grid-template-columns:250px minmax(0,1fr)}.nl-studio{display:none}}
+@media(max-width:1099px){main>section.nlm.active{height:auto}.nl-grid{grid-template-columns:minmax(0,1fr);height:auto}.nl-src{max-height:260px}.nl-chat{min-height:70vh}}
+.o-link{font:500 12px var(--body);color:#5acce6;text-decoration:none} .o-link:hover{text-decoration:underline}
+
+.nl-sugg{flex-wrap:wrap;overflow:visible}
+.ohif .frow{grid-template-columns:minmax(70px,1fr) 70px minmax(0,1.3fr) minmax(0,1.3fr);gap:8px}
+.ohif .tabs button{padding:9px 8px}
+
+@media(max-width:1099px){.top .wrap{height:auto;min-height:44px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;row-gap:2px}.top .topnav{order:5;flex:1 0 100%}.o-h{gap:10px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 16 16"><rect x="2" y="2" width="5" height="7" rx="1.2"/><rect x="9" y="2" width="5" height="4" rx="1.2"/><rect x="9" y="8" width="5" height="6" rx="1.2"/><rect x="2" y="11" width="5" height="3" rx="1.2"/></symbol>
+<symbol id="i-view" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="2"/><circle cx="8" cy="8" r="2.6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 16 16"><path d="M3.5 3h9A1.5 1.5 0 0 1 14 4.5v5a1.5 1.5 0 0 1-1.5 1.5H8l-3 2.5V11h-1.5A1.5 1.5 0 0 1 2 9.5v-5A1.5 1.5 0 0 1 3.5 3z"/></symbol>
+<symbol id="i-graph" viewBox="0 0 16 16"><circle cx="4" cy="4.5" r="1.7"/><circle cx="12" cy="4.5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><path d="M5.6 5l2.3 5.3M10.4 5L8.1 10.3M5.7 4.5h4.6"/></symbol>
+<symbol id="i-lab" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12"/><circle cx="10" cy="5" r="1.7" fill="var(--rail)"/><circle cx="5.5" cy="11" r="1.7" fill="var(--rail)"/></symbol>
+<symbol id="i-chart" viewBox="0 0 16 16"><path d="M3 13V8M8 13V3M13 13V6"/></symbol>
+<symbol id="i-layers" viewBox="0 0 16 16"><path d="M8 2l6 3-6 3-6-3 6-3zM2 8l6 3 6-3M2 11l6 3 6-3"/></symbol>
+<symbol id="i-alert" viewBox="0 0 16 16"><path d="M8 2.5l6 10.5H2L8 2.5zM8 6.8v2.6M8 11.2v.1"/></symbol>
+<symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.4v3.6M8 5v.1"/></symbol>
+<symbol id="i-team" viewBox="0 0 16 16"><circle cx="6" cy="5.5" r="2.3"/><path d="M2 13c.4-2.4 2-3.6 4-3.6s3.6 1.2 4 3.6M10.6 3.6a2.3 2.3 0 0 1 0 3.8M12 9.7c1.2.5 1.9 1.6 2.1 3.3"/></symbol>
+<symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3L14 14"/></symbol>
+<symbol id="i-chev" viewBox="0 0 16 16"><path d="M4.5 6.5L8 10l3.5-3.5"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+<symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.5v9l7-4.5-7-4.5z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 16 16"><path d="M5 3.5v9M11 3.5v9"/></symbol>
+<symbol id="i-zin" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3L14 14M5.2 7h3.6M7 5.2v3.6"/></symbol>
+<symbol id="i-zout" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3L14 14M5.2 7h3.6"/></symbol>
+<symbol id="i-fit" viewBox="0 0 16 16"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></symbol>
+<symbol id="i-pan" viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M8 2L6.3 3.7M8 2l1.7 1.7M8 14l-1.7-1.7M8 14l1.7-1.7M2 8l1.7-1.7M2 8l1.7 1.7M14 8l-1.7-1.7M14 8l-1.7 1.7"/></symbol>
+<symbol id="i-tag" viewBox="0 0 16 16"><path d="M2.5 2.5h5.6l5.4 5.4-5.6 5.6-5.4-5.4V2.5zM5.3 5.3v.1"/></symbol>
+<symbol id="i-send" viewBox="0 0 16 16"><path d="M8 13V3M3.8 7.2L8 3l4.2 4.2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 16 16"><path d="M9.5 2.5l4 4-2 .5-2 2 .3 3-1 1-2.6-2.6-3.7 3.7M6.8 4.8l-2 .5-1 1 6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+</defs></svg>
 <aside class="rail" aria-label="Primary">
-  <div class="logo"><i aria-hidden="true">Rx</i><div><b>Graph-RAG Lab</b><span>research workspace</span></div></div>
+  <div class="ws"><div class="wsb"><i aria-hidden="true">Rx</i><b>Graph-RAG Lab</b><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></div><button class="ibtn" id="railSearch" type="button" aria-label="Search and jump"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button></div>
   <nav id="nav" aria-label="Sections">
-    <div class="grp">Workspace</div>
-    <a class="navlink" href="#workbench"><span class="n">01</span>Workbench</a>
-    <a class="navlink" href="#lab"><span class="n">02</span>Threshold lab</a>
-    <div class="grp">Analysis</div>
-    <a class="navlink" href="#results"><span class="n">03</span>Results</a>
-    <a class="navlink" href="#graph"><span class="n">04</span>Knowledge graph</a>
-    <div class="grp">Reference</div>
-    <a class="navlink" href="#method"><span class="n">05</span>Method</a>
-    <a class="navlink" href="#limits"><span class="n">06</span>Limits</a>
-    <a class="navlink" href="#facts"><span class="n">07</span>Model facts</a>
-    <a class="navlink" href="#team"><span class="n">08</span>Team</a>
+    <a class="navlink" href="#overview"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span class="lbl">Overview</span></a>
+    <div class="grp"><button type="button" class="gh" aria-expanded="true" data-g="gExplore"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>Explore</button></div>
+    <div class="gl" id="gExplore">
+      <a class="navlink" href="#workbench"><svg class="ic" aria-hidden="true"><use href="#i-view"/></svg><span class="lbl">Workbench</span><span class="cnt" id="cntCases"></span></a>
+      <a class="navlink" href="#chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="lbl">Evidence chat</span></a>
+      <a class="navlink" href="#graph"><svg class="ic" aria-hidden="true"><use href="#i-graph"/></svg><span class="lbl">Graph explorer</span><span class="cnt" id="cntNodes"></span></a>
+    </div>
+    <div class="grp"><button type="button" class="gh" aria-expanded="true" data-g="gAnalysis"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>Analysis</button></div>
+    <div class="gl" id="gAnalysis">
+      <a class="navlink" href="#lab"><svg class="ic" aria-hidden="true"><use href="#i-lab"/></svg><span class="lbl">Threshold lab</span></a>
+      <a class="navlink" href="#results"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span class="lbl">Results</span></a>
+    </div>
+    <div class="grp"><button type="button" class="gh" aria-expanded="true" data-g="gRef"><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>Reference</button></div>
+    <div class="gl" id="gRef">
+      <a class="navlink" href="#method"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="lbl">Method</span></a>
+      <a class="navlink" href="#limits"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span class="lbl">Limits</span></a>
+      <a class="navlink" href="#facts"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span class="lbl">Model facts</span></a>
+      <a class="navlink" href="#team"><svg class="ic" aria-hidden="true"><use href="#i-team"/></svg><span class="lbl">Team</span></a>
+    </div>
   </nav>
   <div class="railfoot">
     <div class="badge">Research prototype for a course project. Not for clinical use. Nothing here is a diagnosis.</div>
-    <div class="small muted">Jump anywhere: <kbd>Ctrl</kbd> <kbd>K</kbd></div>
+    <div class="small muted kh"><kbd>Ctrl</kbd><kbd>K</kbd> to jump · <kbd>?</kbd> shortcuts</div>
   </div>
 </aside>
-<div class="content">
+<div class="content" id="content">
 <header class="top"><div class="wrap">
   <div class="brand">Graph-RAG Lab</div>
   <nav class="topnav" aria-label="Sections (compact)">
-    <a class="navlink" href="#workbench">Workbench</a><a class="navlink" href="#lab">Threshold lab</a><a class="navlink" href="#results">Results</a><a class="navlink" href="#graph">Knowledge graph</a><a class="navlink" href="#method">Method</a><a class="navlink" href="#limits">Limits</a><a class="navlink" href="#facts">Model facts</a><a class="navlink" href="#team">Team</a>
+    <a class="navlink" href="#overview">Overview</a><a class="navlink" href="#workbench">Workbench</a><a class="navlink" href="#chat">Evidence chat</a><a class="navlink" href="#graph">Graph explorer</a><a class="navlink" href="#lab">Threshold lab</a><a class="navlink" href="#results">Results</a><a class="navlink" href="#method">Method</a><a class="navlink" href="#limits">Limits</a><a class="navlink" href="#facts">Model facts</a><a class="navlink" href="#team">Team</a>
   </nav>
-  <div class="crumb" id="crumb">Workspace / <b>Overview</b></div>
+  <div class="crumb" id="crumb">Graph-RAG Lab / <b>Overview</b></div>
   <div class="spacer"></div>
   <span class="chipwarn">Research prototype · not for clinical use</span>
-  <button class="cmdbtn" id="cmdBtn" type="button" aria-haspopup="dialog" aria-label="Open the jump and search palette">Jump to… <kbd>Ctrl K</kbd></button>
+  <button class="cmdbtn" id="cmdBtn" type="button" aria-haspopup="dialog" aria-label="Open the jump and search palette"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span> <kbd>Ctrl K</kbd></button>
   <button class="themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">theme</button>
 </div></header>
 
 <main class="wrap" id="main">
-<div class="hero">
+<section class="s hero" id="overview">
   <h1>Chest X-ray Graph-RAG Lab</h1>
   <p class="std">What a small trained adapter and a medical knowledge graph add to a frozen vision-language model reading chest X-rays. Every figure comes from a held-out test set, and every claim has its limit written beside it.</p>
   <div class="layers" role="list" aria-label="How to read the marks on this page">
@@ -307,44 +669,61 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
     <span class="lay" role="listitem" style="--c:var(--t-anatomy)">Graph relation: hand-built, not clinically verified</span>
   </div>
   <div class="ledger" id="ledger"></div>
+  <div class="ll" id="claims" aria-label="What this project can and cannot claim"></div>
   <p class="note" style="margin-top:12px">Deep Learning Principles and Practice, Yunnan University. Part 1 Md Mamunur Rashid Mamun, Part 2 Md Fahim, Part 3 Md Imamul Hasan. Data: CheXpert, <span id="nTest"></span> test images, patients kept apart from training.</p>
-  <div class="tour-h">New here? A 30-second tour</div>
+  <div class="tour-h">Get started</div>
   <ol class="tour">
     <li><a href="#workbench"><b>Pick a case</b><span>See the heat-map, both scores and the label for one test image.</span></a></li>
     <li><a href="#lab"><b>Move the threshold</b><span>Drag a slider and watch precision and recall trade off.</span></a></li>
     <li><a href="#results"><b>Check the results</b><span>What the adapter and the graph really added, with intervals.</span></a></li>
     <li><a href="#limits"><b>Read the limits</b><span>What we can and cannot claim, in plain words.</span></a></li>
   </ol>
-</div>
+</section>
 
-<!-- WORKBENCH -->
-<section class="s" id="workbench">
-  <div class="shead"><div class="eyebrow">01 · Workbench</div><h2>Read a case the way the system does</h2>
-    <p>Ten test images, picked before looking at outcomes. Choose one, look at where the model is sensitive, compare both models’ scores with the radiologist label, then follow the evidence the agent retrieved.</p></div>
-  <div class="wb">
-    <div class="pane-l"><div class="pane-h">Cases (<span id="caseCount"></span>)</div>
-      <div class="strip" id="strip" role="group" aria-label="Test cases"></div></div>
-    <div class="pane-c"><div class="pane-h">Image and activation</div>
-    <div class="viewer">
-      <div class="stage" id="stage">
-        <img id="vImg" alt="Chest X-ray">
-        <canvas id="vCan" width="618" height="616"></canvas>
-        <div class="tag" id="vTag"></div>
-        <div class="probe" id="vProbe">hover for activation</div>
-      </div>
+<!-- WORKBENCH (viewer layout: toolbar, series panel, viewport with corner annotations, side panel) -->
+<section class="s ohif" id="workbench">
+  <div class="o-top">
+    <div class="o-study"><b>CheXpert validation set</b><span>10 cases · frontal · model sensitivity map</span></div>
+    <div class="o-tools" role="toolbar" aria-label="Viewer tools">
       <div class="seg" role="group" aria-label="Overlay mode">
-        <button type="button" data-m="original" aria-pressed="false">X-ray</button>
-        <button type="button" data-m="heat" aria-pressed="true">Heat-map</button>
-        <button type="button" data-m="peak" aria-pressed="false">Strongest area</button>
+        <button type="button" data-m="original" aria-pressed="false"><svg class="ic " aria-hidden="true"><use href="#i-view"/></svg><span>X-ray</span></button>
+        <button type="button" data-m="heat" aria-pressed="true"><svg class="ic " aria-hidden="true"><use href="#i-chart"/></svg><span>Heat-map</span></button>
+        <button type="button" data-m="peak" aria-pressed="false"><svg class="ic " aria-hidden="true"><use href="#i-pin"/></svg><span>Strongest</span></button>
       </div>
-      <div class="ctl"><span>Opacity</span><input id="opac" type="range" min="10" max="100" value="70" aria-label="Overlay opacity"><span id="opacV">70%</span></div>
-      <div class="ctl" id="peakCtl"><span>Top share</span><input id="peak" type="range" min="5" max="50" value="20" aria-label="Share of strongest activation shown"><span id="peakV">20%</span></div>
-      <div class="scale"></div><div><span>low activation</span><span>high activation</span></div>
+      <i class="sep"></i>
+      <div class="tg">
+        <button type="button" class="tb" id="zIn" aria-label="Zoom in"><svg class="ic " aria-hidden="true"><use href="#i-zin"/></svg><span>Zoom in</span></button>
+        <button type="button" class="tb" id="zOut" aria-label="Zoom out"><svg class="ic " aria-hidden="true"><use href="#i-zout"/></svg><span>Zoom out</span></button>
+        <button type="button" class="tb" id="zFit" aria-label="Reset zoom and pan"><svg class="ic " aria-hidden="true"><use href="#i-fit"/></svg><span>Reset</span></button>
+      </div>
+      <i class="sep"></i>
+      <div class="tg">
+        <button type="button" class="tb" id="tLab" aria-pressed="true"><svg class="ic " aria-hidden="true"><use href="#i-tag"/></svg><span>Labels</span></button>
+        <button type="button" class="tb" id="tCine" aria-pressed="false"><svg class="ic " aria-hidden="true"><use href="#i-play"/></svg><span>Cine</span></button>
+      </div>
+      <i class="sep"></i>
+      <div class="o-sl"><label for="opac">Opacity</label><input id="opac" type="range" min="10" max="100" value="70" aria-label="Overlay opacity"><span id="opacV">70%</span></div>
+      <div class="o-sl" id="peakCtl"><label for="peak">Top share</label><input id="peak" type="range" min="5" max="50" value="20" aria-label="Share of strongest activation shown"><span id="peakV">20%</span></div>
+    </div>
+  </div>
+  <div class="o-grid">
+    <aside class="o-series" aria-label="Cases"><div class="o-h">Cases <span id="caseCount"></span></div>
+      <div class="strip" id="strip" role="group" aria-label="Test cases"></div></aside>
+    <div class="o-view">
+      <div class="stage" id="stage">
+        <div id="zoomer"><img id="vImg" alt="Chest X-ray"><canvas id="vCan" width="618" height="616"></canvas></div>
+        <div class="ov tl" id="ovTL"></div><div class="ov tr" id="ovTR"></div>
+        <div class="ov bl" id="ovBL"></div><div class="ov br probe" id="vProbe">hover for activation</div>
+        <span class="ori l" aria-hidden="true">R</span><span class="ori r" aria-hidden="true">L</span>
+        <div class="o-cbar" aria-hidden="true"><span>1.0</span><i></i><span>0</span></div>
+        <div class="tag" id="vTag" hidden></div>
+      </div>
       <p class="vcap" id="vCap"></p>
-    </div></div>
-    <div class="pane-r"><div class="pane-h">Findings and evidence</div>
-      <div class="panel pad">
-        <div class="tabs" role="tablist" aria-label="Case details"><button role="tab" aria-selected="true" data-t="fi">Findings<kbd>1</kbd></button><button role="tab" aria-selected="false" data-t="ev">Evidence<kbd>2</kbd></button><button role="tab" aria-selected="false" data-t="ex">Explanation<kbd>3</kbd></button><button role="tab" aria-selected="false" data-t="re">Trust the map?<kbd>4</kbd></button></div>
+    </div>
+    <aside class="o-side"><div class="o-h">Findings and evidence<a class="o-link" href="#chat">Ask the evidence →</a></div>
+      <div class="o-body">
+        <div class="tabs" role="tablist" aria-label="Case details"><button role="tab" aria-selected="true" data-t="fi">Findings<kbd>1</kbd></button><button role="tab" aria-selected="false" data-t="ev">Evidence<kbd>2</kbd></button><button role="tab" aria-selected="false" data-t="ex">Explanation<kbd>3</kbd></button><button role="tab" aria-selected="false" data-t="re">Trust<kbd>4</kbd></button></div>
+        
         <div class="tp on" id="tp-fi">
           <div class="tgl" style="justify-content:space-between;margin-bottom:6px"><h3>Scores per finding</h3>
             <label class="tgl"><input type="checkbox" id="reveal" checked> Show radiologist labels</label></div>
@@ -353,7 +732,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
         </div>
         <div class="tp" id="tp-ev">
           <div class="legend"><span style="--c:var(--t-disease)">disease</span><span style="--c:var(--t-finding)">finding</span><span style="--c:var(--t-anatomy)">anatomy</span><span>ringed node: retrieved straight from the image</span></div>
-          <div class="gbox"><svg id="cGraph" viewBox="0 0 640 360" role="img" aria-label="Evidence graph for this case"></svg></div>
+          <div class="gbox"><svg id="cGraph" viewBox="0 0 440 470" role="img" aria-label="Evidence graph for this case"></svg></div>
           <ul class="paths" id="cPaths"></ul>
         </div>
         <div class="tp" id="tp-ex"><pre class="expl" id="cExpl"></pre>
@@ -361,13 +740,12 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
         <div class="tp" id="tp-re"><div class="warnbox" id="trust"></div>
           <p class="note" style="margin-top:10px">Published benchmarks found Grad-CAM-style maps overlapped with expert outlines less than other experts did, with the biggest gap for small, multiple or oddly shaped findings. They also found maps were closer to the experts when the model was confident. This view therefore reports the score margin for the target finding and never presents the map as a lesion outline.</p></div>
       </div>
-    </div>
+    </aside>
   </div>
 </section>
 
-<!-- LAB -->
 <section class="s" id="lab">
-  <div class="shead"><div class="eyebrow">02 · Threshold lab</div><h2>Move the threshold, watch the trade-off</h2>
+  <div class="shead"><div class="eyebrow">Threshold lab</div><h2>Move the threshold, watch the trade-off</h2>
     <p>All 202 test images, one finding at a time. Drag the threshold and the counts, precision, recall and the ROC operating point update. The default is the threshold chosen on validation data.</p></div>
   <div class="panel pad">
     <div class="labctl">
@@ -389,7 +767,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 
 <!-- RESULTS -->
 <section class="s" id="results">
-  <div class="shead"><div class="eyebrow">03 · Results</div><h2>What each component actually bought us</h2>
+  <div class="shead"><div class="eyebrow">Results</div><h2>What each component actually bought us</h2>
     <p>Frozen test split. The adapter, graph weights and thresholds were all chosen on validation data only.</p></div>
   <div class="grid g2">
     <div class="panel pad"><h3>Test AUC per finding</h3><svg id="aucChart" viewBox="0 0 520 290" role="img" aria-label="Grouped bars of test AUC per finding, baseline against adapter"></svg><p class="note" id="aucNote"></p></div>
@@ -410,29 +788,61 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 </section>
 
 <!-- GRAPH -->
-<section class="s" id="graph">
-  <div class="shead"><div class="eyebrow">04 · Knowledge graph</div><h2>Look up the medical knowledge behind a finding</h2>
-    <p>46 hand-built nodes and 97 relations: CheXpert diseases, the radiological findings that point to them, and the anatomy they sit in. Search, pick a node, and read its relations. The picture shows only that node’s neighbourhood, because a whole-graph tangle is hard to read.</p></div>
-  <div class="kgwrap">
-    <div class="panel pad">
-      <input class="search" id="kgq" type="search" placeholder="Search nodes and synonyms" aria-label="Search the knowledge graph">
-      <div class="fchips" id="kgf"></div>
-      <div class="nlist" id="nlist"></div>
+<!-- EVIDENCE CHAT (sources | chat with numbered citations | notes) -->
+<section class="s nlm" id="chat">
+  <div class="nl-grid">
+    <aside class="nl-src" aria-label="Sources for this case">
+      <div class="nl-ph"><h3>Sources</h3><span class="nl-cnt" id="srcSel"></span></div>
+      <label class="nl-all"><span>Select all sources</span><input type="checkbox" id="srcAll" checked></label>
+      <div id="srcList"></div>
+    </aside>
+    <div class="nl-chat">
+      <div class="nl-ch"><h3>Chat</h3>
+        <div class="nl-case"><button type="button" id="chPrev" aria-label="Previous case">‹</button><select id="chatCase" aria-label="Case"></select><button type="button" id="chNext" aria-label="Next case">›</button></div></div>
+      <div class="nl-scroll" id="chatScroll"><div class="nl-guide" id="guide"></div><div id="msgs" aria-live="polite"></div></div>
+      <div class="nl-foot">
+        <div class="nl-sugg" id="sugg"></div>
+        <form class="nl-in" id="chatForm" autocomplete="off"><input id="chatIn" aria-label="Ask a question about this case" placeholder="Ask about this case’s evidence"><span id="srcCount"></span><button type="submit" aria-label="Send"><svg class="ic " aria-hidden="true"><use href="#i-send"/></svg></button></form>
+        <p class="nl-note">Answers are put together from the retrieved evidence with fixed templates. No language model runs here, and nothing is a diagnosis.</p>
+      </div>
     </div>
-    <div class="panel pad" id="kgcard"></div>
+    <aside class="nl-studio" aria-label="Notes">
+      <div class="nl-ph"><h3>Notes</h3></div>
+      <div id="notes"><p class="nl-empty">Pin an answer with the pin button and it is kept here.</p></div>
+      <div class="nl-act"><button type="button" id="nCopy"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy case explanation</span></button><button type="button" id="nDl"><svg class="ic dn" aria-hidden="true"><use href="#i-send"/></svg><span>Download this case’s evidence (JSON)</span></button></div>
+    </aside>
+  </div>
+</section>
+
+<section class="s bloom" id="graph">
+  <div class="bl-canvas" id="blStage">
+    <svg id="blSvg" role="application" aria-label="Knowledge graph explorer. Select a node, double-click to expand its neighbours.">
+      <defs><marker id="blArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1l9 4-9 4z" fill="#7a8394"/></marker>
+        <marker id="blArrOn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1l9 4-9 4z" fill="#e6ebf2"/></marker></defs>
+      <g id="blView"><g id="blE"></g><g id="blN"></g></g>
+    </svg>
+    <div class="bl-search"><svg class="ic " aria-hidden="true"><use href="#i-search"/></svg><input id="kgq" type="search" autocomplete="off" placeholder="Search the graph: a finding, a disease, a synonym" aria-label="Search the knowledge graph"><div class="bl-drop" id="kgDrop" hidden></div></div>
+    <aside class="bl-legend" aria-label="Legend and filters"><div class="bl-h">Legend</div><div id="blLegend"></div><div class="bl-h" style="margin-top:12px">Relationships</div><div id="blRels"></div></aside>
+    <aside class="bl-insp" id="kgcard" aria-live="polite"></aside>
+    <div class="bl-bar" role="toolbar" aria-label="Scene actions">
+      <button type="button" id="bExpand">Expand</button><button type="button" id="bDismiss">Dismiss</button><i></i>
+      <button type="button" id="bClear">Clear scene</button><button type="button" id="bReset">Reset</button><i></i>
+      <button type="button" id="bFit" aria-label="Fit scene to view"><svg class="ic " aria-hidden="true"><use href="#i-fit"/></svg></button><button type="button" id="bOut" aria-label="Zoom out"><svg class="ic " aria-hidden="true"><use href="#i-zout"/></svg></button><span id="bZoom">100%</span><button type="button" id="bIn" aria-label="Zoom in"><svg class="ic " aria-hidden="true"><use href="#i-zin"/></svg></button>
+    </div>
+    <div class="bl-hint">Double-click a node to expand · drag to move · scroll to zoom · all relations are hand-built and unverified</div>
   </div>
 </section>
 
 <!-- METHOD -->
 <section class="s" id="method">
-  <div class="shead"><div class="eyebrow">05 · Method</div><h2>How one image becomes an answer</h2>
+  <div class="shead"><div class="eyebrow">Method</div><h2>How one image becomes an answer</h2>
     <p>Blue steps are frozen pre-trained parts, amber is the only part we trained, grey is the knowledge layer.</p></div>
   <div class="flow" id="flow"></div>
 </section>
 
 <!-- LIMITS -->
 <section class="s" id="limits">
-  <div class="shead"><div class="eyebrow">06 · Limits</div><h2>What we can and cannot claim</h2></div>
+  <div class="shead"><div class="eyebrow">Limits</div><h2>What we can and cannot claim</h2></div>
   <div class="grid g2">
     <div class="panel pad"><h3>Supported by the measurements</h3><ul class="lim" id="can"></ul></div>
     <div class="panel pad"><h3>Not supported</h3><ul class="lim">
@@ -459,7 +869,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 
 <!-- MODEL FACTS -->
 <section class="s" id="facts">
-  <div class="shead"><div class="eyebrow">07 · Model facts</div><h2>A one-page summary, like a model card</h2>
+  <div class="shead"><div class="eyebrow">Model facts</div><h2>A one-page summary, like a model card</h2>
     <p>Short, plain statements of what this system is for, what it was tested on and where it should not be used.</p></div>
   <div class="facts">
     <div class="panel pad"><h3>Intended use</h3><p class="note">A course research prototype that asks one question: do a small trained adapter and a medical knowledge graph add anything to a frozen vision-language model reading chest X-rays?</p>
@@ -473,7 +883,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 
 <!-- TEAM -->
 <section class="s" id="team">
-  <div class="shead"><div class="eyebrow">08 · Team and downloads</div><h2>Who built which part, and where to get everything</h2>
+  <div class="shead"><div class="eyebrow">Team and downloads</div><h2>Who built which part, and where to get everything</h2>
     <p>Deep Learning Principles and Practice, School of Software, Yunnan University.</p></div>
   <div class="team">
     <div class="panel pad"><div class="role">Part 1</div><b>Md Mamunur Rashid Mamun</b><p class="note">Data, frozen MedCLIP, CLAHE, Grad-CAM, knowledge graph, this website.</p></div>
@@ -570,9 +980,11 @@ function showCase(i) {
      strong ? 'The score clears the threshold by a clear margin. Published work found maps track expert outlines better at high confidence, but still imperfectly.' :
      'The score barely clears the threshold. Treat the map with extra caution.');
   renderRows(); renderGraph(); $('#cExpl').textContent = c.explanation; drawHeat();
+  if (typeof ovUpdate === 'function') ovUpdate();
+  if (typeof chatRebuild === 'function') chatRebuild();
 }
 function renderRows() {
-  const c = D.cases[ci], show = $('#reveal').checked; const head = `<div class="frow h"><div>Finding</div><div>Radiologist</div><div>Frozen baseline</div><div>With adapter</div></div>`;
+  const c = D.cases[ci], show = $('#reveal').checked; const head = `<div class="frow h"><div>Finding</div><div>Label</div><div>Baseline</div><div>Adapter</div></div>`;
   $('#frows').innerHTML = head + K.map((k, j) => {
     const gt = c.gt[k]===1, pb = c.basePred.includes(k), pa = c.fullPred.includes(k);
     const cellHtml = (s, t, p) => `<div class="cell"><div class="track" title="score ${f2(s)}, threshold ${f2(t)}"><i style="width:${Math.min(100,s*100)}%"></i><b style="left:${t*100}%"></b></div><span class="mono small">${f2(s)}</span>` +
@@ -588,13 +1000,36 @@ D.cases.forEach((c, i) => { const b = document.createElement('button'); b.type =
   const lab = document.createElement('span'); lab.innerHTML = `<span class="t1">#${c.id}</span><span class="t2">${c.target}</span>`; b.appendChild(lab);
   b.addEventListener('click', () => showCase(i)); $('#strip').appendChild(b); });
 if (D.public) { const ob = $('.seg button[data-m=original]'); if (ob) ob.remove(); }
-$$('.seg button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b)); $('#peakCtl').style.display = mode==='peak' ? 'grid' : 'none'; drawHeat(); }));
+$$('.seg button').forEach(b => b.addEventListener('click', () => { mode = b.dataset.m; $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x===b)); $('#peakCtl').style.display = mode==='peak' ? 'flex' : 'none'; drawHeat(); }));
 $('#peakCtl').style.display = 'none';
 $('#opac').addEventListener('input', e => { op = e.target.value/100; $('#opacV').textContent = e.target.value+'%'; drawHeat(); });
 $('#peak').addEventListener('input', e => { topShare = e.target.value/100; $('#peakV').textContent = e.target.value+'%'; drawHeat(); });
-stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(), x = Math.floor((e.clientX-r.left)/r.width*N), y = Math.floor((e.clientY-r.top)/r.height*N);
+stage.addEventListener('pointermove', e => { const r = $('#zoomer').getBoundingClientRect(), x = Math.floor((e.clientX-r.left)/r.width*N), y = Math.floor((e.clientY-r.top)/r.height*N);
   if (x>=0&&y>=0&&x<N&&y<N) $('#vProbe').textContent = 'activation ' + D.cases[ci].hm[y*N+x].toFixed(2); });
 stage.addEventListener('pointerleave', () => $('#vProbe').textContent = 'hover for activation');
+/* ---------- viewer behaviours: zoom, pan, corner annotations, cine ---------- */
+let Z = 1, PX = 0, PY = 0, cine = 0; const zm = $('#zoomer');
+const MODE_NAME = {original:'X-ray only', heat:'Heat-map', peak:'Strongest area'};
+function ovUpdate() {
+  const c = D.cases[ci], sc = c.base[c.target];
+  $('#ovTL').textContent = `CheXpert validation · test #${c.id}\nTarget finding: ${c.target}\nFrontal view · score ${f2(sc)}`;
+  $('#ovTR').textContent = `Frozen baseline · Grad-CAM\nCase ${ci+1} / ${D.cases.length}\nMap ${N}×${N}`;
+  $('#ovBL').textContent = `Zoom: ${Math.round(Z*100)}%\nOpacity: ${Math.round(op*100)}%\nMode: ${MODE_NAME[mode]}`;
+}
+function applyZ() { zm.style.transform = `translate(${PX}px,${PY}px) scale(${Z})`; stage.classList.toggle('zoomed', Z > 1); ovUpdate(); }
+function zoomBy(f) { Z = Math.max(1, Math.min(6, Z * f)); if (Z === 1) PX = PY = 0; applyZ(); }
+$('#zIn').addEventListener('click', () => zoomBy(1.25)); $('#zOut').addEventListener('click', () => zoomBy(1/1.25)); $('#zFit').addEventListener('click', () => { Z = 1; PX = PY = 0; applyZ(); });
+stage.addEventListener('wheel', e => { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.12 : 1/1.12); }, {passive:false});
+let drag = null;
+stage.addEventListener('pointerdown', e => { if (Z > 1) { drag = {x:e.clientX-PX, y:e.clientY-PY}; stage.setPointerCapture(e.pointerId); } });
+stage.addEventListener('pointermove', e => { if (drag) { PX = e.clientX - drag.x; PY = e.clientY - drag.y; applyZ(); } });
+stage.addEventListener('pointerup', () => { drag = null; });
+$('#tLab').addEventListener('click', e => { const on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', on); stage.classList.toggle('nolab', !on); });
+function cineStop() { clearInterval(cine); cine = 0; const b = $('#tCine'); b.setAttribute('aria-pressed', false); b.querySelector('use').setAttribute('href', '#i-play'); }
+$('#tCine').addEventListener('click', () => { if (cine) return cineStop(); const b = $('#tCine'); b.setAttribute('aria-pressed', true); b.querySelector('use').setAttribute('href', '#i-pause');
+  cine = setInterval(() => showCase((ci + 1) % D.cases.length), 1800); });
+$$('.seg button').forEach(b => b.addEventListener('click', ovUpdate)); $('#opac').addEventListener('input', ovUpdate);
+$$('#strip .thumb').forEach(b => b.addEventListener('click', () => { if (cine && !b.dataset.cine) cineStop(); }));
 function setTab(k) { $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t===k)); $$('.tp').forEach(p => p.classList.toggle('on', p.id==='tp-'+k)); }
 $$('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
 
@@ -609,6 +1044,7 @@ function layout(nodes, edges, w, h, iters, mx=60) {
 }
 const typeColor = t => ({disease:css('--t-disease'), finding:css('--t-finding'), anatomy:css('--t-anatomy')})[t] || css('--muted');
 function drawGraph(svg, nodes, edges, o) {
+  const css = n => getComputedStyle(svg).getPropertyValue(n).trim(), typeColor = t => ({disease:css('--t-disease'), finding:css('--t-finding'), anatomy:css('--t-anatomy')})[t] || css('--muted');
   svg.innerHTML = ''; const by = new Map(nodes.map(n=>[n.id,n])), gE = el('g',{},svg), gN = el('g',{},svg);
   const ls = edges.map(e => { const s=by.get(e.source), t=by.get(e.target); if(!s||!t) return null; const l = el('line',{x1:s.x,y1:s.y,x2:t.x,y2:t.y,stroke:css('--line'),'stroke-width':1.5},gE); l.dataset.s=e.source; l.dataset.t=e.target; const tt = el('title',{},l); tt.textContent = `${e.source} — ${e.relation.replace(/_/g,' ')} → ${e.target}`; return l; }).filter(Boolean);
   const ns = nodes.map(n => { const gg = el('g',{transform:`translate(${n.x},${n.y})`,tabindex:o.onPick?0:-1,style:o.onPick?'cursor:pointer':''},gN);
@@ -626,7 +1062,7 @@ function renderGraph() {
   const c = D.cases[ci], nodes = new Map(), edges = [], seen = new Set();
   const add = (id, seed) => { if(!nodes.has(id)) nodes.set(id,{id,type:typeOf(id)||'finding',seed:!!seed}); else if(seed) nodes.get(id).seed = true; };
   c.knowledge.forEach(k => { add(k.node, k.seed_only); (k.path||[]).forEach(p => { add(p.source); add(p.target); const key = p.source+'|'+p.relation+'|'+p.target; if(!seen.has(key)){ seen.add(key); edges.push({source:p.source,target:p.target,relation:p.relation}); } }); });
-  const nl = [...nodes.values()]; layout(nl, edges, 640, 360, 260, 125); drawGraph($('#cGraph'), nl, edges, {r:6,fs:11,side:true,cx:320});
+  const nl = [...nodes.values()]; layout(nl, edges, 440, 470, 260, 60); drawGraph($('#cGraph'), nl, edges, {r:7,fs:14,side:true,cx:220});
   $('#cPaths').innerHTML = edges.length ? edges.map(e => `<li>${e.source} <span class="rel">— ${e.relation.replace(/_/g,' ')} →</span> ${e.target}</li>`).join('') : '<li>No relations were traversed for this case.</li>';
 }
 
@@ -724,28 +1160,134 @@ function tables() {
 }
 
 /* ---------- knowledge graph explorer ---------- */
-let kgSel = 'Pleural Effusion', kgType = '', kgQ = '';
-const KN = D.kg.nodes, KE = D.kg.edges;
-['', 'disease', 'finding', 'anatomy'].forEach(t => { const b = document.createElement('button'); b.type='button'; b.className='fc'; b.dataset.t=t; b.textContent = t||'all'; b.setAttribute('aria-pressed', t===''); b.addEventListener('click',()=>{ kgType=t; $$('#kgf .fc').forEach(x=>x.setAttribute('aria-pressed', x===b)); renderList(); }); $('#kgf').appendChild(b); });
-$('#kgq').addEventListener('input', e => { kgQ = e.target.value.toLowerCase(); renderList(); });
-function renderList() {
-  const items = KN.filter(n => (!kgType||n.type===kgType) && (!kgQ || n.id.toLowerCase().includes(kgQ) || (n.synonyms||[]).some(s=>s.toLowerCase().includes(kgQ)) || (n.description||'').toLowerCase().includes(kgQ))).sort((a,b)=>a.type.localeCompare(b.type)||a.id.localeCompare(b.id));
-  $('#nlist').innerHTML = items.map(n => `<button type="button" data-id="${n.id}" aria-current="${n.id===kgSel}"><span class="dot" style="background:${typeColor(n.type)}"></span><span>${n.id}</span><span class="mono small muted" style="margin-left:auto">${KE.filter(e=>e.source===n.id||e.target===n.id).length}</span></button>`).join('') || '<div class="pad note">No node matches.</div>';
-  $$('#nlist button').forEach(b => b.addEventListener('click', () => { kgSel = b.dataset.id; renderList(); renderCard(); }));
+/* ---------- Graph explorer: a scene you build by searching and expanding ---------- */
+const KN = D.kg.nodes, KE = D.kg.edges, KBY = new Map(KN.map(n => [n.id, n]));
+const BCOL = {disease:'#f79767', finding:'#57c7e3', anatomy:'#8dcc93'}, BR = 24;
+const bl = {scene:new Map(), sel:null, hidT:new Set(), hidR:new Set(), k:1, x:0, y:0, alpha:0, raf:0, init:false, els:new Map(), eEls:[]};
+const svgB = $('#blSvg'), gV = $('#blView'), gE = $('#blE'), gN = $('#blN');
+const mk = (t, a={}, p) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (p) p.appendChild(e); return e; };
+const rel = r => r.replace(/_/g, ' ');
+const bVisible = () => [...bl.scene.values()].filter(n => !bl.hidT.has(n.type));
+const bEdges = () => KE.filter(e => bl.scene.has(e.source) && bl.scene.has(e.target) && !bl.hidT.has(KBY.get(e.source).type) && !bl.hidT.has(KBY.get(e.target).type) && !bl.hidR.has(e.relation));
+function bAdd(id, near) {
+  if (bl.scene.has(id)) return bl.scene.get(id);
+  const t = KBY.get(id), a = Math.random() * 6.283, r = near ? 90 : 120 + Math.random() * 80;
+  const n = {id, type:t.type, x:(near ? near.x : 0) + Math.cos(a) * r, y:(near ? near.y : 0) + Math.sin(a) * r, vx:0, vy:0}; bl.scene.set(id, n); return n;
 }
-function renderCard() {
-  const n = KN.find(x=>x.id===kgSel); const out = KE.filter(e=>e.source===kgSel), inn = KE.filter(e=>e.target===kgSel);
-  const nb = [...new Set([...out.map(e=>e.target), ...inn.map(e=>e.source)])];
-  const li = (e,o) => `<li>${o?'':`<a href="#graph" data-go="${e.source}">${e.source}</a> `}<span class="rel">— ${e.relation.replace(/_/g,' ')} →</span> ${o?`<a href="#graph" data-go="${e.target}">${e.target}</a>`:kgSel} <span class="chip ${e.verified?'ok':''}">${e.verified?'verified':'unverified'}</span></li>`;
-  $('#kgcard').innerHTML = `<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap"><h3>${n.id}</h3><span class="chip">${n.type}</span></div>
-    <p class="note" style="margin-top:4px">${n.description||''}${n.synonyms&&n.synonyms.length?` Also called: ${n.synonyms.join(', ')}.`:''}</p>
-    <div class="gbox" style="margin-top:12px"><svg id="egoSvg" viewBox="0 0 640 400" role="img" aria-label="Neighbourhood of ${n.id}"></svg></div>
-    <div class="grid g2" style="margin-top:12px"><div><b class="small">Outgoing (${out.length})</b><ul class="paths">${out.map(e=>li(e,true)).join('')||'<li>none</li>'}</ul></div><div><b class="small">Incoming (${inn.length})</b><ul class="paths">${inn.map(e=>li(e,false)).join('')||'<li>none</li>'}</ul></div></div>`;
-  $$('#kgcard [data-go]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); kgSel = a.dataset.go; renderList(); renderCard(); }));
-  const cx=320, cy=200, RX=125, RY=Math.min(150, 80+nb.length*7), nodes=[{id:kgSel,type:n.type,center:true,x:cx,y:cy}];
-  nb.forEach((id,i) => { const a = -Math.PI/2 + 2*Math.PI*i/nb.length; nodes.push({id,type:typeOf(id),x:cx+Math.cos(a)*RX,y:cy+Math.sin(a)*RY}); });
-  drawGraph($('#egoSvg'), nodes, [...out,...inn].map(e=>({source:e.source,target:e.target,relation:e.relation})), {r:7,fs:11,side:true,cx:cx,onPick:id=>{ kgSel=id; renderList(); renderCard(); }});
+function bWrap(label) { if (label.length <= 15 || !label.includes(' ')) return [label]; const w = label.split(' '); let best = 1, bd = 1e9;
+  for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; }
+function bBuild() {
+  gE.innerHTML = ''; gN.innerHTML = ''; bl.els.clear(); bl.eEls = [];
+  const es = bEdges(), pair = new Map(); es.forEach(e => { const k = [e.source, e.target].sort().join('|'); pair.set(k, (pair.get(k) || 0) + 1); });
+  es.forEach(e => { const g = mk('g', {class:'ed'}, gE), path = mk('path', {fill:'none', stroke:'#4a5263', 'stroke-width':1.4, 'marker-end':'url(#blArr)'}, g);
+    const lg = mk('g', {class:'lbl'}, g), rect = mk('rect', {rx:8, height:16, fill:'#12151c', stroke:'#2b303b'}, lg), t = mk('text', {'text-anchor':'middle', y:3.6, 'font-size':10, fill:'#aab3c2'}, lg); t.textContent = rel(e.relation);
+    const k = [e.source, e.target].sort().join('|'); bl.eEls.push({e, g, path, lg, rect, t, curve: pair.get(k) > 1 ? (e.source < e.target ? 1 : -1) : 0}); });
+  bVisible().forEach(n => { const g = mk('g', {class:'nd', tabindex:0, role:'button', 'aria-label':`${n.id}, ${n.type}. Press Enter to select, E to expand.`}, gN), pop = mk('g', {class:'pop'}, g);
+    mk('circle', {class:'halo', r:BR + 7, fill:'none', stroke:'#57c7e3', 'stroke-width':2}, pop); mk('circle', {class:'main', r:BR, fill:BCOL[n.type], stroke:'#12151c', 'stroke-width':2.5}, pop);
+    const lines = bWrap(n.id), tx = mk('text', {'text-anchor':'middle', 'font-size':11.5, 'font-weight':500, fill:'#e6ebf2', 'paint-order':'stroke', stroke:'#12151c', 'stroke-width':3.5}, pop);
+    lines.forEach((l, i) => { const ts = mk('tspan', {x:0, y:BR + 15 + i * 13}, tx); ts.textContent = l; });
+    const initial = n.id.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(), it = mk('text', {'text-anchor':'middle', y:4, 'font-size':11, 'font-weight':700, fill:'#12151c', 'pointer-events':'none'}, pop); it.textContent = initial;
+    g.dataset.id = n.id; bl.els.set(n.id, g);
+    g.addEventListener('pointerdown', ev => bNodeDown(ev, n)); g.addEventListener('dblclick', () => bExpand(n.id)); g.addEventListener('mouseenter', () => bHover(n.id)); g.addEventListener('mouseleave', () => bHover(null));
+    g.addEventListener('keydown', ev => { if (ev.key === 'Enter') bSelect(n.id); else if (ev.key.toLowerCase() === 'e') bExpand(n.id); }); });
+  bSel(); bLegend(); bPos();
 }
+function bPos() {
+  bl.eEls.forEach(o => { const s = bl.scene.get(o.e.source), t = bl.scene.get(o.e.target); let dx = t.x - s.x, dy = t.y - s.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d;
+    const nx = -dy, ny = dx, off = o.curve * 20, x1 = s.x + dx * BR, y1 = s.y + dy * BR, x2 = t.x - dx * (BR + 5), y2 = t.y - dy * (BR + 5), cx = (s.x + t.x) / 2 + nx * off * 2, cy = (s.y + t.y) / 2 + ny * off * 2;
+    o.path.setAttribute('d', o.curve ? `M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}` : `M${x1} ${y1} L${x2} ${y2}`);
+    const mx = o.curve ? (x1 + 2 * cx + x2) / 4 : (x1 + x2) / 2, my = o.curve ? (y1 + 2 * cy + y2) / 4 : (y1 + y2) / 2, w = o.t.textContent.length * 5.2 + 12;
+    o.rect.setAttribute('x', -w / 2); o.rect.setAttribute('y', -8); o.rect.setAttribute('width', w); o.lg.setAttribute('transform', `translate(${mx},${my})`); });
+  bl.els.forEach((g, id) => { const n = bl.scene.get(id); g.setAttribute('transform', `translate(${n.x},${n.y})`); });
+}
+function bApply() { gV.setAttribute('transform', `translate(${bl.x},${bl.y}) scale(${bl.k})`); $('#bZoom').textContent = Math.round(bl.k * 100) + '%'; }
+function bSim() {
+  cancelAnimationFrame(bl.raf);
+  (function step() {
+    const ns = bVisible(), es = bEdges(), a = bl.alpha;
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) { const A = ns[i], B = ns[j]; let dx = A.x - B.x, dy = A.y - B.y, d2 = dx * dx + dy * dy; if (d2 < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = 1; } const d = Math.sqrt(d2), f = Math.min(40, 14000 / d2) * a, ux = dx / d, uy = dy / d;
+      A.vx += ux * f; A.vy += uy * f; B.vx -= ux * f; B.vy -= uy * f; if (d < 80) { const p = (80 - d) * .25; A.vx += ux * p; A.vy += uy * p; B.vx -= ux * p; B.vy -= uy * p; } }
+    es.forEach(e => { const A = bl.scene.get(e.source), B = bl.scene.get(e.target); const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || 1, f = (d - 190) * .012 * a, ux = dx / d, uy = dy / d; A.vx += ux * f; A.vy += uy * f; B.vx -= ux * f; B.vy -= uy * f; });
+    ns.forEach(n => { n.vx -= n.x * .004 * a; n.vy -= n.y * .004 * a; if (!n.fixed) { n.x += n.vx; n.y += n.vy; } n.vx *= .72; n.vy *= .72; });
+    bPos(); bl.alpha *= .962;
+    if (bl.alpha > .02) bl.raf = requestAnimationFrame(step); else if (bl.fitAfter) { bl.fitAfter = false; bFit(); }
+  })();
+}
+const bHeat = () => { bl.alpha = 1; bSim(); };
+function bFit(anim = true) {
+  const ns = bVisible(); if (!ns.length) { bl.k = 1; bl.x = svgB.clientWidth / 2; bl.y = svgB.clientHeight / 2; return bApply(); }
+  const xs = ns.map(n => n.x), ys = ns.map(n => n.y), minx = Math.min(...xs) - 70, maxx = Math.max(...xs) + 70, miny = Math.min(...ys) - 60, maxy = Math.max(...ys) + 80;
+  const W = svgB.clientWidth, H = svgB.clientHeight, k = Math.max(.25, Math.min(1.3, Math.min(W / (maxx - minx), H / (maxy - miny)) * .9));
+  const to = {k, x:W / 2 - (minx + maxx) / 2 * k, y:H / 2 - (miny + maxy) / 2 * k}, from = {k:bl.k, x:bl.x, y:bl.y}, t0 = performance.now();
+  if (!anim || RM.matches) { Object.assign(bl, to); return bApply(); }
+  (function st(now) { const u = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - u, 3); bl.k = from.k + (to.k - from.k) * e; bl.x = from.x + (to.x - from.x) * e; bl.y = from.y + (to.y - from.y) * e; bApply(); if (u < 1) requestAnimationFrame(st); })(t0);
+}
+function bExpand(id) {
+  const n = bl.scene.get(id); if (!n) return; let added = 0;
+  KE.forEach(e => { const o = e.source === id ? e.target : e.target === id ? e.source : null; if (o && !bl.scene.has(o)) { bAdd(o, n); added++; } });
+  bl.fitAfter = true; bBuild(); bHeat(); live(added ? `Added ${added} neighbours of ${id}` : `${id} has no more neighbours to add`);
+}
+function bDismiss(id) { if (!id) return; bl.scene.delete(id); if (bl.sel === id) bl.sel = null; bBuild(); bInspect(); bHeat(); }
+function bSelect(id, center) {
+  if (!bl.scene.has(id)) { bAdd(id); bBuild(); bHeat(); bl.fitAfter = true; }
+  bl.sel = id; bSel(); bInspect();
+}
+function bSel() { bl.els.forEach((g, id) => g.classList.toggle('sel', id === bl.sel)); }
+function bHover(id) {
+  gN.classList.toggle('hl', !!id); gE.classList.toggle('hl', !!id); if (!id) { bl.els.forEach(g => g.classList.remove('on')); bl.eEls.forEach(o => { o.g.classList.remove('on'); o.path.setAttribute('marker-end', 'url(#blArr)'); }); return; }
+  const nb = new Set([id]); bl.eEls.forEach(o => { const on = o.e.source === id || o.e.target === id; o.g.classList.toggle('on', on); o.path.setAttribute('marker-end', on ? 'url(#blArrOn)' : 'url(#blArr)'); if (on) { nb.add(o.e.source); nb.add(o.e.target); } });
+  bl.els.forEach((g, k) => g.classList.toggle('on', nb.has(k)));
+}
+/* drag nodes, pan and zoom */
+let bDrag = null;
+function bNodeDown(ev, n) { ev.stopPropagation(); const start = {x:ev.clientX, y:ev.clientY}; let moved = false; n.fixed = true; svgB.setPointerCapture(ev.pointerId);
+  bDrag = {move: e => { if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > 4) moved = true; n.x += e.movementX / bl.k; n.y += e.movementY / bl.k; bPos(); if (moved && bl.alpha < .3) { bl.alpha = .3; bSim(); } },
+           up: () => { n.fixed = false; if (!moved) bSelect(n.id); } }; }
+svgB.addEventListener('pointerdown', e => { if (e.target === svgB || e.target.closest('#blView') === null || e.target === gV) { bDrag = {move: ev => { bl.x += ev.movementX; bl.y += ev.movementY; bApply(); }, up: () => {}}; svgB.setPointerCapture(e.pointerId); svgB.classList.add('panning'); } });
+svgB.addEventListener('pointermove', e => { if (bDrag) bDrag.move(e); });
+svgB.addEventListener('pointerup', () => { if (bDrag) { bDrag.up(); bDrag = null; svgB.classList.remove('panning'); } });
+svgB.addEventListener('wheel', e => { e.preventDefault(); const r = svgB.getBoundingClientRect(), f = e.deltaY < 0 ? 1.12 : 1 / 1.12, k = Math.max(.25, Math.min(3, bl.k * f)), mx = e.clientX - r.left, my = e.clientY - r.top;
+  bl.x = mx - (mx - bl.x) * k / bl.k; bl.y = my - (my - bl.y) * k / bl.k; bl.k = k; bApply(); }, {passive:false});
+$('#bIn').addEventListener('click', () => { bl.k = Math.min(3, bl.k * 1.25); bApply(); }); $('#bOut').addEventListener('click', () => { bl.k = Math.max(.25, bl.k / 1.25); bApply(); }); $('#bFit').addEventListener('click', () => bFit());
+$('#bExpand').addEventListener('click', () => bl.sel && bExpand(bl.sel)); $('#bDismiss').addEventListener('click', () => bDismiss(bl.sel));
+$('#bClear').addEventListener('click', () => { bl.scene.clear(); bl.sel = null; bBuild(); bInspect(); bFit(false); });
+$('#bReset').addEventListener('click', () => { bl.scene.clear(); bl.hidT.clear(); bl.hidR.clear(); bl.sel = null; D.classes.forEach(c => bAdd(c)); bl.fitAfter = true; bBuild(); bInspect(); bHeat(); });
+/* legend with category and relation filters */
+function bLegend() {
+  const cnt = {}, tot = {}; KN.forEach(n => { tot[n.type] = (tot[n.type] || 0) + 1; }); bl.scene.forEach(n => { cnt[n.type] = (cnt[n.type] || 0) + 1; });
+  $('#blLegend').innerHTML = ['disease', 'finding', 'anatomy'].map(t => `<button type="button" class="lg ${bl.hidT.has(t) ? 'off' : ''}" data-t="${t}" aria-pressed="${!bl.hidT.has(t)}"><i style="background:${BCOL[t]}"></i><span>${t[0].toUpperCase() + t.slice(1)}</span><em>${cnt[t] || 0} / ${tot[t]}</em></button>`).join('');
+  const rc = {}; KE.forEach(e => { rc[e.relation] = (rc[e.relation] || 0) + 1; });
+  $('#blRels').innerHTML = Object.keys(rc).sort().map(r => `<button type="button" class="lg ${bl.hidR.has(r) ? 'off' : ''}" data-r="${r}" aria-pressed="${!bl.hidR.has(r)}"><i class="ln"></i><span>${rel(r)}</span><em>${rc[r]}</em></button>`).join('');
+  $$('#blLegend .lg').forEach(b => b.addEventListener('click', () => { const t = b.dataset.t; bl.hidT.has(t) ? bl.hidT.delete(t) : bl.hidT.add(t); if (bl.sel && KBY.get(bl.sel).type === t && bl.hidT.has(t)) bl.sel = null; bBuild(); bInspect(); }));
+  $$('#blRels .lg').forEach(b => b.addEventListener('click', () => { const r = b.dataset.r; bl.hidR.has(r) ? bl.hidR.delete(r) : bl.hidR.add(r); bBuild(); }));
+}
+/* inspector */
+function bInspect() {
+  const box = $('#kgcard'), id = bl.sel;
+  if (!id) { box.innerHTML = `<div class="bl-h">Inspector</div><p class="bl-empty">Select a node to see its properties and relationships.<br><br>Double-click a node, or press Expand, to bring its neighbours into the scene.</p>`; return; }
+  const n = KBY.get(id), out = KE.filter(e => e.source === id), inn = KE.filter(e => e.target === id), ver = [...out, ...inn].filter(e => e.verified).length;
+  const chip = o => `<button type="button" class="nb" data-id="${o}"><i style="background:${BCOL[KBY.get(o).type]}"></i>${o}${bl.scene.has(o) ? '' : '<em>+</em>'}</button>`;
+  const li = (e, o) => `<li>${rel(e.relation)} <b>${o ? '→' : '←'}</b> ${chip(o ? e.target : e.source)}</li>`;
+  box.innerHTML = `<div class="bl-h">Inspector</div><div class="bl-title"><i style="background:${BCOL[n.type]}"></i><div><h3>${n.id}</h3><span>${n.type}</span></div></div>
+    <dl class="bl-props"><dt>Description</dt><dd>${n.description || '—'}</dd><dt>Synonyms</dt><dd>${(n.synonyms || []).join(', ') || '—'}</dd><dt>Relations</dt><dd>${out.length} outgoing · ${inn.length} incoming</dd><dt>Verified</dt><dd>${ver} of ${out.length + inn.length} (hand-built; only ${D.spot_check.checked} of ${D.spot_check.total} graph-wide were spot-checked)</dd></dl>
+    <div class="bl-h">Outgoing (${out.length})</div><ul class="bl-rel">${out.map(e => li(e, true)).join('') || '<li class="muted">none</li>'}</ul>
+    <div class="bl-h">Incoming (${inn.length})</div><ul class="bl-rel">${inn.map(e => li(e, false)).join('') || '<li class="muted">none</li>'}</ul>`;
+  $$('#kgcard .nb').forEach(b => b.addEventListener('click', () => bSelect(b.dataset.id)));
+}
+/* search with type-ahead */
+const kq = $('#kgq'), kd = $('#kgDrop'); let kdSel = 0, kdItems = [];
+function kdRender() { const q = kq.value.trim().toLowerCase(); if (!q) { kd.hidden = true; return; }
+  kdItems = KN.filter(n => n.id.toLowerCase().includes(q) || (n.synonyms || []).some(x => x.toLowerCase().includes(q)) || (n.description || '').toLowerCase().includes(q)).slice(0, 8); kdSel = Math.min(kdSel, Math.max(0, kdItems.length - 1));
+  kd.innerHTML = kdItems.map((n, i) => `<div role="option" class="${i === kdSel ? 'on' : ''}" data-i="${i}"><i style="background:${BCOL[n.type]}"></i><span>${n.id}</span><em>${n.type}${bl.scene.has(n.id) ? ' · in scene' : ''}</em></div>`).join('') || '<div class="none">No node matches</div>'; kd.hidden = false; }
+kq.addEventListener('input', () => { kdSel = 0; kdRender(); });
+kq.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { kdSel = Math.min(kdItems.length - 1, kdSel + 1); kdRender(); e.preventDefault(); } else if (e.key === 'ArrowUp') { kdSel = Math.max(0, kdSel - 1); kdRender(); e.preventDefault(); }
+  else if (e.key === 'Enter' && kdItems[kdSel]) { bSelect(kdItems[kdSel].id); kq.value = ''; kd.hidden = true; } else if (e.key === 'Escape') { kq.value = ''; kd.hidden = true; } });
+kd.addEventListener('mousedown', e => { const r = e.target.closest('[data-i]'); if (r) { e.preventDefault(); bSelect(kdItems[+r.dataset.i].id); kq.value = ''; kd.hidden = true; } });
+kq.addEventListener('blur', () => setTimeout(() => { kd.hidden = true; }, 120));
+function bEnter() { if (!bl.init) { bl.init = true; D.classes.forEach(c => bAdd(c)); bl.x = svgB.clientWidth / 2; bl.y = svgB.clientHeight / 2; bl.fitAfter = true; bBuild(); bApply(); bInspect(); bHeat(); } else bApply(); }
+function bloomRedraw() {}
+const live = t => { const l = $('#live'); if (l) l.textContent = t; };
+bInspect();
 
 /* ---------- method + claims ---------- */
 $('#flow').innerHTML = [
@@ -763,12 +1305,170 @@ $('#can').innerHTML = [
   'Train, validation and test share no patients.'].map(t=>`<li>${t}</li>`).join('');
 $('#leak').textContent = D.leak.status==='passed' ? 'Test labels were shuffled at random and the whole pipeline rerun. The adapter weights, chosen epoch, fusion weights and thresholds came out identical, so test labels cannot influence any selection. Checked: ' + D.leak.selection_fields_checked.join(', ') + '.' : 'Leakage check did not pass.';
 
-/* nav scroll-spy */
-const secs = $$('main section.s'), links = $$('a.navlink');
-const crumbNames = {workbench:'Workbench', lab:'Threshold lab', results:'Results', graph:'Knowledge graph', method:'Method', limits:'Limits', facts:'Model facts', team:'Team'};
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id)); $('#crumb').innerHTML = 'Workspace / <b>' + (crumbNames[e.target.id]||'') + '</b>'; } }), {rootMargin:'-40% 0px -55% 0px'});
-secs.forEach(s => spy.observe(s));
+/* ---------- Overview: claims as a grouped list ---------- */
+(function claims() {
+  const si = {
+    ok:  '<svg class="si" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" fill="var(--good)"/><path d="M5.2 8.2l2 2 3.6-4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    part:'<svg class="si" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--amber)" stroke-width="1.5"/><path d="M8 4a4 4 0 0 1 0 8z" fill="var(--amber)"/></svg>',
+    no:  '<svg class="si" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="var(--bad)" stroke-width="1.5" stroke-dasharray="2.6 2"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" stroke="var(--bad)" stroke-width="1.5" stroke-linecap="round"/></svg>'};
+  const rs = D.retr_stats, h1 = rs['Hit@1'], af = D.agent_flags, sc = D.spot_check;
+  const R = [
+    ['ok','CL-1','The adapter raises macro test AUC',`${f3(macro(BASE))} → ${f3(macro(ADAP))}. The paired 95% interval for the gain excludes zero.`,'Supported'],
+    ['ok','CL-2','Train, validation and test share no patients',`The label-shuffle leakage check ${D.leak.status === 'passed' ? 'passed' : 'did not pass'}: all selections came out identical.`,'Supported'],
+    ['part','CL-3','Agent evidence reranking improves retrieval',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)}, permutation p ${rs.MRR.permutation_p_two_sided.toFixed(3)}. Hit@1 is better for ${h1.agent_better} images and worse for ${h1.graph_better}; Hit@3 and Hit@5 do not change clearly.`,'Partly'],
+    ['part','CL-4','The knowledge graph is medically accurate',`Hand-built. ${sc.checked} of ${sc.total} relations were spot-checked against web sources by students. No clinician has reviewed it.`,'Partly'],
+    ['no','CL-5','The adapter design beats simple supervised training',`A linear probe on the same frozen features scores ${f3(D.probe.linear_auc)}, not lower than the adapter.`,'Not supported'],
+    ['no','CL-6','The graph improves classification',`Validation chose graph weight ${D.config.graph_alpha}. The graph supplies evidence, not scores.`,'Not supported'],
+    ['no','CL-7','The contradiction check catches errors',`It raised ${af.counter} flags on ${af.n_val} validation and ${af.n_test} test images, so only the support bonus changes the ranking.`,'Not shown']];
+  const grp = (k, name) => { const rows = R.filter(r => r[0] === k); return `<div class="gh2">${si[k]}<span>${name}</span><span class="ct">${rows.length}</span></div>` +
+    rows.map(r => `<div class="row"><span class="id">${r[1]}</span>${si[k]}<div class="tt"><b>${r[2]}</b><span>${r[3]}</span></div><span class="lab">${r[4]}</span></div>`).join(''); };
+  $('#claims').innerHTML = grp('ok','Supported by our data') + grp('part','Partly supported') + grp('no','Not supported');
+})();
+/* ---------- sidebar: collapsible groups, counts, search ---------- */
+$$('.rail .gh').forEach(b => b.addEventListener('click', () => { const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', open); $('#' + b.dataset.g).classList.toggle('shut', !open); }));
+$('#cntCases').textContent = D.cases.length; $('#cntNodes').textContent = D.kg.nodes.length;
+$('#railSearch').addEventListener('click', () => $('#cmdBtn').click());
 
+/* ---------- Evidence chat: answers assembled from this case's retrieved evidence ---------- */
+const SRC_KIND = {score:['S','#2f6fd6'], map:['H','#c27a0e'], graph:['G','#2c8a5a'], agent:['A','#7a5cc8'], limit:['!','#6b7280']};
+let chatSrc = [], chatOn = new Set(), notes = [], typing = 0;
+const esc = t => String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function chatBuildSources() {
+  const c = D.cases[ci], src = [], thr = D.thr.base[K.indexOf(c.target)], sc = c.base[c.target], margin = sc - thr;
+  src.push({kind:'score', title:'Model scores', sub:'frozen baseline and adapter', body: K.map(k => `${k}: baseline ${f2(c.base[k])}${c.basePred.includes(k)?' (flag)':''}, adapter ${f2(c.adapter[k])}${c.fullPred.includes(k)?' (flag)':''}, radiologist ${c.gt[k]===1?'positive':'negative'}`).join('\n')});
+  src.push({kind:'map', title:'Heat-map reading', sub:`target: ${c.target}`, body: `Target finding: ${c.target}. Baseline score ${f2(sc)}, threshold ${f2(thr)}, margin ${margin>=0?'+':''}${f2(margin)}.\n` + (margin < 0 ? 'The score is below the threshold, so the baseline would not flag this finding here.' : margin >= .1 ? 'The score clears the threshold by a clear margin.' : 'The score barely clears the threshold.') + '\nThe map shows where the frozen model is sensitive. It is not a lesion outline.'});
+  c.knowledge.forEach(k => { const n = KBY.get(k.node) || {}, paths = (k.path || []).map(p => `${p.source} — ${rel(p.relation)} → ${p.target}`);
+    src.push({kind:'graph', title:k.node, sub:k.seed_only ? 'retrieved from the image embedding' : 'reached by walking relations', node:k.node, seed:k.seed_only,
+      body: `${n.description ? n.description + '.' : ''}${n.synonyms && n.synonyms.length ? '\nAlso called: ' + n.synonyms.join(', ') + '.' : ''}${paths.length ? '\n' + paths.join('\n') : '\nNo relation was walked from this node.'}\nHand-built knowledge, not confirmed on the image.`}); });
+  src.push({kind:'agent', title:'Agent explanation', sub:'written by the evidence routine', body:c.explanation});
+  src.push({kind:'limit', title:'Limits of this evidence', sub:'read before you rely on it', body:`Graph relations are hand-built and unverified; ${D.spot_check.checked} of ${D.spot_check.total} were spot-checked by students, with no clinician review.\nThe contradiction check raised ${D.agent_flags.counter} flags on ${D.agent_flags.n_test} test images.\nOnly ${D.config.n_test} test images, one dataset.\nResearch prototype. Not for clinical use.`});
+  src.forEach((x, i) => x.n = i + 1); return src;
+}
+function chatRenderSources() {
+  $('#srcList').innerHTML = chatSrc.map(x => `<div class="src ${chatOn.has(x.n) ? '' : 'off'}" id="src${x.n}" data-n="${x.n}"><div class="h"><span class="k" style="background:${SRC_KIND[x.kind][1]}">${SRC_KIND[x.kind][0]}</span><div class="t">${esc(x.title)}<small>${esc(x.sub)}</small></div><span class="n">${x.n}</span><input type="checkbox" ${chatOn.has(x.n) ? 'checked' : ''} aria-label="Use source ${x.n}"></div><div class="b">${esc(x.body)}</div></div>`).join('');
+  $$('#srcList .src').forEach(el => { const n = +el.dataset.n;
+    el.querySelector('input').addEventListener('click', e => { e.stopPropagation(); e.target.checked ? chatOn.add(n) : chatOn.delete(n); el.classList.toggle('off', !e.target.checked); chatCounts(); });
+    el.querySelector('.h').addEventListener('click', e => { if (e.target.tagName !== 'INPUT') el.classList.toggle('open'); }); });
+  chatCounts();
+}
+function chatCounts() { $('#srcSel').textContent = `${chatOn.size} of ${chatSrc.length}`; $('#srcCount').textContent = `${chatOn.size} sources`; $('#srcAll').checked = chatOn.size === chatSrc.length; }
+function citeBtn(n) { return `<button type="button" class="cite" data-n="${n}" aria-label="Open source ${n}">${n}</button>`; }
+const cites = ns => ns.filter(n => chatOn.has(n)).map(citeBtn).join('');
+function chatGuide() {
+  const c = D.cases[ci], pos = K.filter(k => c.gt[k] === 1), fl = c.fullPred, graphs = chatSrc.filter(x => x.kind === 'graph');
+  $('#guide').innerHTML = `<div class="gt">${'<svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>'}Source guide</div><h2>Case #${c.id} · ${c.target}</h2>
+    <p>${chatSrc.length} sources are loaded for this test image. With the adapter the system flags ${fl.length ? fl.join(' and ') : 'nothing'}${cites([1])}; the radiologist labels ${pos.length ? pos.join(' and ') : 'no finding'} as positive. The agent retrieved ${graphs.length} knowledge ${graphs.length === 1 ? 'node' : 'nodes'}${cites(graphs.map(x => x.n).slice(0, 4))} and wrote an explanation${cites([chatSrc.find(x => x.kind === 'agent').n])}. Read the limits${cites([chatSrc.length])} before relying on any of it.</p>
+    <div class="nl-topics">${[c.target, ...fl.filter(f => f !== c.target), ...graphs.slice(0, 3).map(x => x.title)].map(t => `<span>${esc(t)}</span>`).join('')}</div>`;
+}
+const QS = [
+  {id:'match', q:'Does the output match the radiologist label?', kw:['match','label','radiologist','correct','right','wrong','agree','flag']},
+  {id:'change', q:'What did the adapter change?', kw:['change','adapter','baseline','differ','frozen','improve','compare']},
+  {id:'know', q:'Which knowledge did the agent retrieve?', kw:['knowledge','graph','retriev','evidence','support','node','source']},
+  {id:'path', q:'Show the reasoning path', kw:['path','reason','relation','why','link','connect']},
+  {id:'map', q:'How far can I trust the heat-map?', kw:['heat','map','trust','confiden','saliency','grad','sensitiv','lesion']},
+  {id:'limit', q:'What should I not conclude?', kw:['conclude','limit','caution','diagnos','careful','unverified','not']}];
+function chatAnswer(id) {
+  const c = D.cases[ci], on = n => chatOn.has(n), s = k => chatSrc.find(x => x.kind === k), gr = chatSrc.filter(x => x.kind === 'graph' && on(x.n));
+  const need = n => `<p>Source ${n} is switched off, so I cannot answer this part. Turn it on in the Sources panel.</p>`;
+  if (id === 'match') { if (!on(1)) return need(1); const fl = c.fullPred, tp = fl.filter(k => c.gt[k] === 1), fp = fl.filter(k => c.gt[k] !== 1), fn = K.filter(k => c.gt[k] === 1 && !fl.includes(k));
+    return `<p>With the adapter, the system flags ${fl.length ? fl.join(', ') : 'nothing'}${cites([1])}.</p><ul><li>Agrees with the radiologist: ${tp.length ? tp.join(', ') : 'none'}.</li><li>Flagged but labelled negative: ${fp.length ? fp.join(', ') : 'none'}.</li><li>Labelled positive but not flagged: ${fn.length ? fn.join(', ') : 'none'}.</li></ul>`; }
+  if (id === 'change') { if (!on(1)) return need(1); const b = c.basePred, a = c.fullPred, add = a.filter(k => !b.includes(k)), drop = b.filter(k => !a.includes(k)), keep = a.filter(k => b.includes(k));
+    return `<p>Comparing the frozen baseline with the adapter on this image${cites([1])}:</p><ul><li>Newly flagged: ${add.length ? add.join(', ') : 'none'}.</li><li>No longer flagged: ${drop.length ? drop.join(', ') : 'none'}.</li><li>Flagged by both: ${keep.length ? keep.join(', ') : 'none'}.</li></ul><p>One image says little. Across all ${D.config.n_test} test images the macro AUC went from ${f3(macro(BASE))} to ${f3(macro(ADAP))}, but a plain linear probe reaches ${f3(D.probe.linear_auc)}.</p>`; }
+  if (id === 'know') { if (!gr.length) return `<p>No graph source is switched on for this case. Turn one on in the Sources panel.</p>`;
+    return `<p>The agent retrieved ${gr.length} knowledge ${gr.length === 1 ? 'node' : 'nodes'} for this case:</p><ul>${gr.map(x => `<li><b>${esc(x.title)}</b>${cites([x.n])} — ${x.seed ? 'matched straight from the image embedding' : 'reached by following relations'}.</li>`).join('')}</ul><p>This is candidate knowledge from a hand-built graph. It is not a finding confirmed on the image.</p>`; }
+  if (id === 'path') { const rows = []; gr.forEach(x => (c.knowledge.find(k => k.node === x.node).path || []).forEach(p => rows.push(`<li>${esc(p.source)} — ${rel(p.relation)} → ${esc(p.target)} ${cites([x.n])}</li>`)));
+    return rows.length ? `<p>Relations the agent walked for this case:</p><ul>${rows.join('')}</ul>` : `<p>No relation was walked for this case, or the graph sources are switched off.</p>`; }
+  if (id === 'map') { if (!on(2)) return need(2); const thr = D.thr.base[K.indexOf(c.target)], sc = c.base[c.target], m = sc - thr;
+    return `<p>For ${c.target}, the baseline score is ${f2(sc)} against a threshold of ${f2(thr)}, a margin of ${m >= 0 ? '+' : ''}${f2(m)}${cites([2])}. ${m < 0 ? 'The baseline would not flag it, so read the map as unexplained sensitivity.' : m >= .1 ? 'The margin is clear. Published work finds maps follow expert outlines better at high confidence, but still imperfectly.' : 'The margin is small, so treat the map with extra caution.'}</p><p>The map shows where the model is sensitive. It is never a lesion outline.</p>`; }
+  if (id === 'limit') { const L = chatSrc[chatSrc.length - 1]; return `<ul><li>Do not read the retrieved knowledge as a diagnosis; it is hand-built and only ${D.spot_check.checked} of ${D.spot_check.total} relations were spot-checked${cites([L.n])}.</li><li>Do not read the heat-map as a lesion outline${cites([2])}.</li><li>Do not expect the contradiction check to catch mistakes: it raised ${D.agent_flags.counter} flags on ${D.agent_flags.n_test} test images${cites([L.n])}.</li><li>Do not generalise from ${D.config.n_test} images of one dataset.</li></ul>`; }
+  return `<p>I can only answer from the sources loaded for this case, and I did not find a match for that question. Try one of the suggested questions below.</p>`;
+}
+function chatMatch(text) { const t = text.toLowerCase; let best = null, bs = 0; QS.forEach(q => { const sc = q.kw.reduce((a, k) => a + (text.toLowerCase().includes(k) ? 1 : 0), 0); if (sc > bs) { bs = sc; best = q.id; } }); return best; }
+const plain = h => { const d = document.createElement('div'); d.innerHTML = h.replace(/<button[^>]*class="cite"[^>]*>(\d+)<\/button>/g, ' [$1]').replace(/<\/(li|p)>/g, '\n'); return d.textContent.trim(); };
+function chatAsk(text, qid) {
+  if (!text.trim()) return; clearTimeout(typing);
+  const box = $('#msgs'), u = document.createElement('div'); u.className = 'msg u'; u.innerHTML = `<div class="bub">${esc(text)}</div>`; box.appendChild(u);
+  const a = document.createElement('div'); a.className = 'msg a'; a.innerHTML = '<div class="bub"><span class="dots"><i></i><i></i><i></i></span></div>'; box.appendChild(a);
+  const sc = $('#chatScroll'); sc.scrollTo({top: sc.scrollHeight, behavior: RM.matches ? 'auto' : 'smooth'});
+  typing = setTimeout(() => {
+    const html = chatAnswer(qid || chatMatch(text)), tmp = document.createElement('div'); tmp.innerHTML = html;
+    const fin = () => { a.innerHTML = `<div class="bub">${html}<div class="acts"><button type="button" data-act="pin">${'<svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>'}Pin to notes</button><button type="button" data-act="copy">${'<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>'}Copy</button></div></div>`; sc.scrollTo({top: sc.scrollHeight});
+      a.querySelector('[data-act=pin]').addEventListener('click', () => notePin(text, plain(html))); a.querySelector('[data-act=copy]').addEventListener('click', e => { navigator.clipboard && navigator.clipboard.writeText(plain(html)); e.currentTarget.lastChild.textContent = 'Copied'; }); };
+    if (RM.matches) return fin();
+    /* reveal the answer word by word, like a streamed reply */
+    const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT), nodes = []; while (walker.nextNode()) nodes.push([walker.currentNode, walker.currentNode.nodeValue]); nodes.forEach(([n]) => n.nodeValue = '');
+    a.innerHTML = '<div class="bub"></div>'; const bub = a.firstChild; bub.appendChild(tmp); let ni = 0, wi = 0, words = nodes.map(([n, t]) => t.split(/(\s+)/));
+    (function tick() { while (ni < nodes.length && wi >= words[ni].length) { ni++; wi = 0; } if (ni >= nodes.length) return fin();
+      for (let k = 0; k < 3 && ni < nodes.length; k++) { if (wi < words[ni].length) { nodes[ni][0].nodeValue += words[ni][wi++]; } else { ni++; wi = 0; } }
+      sc.scrollTop = sc.scrollHeight; typing = setTimeout(tick, 16); })();
+  }, RM.matches ? 0 : 420);
+}
+function notePin(q, text) { notes.unshift({q, text, case:D.cases[ci].id}); renderNotes(); }
+function renderNotes() { $('#notes').innerHTML = notes.length ? notes.map((n, i) => `<div class="note-c"><button class="x" data-i="${i}" aria-label="Delete note">×</button><b>Case #${n.case} · ${esc(n.q)}</b>${esc(n.text)}</div>`).join('') : '<p class="nl-empty">Pin an answer with the pin button and it is kept here.</p>';
+  $$('#notes .x').forEach(b => b.addEventListener('click', () => { notes.splice(+b.dataset.i, 1); renderNotes(); })); }
+function chatRebuild() {
+  clearTimeout(typing); chatSrc = chatBuildSources(); chatOn = new Set(chatSrc.map(x => x.n)); chatRenderSources(); chatGuide(); $('#msgs').innerHTML = '';
+  $('#sugg').innerHTML = QS.map(q => `<button type="button" data-q="${q.id}">${q.q}</button>`).join('');
+  $$('#sugg button').forEach(b => b.addEventListener('click', () => chatAsk(QS.find(q => q.id === b.dataset.q).q, b.dataset.q)));
+  $('#chatCase').value = ci;
+}
+D.cases.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `#${c.id} · ${c.target}`; $('#chatCase').appendChild(o); });
+$('#chatCase').addEventListener('change', e => showCase(+e.target.value));
+$('#chPrev').addEventListener('click', () => showCase((ci + D.cases.length - 1) % D.cases.length)); $('#chNext').addEventListener('click', () => showCase((ci + 1) % D.cases.length));
+$('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chatIn').value; $('#chatIn').value = ''; chatAsk(v); });
+$('#srcAll').addEventListener('change', e => { chatOn = new Set(e.target.checked ? chatSrc.map(x => x.n) : []); $$('#srcList .src').forEach(el => { const on = chatOn.has(+el.dataset.n); el.classList.toggle('off', !on); el.querySelector('input').checked = on; }); chatCounts(); chatGuide(); });
+document.addEventListener('click', e => { const b = e.target.closest('.cite'); if (!b) return; const el = $('#src' + b.dataset.n); if (!el) return; el.classList.add('open'); el.scrollIntoView({block:'nearest', behavior: RM.matches ? 'auto' : 'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+$('#nCopy').addEventListener('click', e => { navigator.clipboard && navigator.clipboard.writeText(D.cases[ci].explanation); e.currentTarget.querySelector('span').textContent = 'Copied'; setTimeout(() => { e.currentTarget.querySelector('span').textContent = 'Copy case explanation'; }, 1500); });
+$('#nDl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({case:D.cases[ci].id, target:D.cases[ci].target, sources:chatSrc.map(x => ({n:x.n, title:x.title, kind:x.kind, text:x.body}))}, null, 1)], {type:'application/json'})); a.download = `case-${D.cases[ci].id}-evidence.json`; a.click(); });
+/* pages: one tab = one page, soft transition between them */
+const PAGES = ['overview','workbench','chat','graph','lab','results','method','limits','facts','team'];
+const links = $$('a.navlink'), RM = matchMedia('(prefers-reduced-motion: reduce)');
+const crumbNames = {overview:'Overview', workbench:'Workbench', chat:'Evidence chat', lab:'Threshold lab', results:'Results', graph:'Graph explorer', method:'Method', limits:'Limits', facts:'Model facts', team:'Team'};
+const origText = new WeakMap();
+function countUp(root) {   /* live count-up for the headline numbers */
+  if (RM.matches) return;
+  const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (/\d+\.\d+/.test(tw.currentNode.nodeValue)) nodes.push(tw.currentNode);
+  nodes.forEach(n => { if (!origText.has(n)) origText.set(n, n.nodeValue); });
+  const t0 = performance.now(), D0 = 900;
+  (function step(now) {
+    const k = Math.min(1, (now - t0) / D0), e = 1 - Math.pow(1 - k, 3);
+    nodes.forEach(n => { const o = origText.get(n); n.nodeValue = k >= 1 ? o : o.replace(/\d+\.(\d+)/g, (m, d) => (parseFloat(m) * e).toFixed(d.length)); });
+    if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+let cur = null, swapTimer = 0;
+function show(id) {
+  if (!PAGES.includes(id)) return;
+  const prev = cur && document.getElementById(cur);
+  if (id === cur) { if (swapTimer) { clearTimeout(swapTimer); swapTimer = 0; prev.classList.remove('out'); } return; }
+  const next = document.getElementById(id);
+  const swap = () => {
+    swapTimer = 0;
+    if (prev) prev.classList.remove('active', 'out');
+    [...next.children].forEach((c, i) => c.style.setProperty('--d', Math.min(i, 6)));
+    $$('.ledger>div, .tour li', next).forEach((c, i) => c.style.setProperty('--k', i));
+    next.classList.add('active'); cur = id; window.scrollTo(0, 0); $('#content').scrollTo(0, 0); document.body.dataset.page = id; $('#main').classList.toggle('flush', ['workbench','chat','graph'].includes(id)); if (id !== 'workbench' && typeof cineStop === 'function') cineStop();
+    links.forEach(a => { const on = a.getAttribute('href') === '#' + id; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    $('#crumb').innerHTML = 'Graph-RAG Lab / <b>' + crumbNames[id] + '</b>';
+    document.title = crumbNames[id] + ' · Chest X-ray Graph-RAG Lab';
+    $('#live').textContent = crumbNames[id] + ' page';
+    next.setAttribute('tabindex', '-1'); next.focus({preventScroll: true});
+    if (id === 'overview') countUp($('#ledger'));
+    if (id === 'graph') requestAnimationFrame(bEnter);
+    const on = $('.topnav a.on'); if (on && on.scrollIntoView) on.scrollIntoView({inline: 'nearest', block: 'nearest'});
+  };
+  clearTimeout(swapTimer);
+  if (prev && !RM.matches) { prev.classList.add('out'); swapTimer = setTimeout(swap, 170); } else swap();
+}
+PAGES.forEach((id, i) => {   /* previous / next at the foot of every page */
+  const sec = document.getElementById(id), p = PAGES[i-1], n = PAGES[i+1];
+  const nav = document.createElement('nav'); nav.className = 'pager'; nav.setAttribute('aria-label', 'Previous and next page');
+  nav.innerHTML = (p ? `<a href="#${p}"><small>← Previous</small><b>${crumbNames[p]}</b></a>` : '') + (n ? `<a class="nx" href="#${n}"><small>Next →</small><b>${crumbNames[n]}</b></a>` : '');
+  sec.appendChild(nav);
+});
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview');
 
 $('#rNote2').textContent = `Same ${ag.queries} images, compared one by one with patients resampled: MRR gain ${f4(RS.MRR.mean_difference)} (95% interval ${f4(RS.MRR.patient_bootstrap_95_low)} to ${f4(RS.MRR.patient_bootstrap_95_high)}, permutation p ${RS.MRR.permutation_p_two_sided.toFixed(3)}). Hit@1 rises (${RS['Hit@1'].agent_better} images better, ${RS['Hit@1'].graph_better} worse); Hit@3 and Hit@5 do not change clearly. The ranking changes come only from the agent’s support bonus. A grid over the two hand-set numbers on ${D.sens.val_queries} validation queries gives a similar gain (+${f3(D.sens.val_gain)} MRR at the used setting; +${f3(D.sens.test_gain)} on test).`;
 
@@ -814,7 +1514,7 @@ $('#printBtn').addEventListener('click', () => print());
 
 /* ---------- command palette and keyboard shortcuts ---------- */
 const pal = $('#pal'), palq = $('#palq'), pall = $('#pall');
-const goto = id => { const s = document.getElementById(id); if (s) { s.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); s.setAttribute('tabindex', '-1'); s.focus({preventScroll: true}); } };
+const goto = id => { if (location.hash.slice(1) === id) show(id); else location.hash = id; };
 const ACTIONS = [
   ...Object.entries(crumbNames).map(([id, name]) => ({label: name, tag: 'section', run: () => goto(id)})),
   ...D.cases.map((c, i) => ({label: `Case #${c.id} · ${c.target}`, tag: 'case', run: () => { showCase(i); setTab('fi'); goto('workbench'); }})),
@@ -845,13 +1545,14 @@ document.addEventListener('keydown', e => {
   if (!pal.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   const tag = (e.target.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'select' || tag === 'textarea') return;
+  if (cur !== 'workbench') return;
   if (e.key === 'ArrowRight' || e.key === 'j') { showCase(Math.min(D.cases.length-1, ci+1)); }
   else if (e.key === 'ArrowLeft' || e.key === 'k') { showCase(Math.max(0, ci-1)); }
   else if (['1','2','3','4'].includes(e.key)) { setTab(['fi','ev','ex','re'][+e.key-1]); }
 });
 
-function redrawAll() { drawHeat(); renderGraph(); drawLab(); aucChart(); forest(); charts2(); renderCard(); }
-showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); renderList(); renderCard();
+function redrawAll() { drawHeat(); renderGraph(); drawLab(); aucChart(); forest(); charts2(); }
+showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); chatRebuild();
 </script>
 </body>
 </html>
