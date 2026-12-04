@@ -97,16 +97,16 @@ Deep Learning Principles and Practice · School of Software and Artificial Intel
 | **2. Retrieval and agent** | Md Fahim | Small adapter, graph evidence, evidence-checking agent | Adapter AUC **0.856** |
 | **3. Evaluation** | Md Imamul Hasan | Ablation, uncertainty, retrieval test, explanations | Agent retrieval MRR **0.388** |
 
-## ▶ How to run (3 steps, about 8 to 9 minutes, CPU only)
+## ▶ How to run (3 steps, about 10 to 11 minutes, CPU only)
 1. Check the right side of the page: the dataset **Mamun Part 1 verified cache** must be listed under *Input*.
 2. Leave the settings cell as it is.
 3. Click **Run All**. At the end, read the **Team scoreboard** cell.
 
 ## 🗺 Map of this notebook
-`Settings` → `Part 1 (Mamun)` → `Part 2 (Md Fahim)` → `Part 3 (Md Imamul Hasan)` → `Team scoreboard`
+`Settings` → `Part 1 (Mamun)` → `Part 2 (Md Fahim)` → `Part 3 (Md Imamul Hasan)` → `Part 4 (team: extra experiments, 4b retrieval statistics, 4c sensitivity)` → `Team scoreboard`
 
 > ⚠ Research prototype for a course project. It is **not** a medical tool.
-> What we cannot claim: the graph did not improve the scores (its weight is 0), the graph relations are not yet checked against a source, and the heat-map is a hint, not a lesion outline.
+> What we cannot claim: the graph did not improve the scores (its weight is 0), only 23 of the 97 graph relations were checked against a source, the agent's contradiction check found nothing on our images (so its retrieval gain comes only from the support bonus), and the heat-map is a hint, not a lesion outline.
 '''
 
 SETTINGS_MD = '''## ⚙ Settings
@@ -156,7 +156,7 @@ P2_MD = '''---
 | 2.1 | check the inputs, keep the baseline unchanged |
 | 2.2 | train a small adapter (training patients only, best epoch on validation) |
 | 2.3 | graph evidence: relations can support (+) or oppose (-) |
-| 2.4 | agent checks evidence, finds conflicts, retrieves again |
+| 2.4 | agent checks evidence, looks for conflicts (none found in our data), retrieves again |
 | 2.5 | mixing weights chosen on validation (graph weight = 0) |
 | 2.6 | write an explanation from the evidence |
 '''
@@ -182,7 +182,7 @@ P4_MD = '''---
 
 **Goal:** compare our adapter with other simple models, test many settings, and check that the result is stable.
 **Rule:** every setting is chosen on validation data. The test set is used only to report.
-**Time:** about 8 to 9 minutes on CPU for the whole notebook (Version 18 on Kaggle took 8 min 23 s).
+**Time:** about 10 to 11 minutes on CPU for the whole notebook (Version 23 on Kaggle took 10 min 24 s).
 
 | Step | What happens |
 |---|---|
@@ -192,6 +192,8 @@ P4_MD = '''---
 | 4.4 | 5 random seeds: is the result stable? |
 | 4.5 | adapter ablation: shift penalty and dropout |
 | 4.6 | paired bootstrap by patient: is the gap between models real? |
+| 4b | paired statistics: is the retrieval gain real? |
+| 4c | sensitivity: does the retrieval gain depend on the two agent numbers? |
 '''
 
 SCORE_MD = '''---
@@ -265,11 +267,6 @@ for i, c in enumerate(cells):
             body = decorate(body)
         elif i < 36:  # Part 1 cells: add docstrings only (their comments are already good)
             body = add_docstrings(body)
-        if i == 3:  # remove a private laptop path that other people do not have
-            import re
-            pat = re.compile(r"( *)local = Path\('/Users/mim/[^\n]*\n *if local\.is_file\(\):\n *CACHE_INPUT = str\(local\)\n( *)elif input_root\.exists\(\):")
-            assert pat.search(body)
-            body = pat.sub(lambda m: m.group(2) + "if input_root.exists():", body)
         c = dict(c)
         c['source'] = (header + body).splitlines(keepends=True)
     out.append(c)
@@ -277,7 +274,7 @@ out.append(new_cell('markdown', P4_MD))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_experiments.py').read_text()))
 out.append(new_cell('markdown', "## Part 4b: is the retrieval gain real? (paired statistics)\nSame 128 images, two systems. We compare them image by image and give a 95% range (patients are resampled, not images), a permutation test and, for Hit@k, an exact McNemar test. MRR is the one main metric; the others are descriptive."))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_retrieval_stats.py').read_text()))
-out.append(new_cell('markdown', "## Part 4c: how sensitive is the retrieval gain to the two hand-set agent numbers?\nThe agent adds a bonus (0.1) and a penalty (0.2) that were fixed before we looked at the test results. Here we try a small grid of other values and show validation and test side by side. The main results do not change."))
+out.append(new_cell('markdown', "## Part 4c: how sensitive is the retrieval gain to the two hand-set agent numbers?\nThe agent adds a bonus (0.1) and a penalty (0.2). They are fixed numbers written in the code; nothing in the code tunes them. Here we try a small grid of other values and show validation and test side by side. The main results do not change."))
 out.append(new_cell('code', (ROOT / 'src' / 'extra_retrieval_sensitivity.py').read_text()))
 out.append(new_cell('markdown', SCORE_MD))
 out.append(new_cell('code', SCORE_CODE))

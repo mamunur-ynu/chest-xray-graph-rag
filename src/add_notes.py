@@ -27,7 +27,7 @@ DOCSTRINGS = {
                         'a small change of the label scores. At the start the shift is zero, so the adapter starts '
                         'exactly equal to the frozen baseline.'),
     '__init__': 'Set up the layers or the settings of this class.',
-    'forward': 'Run the model once. Returns the new label scores (logits) and, for the adapter, the shift.',
+    'forward': 'Run the model once. Returns the label scores (logits); the two adapter models also return the shift.',
     'graph_scores_for_nodes': ('Score the 5 diseases from the graph: half from the disease node itself and half '
                                'from the finding nodes that support it. Strong "excludes" evidence can only lower a score.'),
     'graph_retrieve': ('Start at the graph nodes most similar to the image and walk along the edges '
