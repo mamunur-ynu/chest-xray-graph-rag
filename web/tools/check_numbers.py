@@ -46,6 +46,16 @@ for k in ('seed', 'adapter_epoch', 'graph_alpha', 'agent_beta'):
     if k in cfg and cfg[k] != D['config'][k]:
         bad.append(('config', k))
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from add_extras import extract
+for key, val in extract().items():
+    for k, v in (val.items() if key != 'retr_stats' else [(m + '.' + a, b) for m, d in val.items() for a, b in d.items()]):
+        checked += 1
+        got = D.get(key, {})
+        got = got.get(k) if '.' not in str(k) else got.get(k.split('.')[0], {}).get(k.split('.')[1])
+        if got is None or not same(got, v):
+            bad.append((key, k))
+
 print(f'checked {checked} values')
 if bad:
     print('MISMATCH:', *bad[:20], sep='\n  ')

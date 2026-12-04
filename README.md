@@ -2,7 +2,7 @@
 
 Deep Learning Principles and Practice, School of Software and Artificial Intelligence, Yunnan University.
 
-**Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html)). It has a 30-second tour, a model-facts summary, chart export as PNG, data downloads and a QR code.
+**Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html)). It is laid out as a small research workstation: a left navigation rail, a three-pane workbench (case list, heat-map viewer, findings and evidence tabs), a threshold lab, a knowledge-graph explorer, a model-facts page and a limits page that includes the linear-probe, contradiction-check and graph spot-check caveats. Keyboard use: `Ctrl/Cmd+K` opens a jump palette, `←/→` or `j/k` change case, `1`-`4` switch tabs. It also has chart export as PNG, data downloads, a dark and a light theme and a QR code.
 
 A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small trained adapter improves its scores, a hand-built medical knowledge graph supplies background evidence, and a deterministic evidence-checking agent writes an explanation with its limits. Everything is evaluated on a held-out, patient-level test split.
 
@@ -53,7 +53,7 @@ A label-randomisation check (shuffle test labels, rerun everything) leaves every
 
 ```
 docs/            GitHub Pages site (public build, no X-ray pixels)
-web/             site template, data and build script (python web/build_site.py)
+web/             site template, data and build script (python web/build_site.py); web/tools/add_extras.py adds the Part 4 numbers to the site data from results/
 notebooks/       Chest_XRay_GraphRAG_Final_Team.ipynb (run this one); extra/ has the GPU full rerun
 src/             code (every function has a short docstring and simple comments)
                    pipeline.py              Part 2 + Part 3: adapter, graph, agent, metrics (reference copy of the notebook code)
