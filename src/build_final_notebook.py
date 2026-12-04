@@ -97,7 +97,7 @@ Deep Learning Principles and Practice · School of Software and Artificial Intel
 | **2. Retrieval and agent** | Md Fahim | Small adapter, graph evidence, evidence-checking agent | Adapter AUC **0.856** |
 | **3. Evaluation** | Md Imamul Hasan | Ablation, uncertainty, retrieval test, explanations | Agent retrieval MRR **0.388** |
 
-## ▶ How to run (3 steps, about 10 to 11 minutes, CPU only)
+## ▶ How to run (3 steps, about 10 to 15 minutes, CPU only)
 1. Check the right side of the page: the dataset **Mamun Part 1 verified cache** must be listed under *Input*.
 2. Leave the settings cell as it is.
 3. Click **Run All**. At the end, read the **Team scoreboard** cell.
@@ -182,7 +182,7 @@ P4_MD = '''---
 
 **Goal:** compare our adapter with other simple models, test many settings, and check that the result is stable.
 **Rule:** every setting is chosen on validation data. The test set is used only to report.
-**Time:** about 10 to 11 minutes on CPU for the whole notebook (Version 23 on Kaggle took 10 min 24 s).
+**Time:** about 10 to 15 minutes on CPU for the whole notebook (the time depends on how busy Kaggle is: Version 23 took 10 min 24 s, Version 24 took 13 min 17 s).
 
 | Step | What happens |
 |---|---|
