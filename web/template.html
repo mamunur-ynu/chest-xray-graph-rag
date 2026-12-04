@@ -783,6 +783,42 @@ html{scroll-padding-top:56px}
 :root[data-theme="dark"] .gnav{--gn-bg:rgba(22,22,23,.8);--gn-fg:rgba(245,245,247,.8);--gn-hi:#f5f5f7;--gn-mut:#86868b;--gn-line:rgba(255,255,255,.12);--gn-pbg:rgba(22,22,23,.985);--gn-link:#2997ff}
 :root[data-theme="dark"] .gnav .chipwarn{color:#ffb340}
 
+
+/* ===== overview hero + tiles, measured from the reference screenshot (1536x960 viewport) ===== */
+.gnav{--gn-bg:rgba(255,255,255,.8);--gn-line:transparent}
+.gn-flat{display:none}.gn-ov{display:inline-block}
+@media(min-width:1100px){
+  .gn-flat{display:inline-block}.gn-dd,.gn-ov{display:none}
+  .gn-in{max-width:1080px}.gn-brand{width:auto}.gn-brand .gn-name{display:none}.gn-brand{margin-right:0}
+  .gn-links{justify-content:center}.gnav .gn-l{padding:0 14px}
+  .gn-tools{min-width:0}
+}
+@media(min-width:1500px){.gnav .gn-l{padding:0 20px}.gn-in{max-width:1180px}}
+.ovhero{display:none;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--sf,-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif)}
+body[data-page="overview"] .ovhero{display:block}
+.hv{background:var(--ap-surface,#f5f5f7);text-align:center;padding:64px 20px 38px;overflow:hidden;position:relative}
+.hv h1{font:600 56px/1.07143 var(--sf);letter-spacing:-.005em;margin:0;color:var(--ink)}
+.hv-sub{font:400 28px/1.14286 var(--sf);letter-spacing:.007em;margin:8px 0 0;color:var(--ink)}
+.hv-cta{display:flex;justify-content:center;gap:16px;margin-top:22px}
+.hv-b{font:400 19px/1 var(--sf);letter-spacing:-.01em;border-radius:980px;padding:0 30px;height:46px;display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--accent);transition:background .25s,color .25s}
+.hv-fill{background:var(--accent);color:#fff}.hv-fill:hover{background:#0077ed}
+.hv-line{color:var(--accent);background:transparent}.hv-line:hover{background:var(--accent);color:#fff}
+.hv-art{overflow:visible;display:block;width:512px;max-width:92%;height:auto;margin:30px auto 0}
+.hv-art text{font-family:var(--sf)}
+.hv-note{font:400 12px/1.3 var(--sf);color:var(--muted);margin:0;letter-spacing:-.01em;position:absolute;left:0;right:0;bottom:11px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0 0;background:var(--bg)}
+.tile{height:560px;text-align:center;overflow:hidden;position:relative;padding:48px 24px 0}
+.tile h2{font:600 40px/1.1 var(--sf);letter-spacing:.004em;margin:0}
+.tile p{font:400 21px/1.2 var(--sf);margin:10px auto 0;max-width:420px}
+.tl{display:flex;justify-content:center;gap:22px;margin-top:16px;flex-wrap:wrap}
+.tl a{font:400 19px/1.2 var(--sf);color:#2997ff;text-decoration:none}.tl a:hover{text-decoration:underline}
+.tile svg{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:min(560px,96%);height:auto}
+.t-dark{background:#06122e;color:#f5f5f7}.t-dark p{color:#c7d2ee}
+.t-light{background:#eef3fb;color:#1d1d1f}.t-light p{color:#424245}.t-light .tl a{color:#0066cc}
+:root[data-theme="dark"] .t-light{background:#14171f;color:#f5f5f7}:root[data-theme="dark"] .t-light p{color:#a1a1a6}:root[data-theme="dark"] .t-light .tl a{color:#2997ff}
+@media(max-width:1068px){.hv{padding-top:52px}.hv h1{font-size:48px}.hv-sub{font-size:24px}.tile{height:480px}.tile h2{font-size:32px}.tile p{font-size:19px}}
+@media(max-width:734px){.hv{padding-top:40px}.hv h1{font-size:40px}.hv-sub{font-size:21px}.hv-b{font-size:17px;height:44px;padding:0 24px}.tiles{grid-template-columns:minmax(0,1fr)}.tile{height:440px;padding-top:36px}.tile h2{font-size:28px}.tile p{font-size:17px}}
+.ovx .ov-sec.first{margin-top:72px}
 </style>
 </head>
 <body>
@@ -790,14 +826,13 @@ html{scroll-padding-top:56px}
 <div class="app">
 <header class="top gnav" id="gnav"><div class="gn-in">
   <a class="gn-brand" href="#overview" aria-label="Graph-RAG Lab, overview"><span class="gn-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="4" cy="4.5" r="1.7"/><circle cx="12" cy="4.5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><path d="M5.6 5l2.3 5.3M10.4 5L8.1 10.3M5.7 4.5h4.6"/></svg></span><span class="gn-name">Graph-RAG Lab</span></a>
-  <nav class="gn-links" aria-label="Sections">
-    <a class="navlink gn-l" href="#overview">Overview</a>
+  <nav class="gn-links" aria-label="Sections"><a class="navlink gn-l gn-flat" href="#overview">Overview</a><a class="navlink gn-l gn-flat" href="#workbench">Workbench</a><a class="navlink gn-l gn-flat" href="#chat">Evidence chat</a><a class="navlink gn-l gn-flat" href="#graph">Graph</a><a class="navlink gn-l gn-flat" href="#lab">Threshold lab</a><a class="navlink gn-l gn-flat" href="#results">Results</a><a class="navlink gn-l gn-flat" href="#method">Method</a><a class="navlink gn-l gn-flat" href="#limits">Limits</a><a class="navlink gn-l gn-flat" href="#facts">Model facts</a><a class="navlink gn-l gn-flat" href="#team">Team</a>
+    <div class="gn-dd gn-ov"><a class="navlink gn-l" href="#overview">Overview</a></div>
     <div class="gn-dd"><button class="gn-l gn-b" type="button" aria-expanded="false" aria-controls="gp-explore" data-p="gp-explore">Explore</button></div>
     <div class="gn-dd"><button class="gn-l gn-b" type="button" aria-expanded="false" aria-controls="gp-analysis" data-p="gp-analysis">Analysis</button></div>
     <div class="gn-dd"><button class="gn-l gn-b" type="button" aria-expanded="false" aria-controls="gp-ref" data-p="gp-ref">Reference</button></div>
   </nav>
   <div class="gn-tools">
-    <span class="chipwarn">Research prototype · not for clinical use</span>
     <button class="gn-i cmdbtn" id="cmdBtn" type="button" aria-haspopup="dialog" aria-label="Open the jump and search palette"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
     <button class="gn-i themebtn" id="themeBtn" type="button" aria-label="Switch colour theme">Theme</button>
     <button class="gn-i gn-burger" id="gnBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="gnMenu"><i></i><i></i></button>
@@ -882,11 +917,58 @@ html{scroll-padding-top:56px}
 <div class="content" id="content">
 
 
+<div class="ovhero" id="ovHero" aria-label="Overview">
+  <section class="hv" aria-labelledby="hvT">
+    <h1 id="hvT">Chest X-ray Graph-RAG</h1>
+    <p class="hv-sub">Meet an evidence-first chest X-ray reader.</p>
+    <div class="hv-cta"><a class="hv-b hv-fill" href="#workbench">Open workbench</a><a class="hv-b hv-line" href="#results">See results</a></div>
+    <svg class="hv-art" viewBox="0 0 640 551" role="img" aria-label="Illustration: a heat-map card behind a knowledge-graph card">
+      <defs>
+        <linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16295c"/><stop offset="1" stop-color="#070f2a"/></linearGradient>
+        <radialGradient id="hh1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".35" stop-color="#ffb02e" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+        <radialGradient id="hh2"><stop offset="0" stop-color="#ffe36a" stop-opacity=".95"/><stop offset=".5" stop-color="#ff8a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+        <filter id="hsh" x="-50%" y="-50%" width="200%" height="220%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".22"/></filter>
+      </defs>
+      <g filter="url(#hsh)"><rect x="10" y="0" width="300" height="520" rx="46" fill="url(#hg1)"/></g>
+      <rect x="22" y="12" width="276" height="496" rx="36" fill="none" stroke="#3a4f8f" stroke-width="2"/>
+      <ellipse cx="205" cy="300" rx="96" ry="112" fill="url(#hh1)"/><ellipse cx="108" cy="190" rx="70" ry="64" fill="url(#hh2)"/><ellipse cx="130" cy="400" rx="60" ry="46" fill="url(#hh2)" opacity=".7"/>
+      <text x="40" y="56" style="fill:#cfe0ff" fill="#cfe0ff" font-size="15" font-family="inherit">Frozen baseline · heat-map</text>
+      <text x="40" y="80" style="fill:#8fa6d8" fill="#8fa6d8" font-size="13" font-family="inherit">Target finding: Edema</text>
+      <rect x="276" y="140" width="10" height="260" rx="5" fill="#3a4f8f" opacity=".6"/>
+      <g filter="url(#hsh)"><rect x="236" y="168" width="394" height="352" rx="34" fill="#ffffff"/></g>
+      <rect x="237" y="169" width="392" height="350" rx="33" fill="none" stroke="#d2d2d7"/>
+      <text x="268" y="212" style="fill:#1d1d1f" fill="#1d1d1f" font-size="17" font-weight="600" font-family="inherit">Knowledge graph</text>
+      <text x="268" y="234" style="fill:#6e6e73" fill="#6e6e73" font-size="13" font-family="inherit">46 nodes · 97 relations</text>
+      <g stroke="#b9bec9" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M360 330L430 290M430 290L520 320M430 290L470 390M360 330L470 390M520 320L470 390M360 330L400 440M470 390L400 440M520 320L560 420M470 390L560 420"/></g>
+      <g font-family="inherit" font-size="13" text-anchor="middle" fill="#1d1d1f">
+        <circle cx="360" cy="330" r="22" fill="#f79767"/><text x="360" y="335" fill="#fff" style="fill:#fff" font-weight="600">A</text>
+        <circle cx="430" cy="290" r="22" fill="#f79767"/><text x="430" y="295" fill="#fff" style="fill:#fff" font-weight="600">E</text>
+        <circle cx="520" cy="320" r="22" fill="#f79767"/><text x="520" y="325" fill="#fff" style="fill:#fff" font-weight="600">C</text>
+        <circle cx="470" cy="390" r="22" fill="#f79767"/><text x="470" y="395" fill="#fff" style="fill:#fff" font-weight="600">PE</text>
+        <circle cx="400" cy="440" r="15" fill="#57c7e3"/><circle cx="560" cy="420" r="15" fill="#8dcc93"/>
+        <text x="360" y="366" fill="#6e6e73" style="fill:#6e6e73">Atelectasis</text><text x="430" y="326" fill="#6e6e73" style="fill:#6e6e73">Edema</text><text x="520" y="356" fill="#6e6e73" style="fill:#6e6e73">Consolidation</text>
+      </g>
+      <rect x="268" y="470" width="150" height="30" rx="15" fill="#f5f5f7"/><text x="343" y="490" text-anchor="middle" fill="#1d1d1f" style="fill:#1d1d1f" font-size="13" font-weight="600" font-family="inherit">AUC 0.743 → 0.856</text>
+    </svg>
+    <p class="hv-note">Research prototype for a course project · not for clinical use</p>
+  </section>
+  <div class="tiles">
+    <article class="tile t-dark"><h2>Workbench</h2><p>Read the heat-map and every finding score, case by case.</p>
+      <div class="tl"><a href="#workbench">Open the workbench ›</a><a href="#chat">Ask the evidence ›</a></div>
+      <svg viewBox="0 0 520 260" aria-hidden="true"><defs><radialGradient id="th1"><stop offset="0" stop-color="#fff2a0"/><stop offset=".4" stop-color="#ffb02e" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient></defs>
+        <rect x="90" y="40" width="340" height="300" rx="30" fill="#0e1f4d" stroke="#3a4f8f" stroke-width="2"/><ellipse cx="300" cy="150" rx="90" ry="70" fill="url(#th1)"/><ellipse cx="190" cy="120" rx="60" ry="46" fill="url(#th1)" opacity=".7"/></svg></article>
+    <article class="tile t-light"><h2>Graph explorer</h2><p>Search 46 nodes and 97 relations. Expand, filter, inspect.</p>
+      <div class="tl"><a href="#graph">Open the explorer ›</a><a href="#method">How it works ›</a></div>
+      <svg viewBox="0 0 520 260" aria-hidden="true"><g stroke="#b9bec9" stroke-width="2.5" stroke-linecap="round"><path d="M150 120L260 80M260 80L380 110M260 80L320 190M150 120L320 190M380 110L320 190M150 120L200 230M320 190L200 230"/></g>
+        <g fill="#f79767"><circle cx="150" cy="120" r="30"/><circle cx="260" cy="80" r="30"/><circle cx="380" cy="110" r="30"/><circle cx="320" cy="190" r="30"/></g><circle cx="200" cy="230" r="20" fill="#57c7e3"/><circle cx="440" cy="200" r="18" fill="#8dcc93"/></svg></article>
+  </div>
+</div>
 <main class="wrap" id="main">
 <section class="s ap ovx" id="overview">
-  <header class="ap-hero"><div class="ap-eyebrow">Course project · Deep Learning Principles and Practice</div><h2>Chest X-ray Graph-RAG Lab</h2><p>What a small trained adapter and a medical knowledge graph add to a frozen vision-language model reading chest X-rays. Every number comes from a held-out test set, and every claim shows its limit.</p><div class="ap-cta"><a class="ap-btn" href="#workbench">Open the workbench</a><a class="ap-link" href="#limits">Read the limits ›</a></div></header>
+  <div class="ov-sec first"><h2>Key results</h2><p>Measured on <span id="nTest"></span> held-out CheXpert test images. Patients never overlap with training.</p></div>
 
-  <div class="ov-sec"><h2>Key results</h2><p>Measured on <span id="nTest"></span> held-out CheXpert test images. Patients never overlap with training.</p></div>
+  
   <div class="ledger" id="ledger"></div>
 
   <div class="ov-sec"><h2>What we can claim</h2><p>Each claim sits in one of three groups, with the evidence beside it.</p></div>
