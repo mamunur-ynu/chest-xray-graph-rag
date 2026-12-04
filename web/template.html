@@ -637,14 +637,14 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
    980px pill buttons, plenty of white space, content that rises into
    view.  Layout and tokens only; no logo, name or image is used.
    ===================================================================== */
-body[data-ap="1"] .content{--bg:#ffffff;--ap-surface:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--onacc:#fff;--panel:#f5f5f7;--panel2:#ececf0}
-:root[data-theme="dark"] body[data-ap="1"] .content{--bg:#000000;--ap-surface:#1d1d1f;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--onacc:#fff;--panel:#1d1d1f;--panel2:#2a2a2d}
+body[data-ap="1"] .content{--bg:#ffffff;--ap-surface:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0066cc;--btn:#0066cc;--onacc:#fff;--panel:#f5f5f7;--panel2:#ececf0}
+:root[data-theme="dark"] body[data-ap="1"] .content{--bg:#000000;--ap-surface:#1d1d1f;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;--accent:#2997ff;--btn:#0071e3;--onacc:#fff;--panel:#1d1d1f;--panel2:#2a2a2d}
 .ap{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;font-family:var(--sf);max-width:1068px;margin:0 auto;color:var(--ink)}
 main>section.s.ap{padding:0 0 56px}
-.ap h2,.ap h3,.ap .ap-eyebrow,.ap summary{font-family:var(--sf)}
+.ap h1,.ap h2,.ap h3,.ap .ap-eyebrow,.ap summary{font-family:var(--sf)}
 .ap-hero{text-align:center;padding:76px 0 56px;max-width:860px;margin:0 auto}
 .ap-eyebrow{font:600 19px/1.2 var(--sf);color:var(--muted);letter-spacing:.012em;margin-bottom:12px}
-.ap-hero h2{font:600 clamp(34px,5vw,56px)/1.07 var(--sf);letter-spacing:-.015em;margin:0 auto;max-width:18ch}
+.ap-hero h2,.ap-hero h1{font:600 clamp(34px,5vw,56px)/1.07 var(--sf);letter-spacing:-.015em;margin:0 auto;max-width:18ch}
 .ap-hero p{font:400 clamp(17px,1.7vw,21px)/1.42 var(--sf);letter-spacing:.011em;color:var(--muted);margin:20px auto 0;max-width:46ch}
 .ap-cta{display:flex;gap:22px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px}
 .ap-btn{display:inline-block;background:var(--accent);color:var(--onacc);border-radius:980px;padding:11px 22px;font:400 17px/1.18 var(--sf);letter-spacing:-.01em;text-decoration:none;transition:filter .2s,transform .2s var(--ease)}
@@ -668,7 +668,7 @@ main>section.s.ap{padding:0 0 56px}
 /* rise into view */
 .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:734px){.ap-hero{padding:48px 0 36px}.ap .panel,.ap .panel.pad{padding:24px 20px}.ap-hero h2{font-size:34px}}
+@media(max-width:734px){.ap-hero{padding:48px 0 36px}.ap .panel,.ap .panel.pad{padding:24px 20px}.ap-hero h2,.ap-hero h1{font-size:34px}}
 @media print,(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 .ap{--mono:var(--sf)}
@@ -696,7 +696,7 @@ main>section.s.ap{padding:0 0 56px}
 html{scroll-padding-top:56px}
 .gnav{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--gn-bg:rgba(251,251,253,.8);--gn-fg:rgba(0,0,0,.8);--gn-hi:#000;--gn-mut:#6e6e73;--gn-line:rgba(0,0,0,.16);--gn-pbg:rgba(251,251,253,.985);--gn-link:#0066cc;position:sticky;top:0;z-index:60;height:44px;border:0;border-bottom:1px solid var(--gn-line);background:var(--gn-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);font-family:var(--sf,-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif);flex:none}
 .gn-in{height:44px;max-width:1180px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:0;position:relative}
-.gn-brand{display:flex;align-items:center;gap:8px;width:170px;color:var(--gn-hi);text-decoration:none;font:600 14px/1 var(--sf);letter-spacing:-.01em;white-space:nowrap}
+.gn-brand{height:44px;display:flex;align-items:center;gap:8px;width:170px;color:var(--gn-hi);text-decoration:none;font:600 14px/1 var(--sf);letter-spacing:-.01em;white-space:nowrap}
 .gn-mark{display:grid;place-items:center;width:18px;height:18px}.gn-mark svg{width:18px;height:18px;fill:none;stroke:var(--gn-hi);stroke-width:1.3;stroke-linecap:round}
 .gn-links{flex:1;justify-content:center;display:flex;align-items:center;gap:0}
 .gn-l{font:400 12px/44px var(--sf);letter-spacing:-.01em;color:var(--gn-fg);text-decoration:none;padding:0 14px;height:44px;background:none;border:0;cursor:pointer;transition:color .3s;white-space:nowrap;display:inline-block}
@@ -839,7 +839,7 @@ body[data-page="overview"] .ovhero{display:block}
 .pghead{--hdx:0;--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;padding:20px 20px 14px;background:#f5f5f7;color:#1d1d1f;font-family:var(--sf)}
 :root[data-theme="dark"] .pghead{background:#1d1d1f;color:#f5f5f7}
 .pghead[hidden]{display:none}
-.pghead h2{font:600 32px/1.1 var(--sf);letter-spacing:-.003em;margin:0}
+.pghead h2,.pghead h1{font:600 32px/1.1 var(--sf);letter-spacing:-.003em;margin:0}
 .pghead p{font:400 16px/1.3 var(--sf);color:#6e6e73;margin:6px auto 0;max-width:760px}
 :root[data-theme="dark"] .pghead p{color:#a1a1a6}
 .pghead a{font:400 15px var(--sf);color:#0066cc;text-decoration:none;display:inline-block;margin-top:4px}.pghead a:hover{text-decoration:underline}
@@ -848,8 +848,37 @@ body[data-page="overview"] .ovhero{display:block}
   body[data-page="workbench"],body[data-page="chat"],body[data-page="graph"]{--hd:96px}
   body{--hh:calc(100vh - 44px - var(--hd,0px))}
 }
-@media(max-width:734px){.pghead h2{font-size:26px}.pghead p{font-size:14px}.promo{padding:64px 20px 60px}.pr-sub{font-size:17px}.pr-eye{font-size:16px}}
+@media(max-width:734px){.pghead h2,.pghead h1{font-size:26px}.pghead p{font-size:14px}.promo{padding:64px 20px 60px}.pr-sub{font-size:17px}.pr-eye{font-size:16px}}
 .lim-more{margin-top:12px}
+
+/* ---- audit fixes ---- */
+.bloom svg text{fill:#e6ebf2}
+.bloom svg .lbl text{fill:#aab3c2}
+.bloom svg text[font-weight="700"]{fill:#12151c}
+.sx{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media(max-width:600px){
+  .sx>svg{min-width:calc(var(--vw,520)*.9px);display:block}
+  .sx::after{content:"Swipe sideways to see the whole chart";display:block;position:sticky;left:0;font:400 12px var(--sf,inherit);color:var(--muted);margin-top:2px}
+  .ap table{font-size:13px}.ap th,.ap td{padding-left:6px;padding-right:6px}
+  .frow:not(.h)>:nth-child(3)::before,.frow:not(.h)>:nth-child(4)::before{display:block;font:500 11px var(--sf,inherit);color:var(--muted);margin-bottom:3px;letter-spacing:.02em}
+  .frow:not(.h)>:nth-child(3)::before{content:"Baseline"}
+  .frow:not(.h)>:nth-child(4)::before{content:"Adapter"}
+}
+
+/* ---- audit: contrast ---- */
+.ovhero,.pghead{--accent:#0066cc;--btn:#0066cc}
+:root[data-theme="dark"] .ovhero,:root[data-theme="dark"] .pghead{--accent:#2997ff;--btn:#0071e3}
+.ap-btn,.hv-fill{background:var(--btn,#0066cc)!important;border-color:var(--btn,#0066cc)}
+.ap-btn:hover,.hv-fill:hover{filter:brightness(1.12)}
+.hv-line{color:var(--accent);border-color:var(--accent)}
+.hv-line:hover{background:var(--btn,#0066cc);color:#fff;border-color:var(--btn,#0066cc)}
+.ohif .chip.pos{color:#fbbf24}.ohif .chip.ok{color:#5eead4}.ohif .chip.no{color:#fca5a5}
+.bl-hint{color:#98a2b3!important}
+:root:not([data-theme="dark"]) .ap .kv .k{color:#636366}
+
+@media(max-width:1099px){
+  main>section.bloom.active{height:calc(100vh - 44px - var(--pgh,96px));height:calc(100svh - 44px - var(--pgh,96px));min-height:560px}
+}
 </style>
 </head>
 <body>
@@ -1006,7 +1035,7 @@ body[data-page="overview"] .ovhero{display:block}
     <a class="fc" href="#method"><span class="fc-k">Method</span><b>How one image becomes an answer.</b><span class="fc-p">Frozen encoder, small adapter, knowledge graph and an evidence-checking routine.</span><span class="fc-l">Read the method ›</span></a>
   </section>
 </div>
-<div class="pghead" id="pgHead" hidden><h2 id="pgT"></h2><p id="pgP"></p></div>
+<div class="pghead" id="pgHead" hidden><h1 id="pgT"></h1><p id="pgP"></p></div>
 <main class="wrap" id="main">
 <section class="s ap ovx" id="overview">
   <div class="ov-sec first"><h2>Key results</h2><p>Measured on <span id="nTest"></span> held-out CheXpert test images. Patients never overlap with training.</p></div>
@@ -1101,7 +1130,7 @@ body[data-page="overview"] .ovhero{display:block}
 </section>
 
 <section class="s ap" id="lab">
-  <header class="ap-hero"><div class="ap-eyebrow">Threshold lab</div><h2>Move the threshold, watch the trade-off</h2><p>All 202 test images, one finding at a time. Drag the threshold and the counts, precision, recall and the ROC operating point update. The default is the threshold chosen on validation data.</p><div class="ap-cta"><a class="ap-btn" href="#results">See what it means for the results</a><a class="ap-link" href="#limits">Read the limits <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Threshold lab</div><h1>Move the threshold, watch the trade-off</h1><p>All 202 test images, one finding at a time. Drag the threshold and the counts, precision, recall and the ROC operating point update. The default is the threshold chosen on validation data.</p><div class="ap-cta"><a class="ap-btn" href="#results">See what it means for the results</a><a class="ap-link" href="#limits">Read the limits <span aria-hidden="true">›</span></a></div></header>
   <div class="panel pad">
     <div class="labctl">
       <label>Model<select id="labModel"><option value="adapter">With adapter</option><option value="base">Frozen baseline</option></select></label>
@@ -1122,7 +1151,7 @@ body[data-page="overview"] .ovhero{display:block}
 
 <!-- RESULTS -->
 <section class="s ap" id="results">
-  <header class="ap-hero"><div class="ap-eyebrow">Results</div><h2>What each component actually bought us</h2><p>Frozen test split. The adapter, graph weights and thresholds were all chosen on validation data only.</p><div class="ap-cta"><a class="ap-btn" href="#limits">Read the limits</a><a class="ap-link" href="#chat">Ask the evidence <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Results</div><h1>What each component actually bought us</h1><p>Frozen test split. The adapter, graph weights and thresholds were all chosen on validation data only.</p><div class="ap-cta"><a class="ap-btn" href="#limits">Read the limits</a><a class="ap-link" href="#chat">Ask the evidence <span aria-hidden="true">›</span></a></div></header>
   <div class="grid g2">
     <div class="panel pad"><h3>Test AUC per finding</h3><svg id="aucChart" viewBox="0 0 520 290" role="img" aria-label="Grouped bars of test AUC per finding, baseline against adapter"></svg><p class="note" id="aucNote"></p></div>
     <div class="panel pad"><h3>Uncertainty, bootstrapped by patient</h3><svg id="forest" viewBox="0 0 520 290" role="img" aria-label="Confidence intervals for AUC and the paired gain"></svg><p class="note" id="ciNote"></p></div>
@@ -1189,13 +1218,13 @@ body[data-page="overview"] .ovhero{display:block}
 
 <!-- METHOD -->
 <section class="s ap" id="method">
-  <header class="ap-hero"><div class="ap-eyebrow">Method</div><h2>How one image becomes an answer</h2><p>Blue steps are frozen pre-trained parts, amber is the only part we trained, grey is the knowledge layer.</p><div class="ap-cta"><a class="ap-btn" href="#workbench">Open the workbench</a><a class="ap-link" href="#facts">Model facts <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Method</div><h1>How one image becomes an answer</h1><p>Blue steps are frozen pre-trained parts, amber is the only part we trained, grey is the knowledge layer.</p><div class="ap-cta"><a class="ap-btn" href="#workbench">Open the workbench</a><a class="ap-link" href="#facts">Model facts <span aria-hidden="true">›</span></a></div></header>
   <div class="flow" id="flow"></div>
 </section>
 
 <!-- LIMITS -->
 <section class="s ap" id="limits">
-  <header class="ap-hero"><div class="ap-eyebrow">Limits</div><h2>What we can and cannot claim</h2><div class="ap-cta"><a class="ap-btn" href="#facts">Model facts</a><a class="ap-link" href="#team">Team and downloads <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Limits</div><h1>What we can and cannot claim</h1><div class="ap-cta"><a class="ap-btn" href="#facts">Model facts</a><a class="ap-link" href="#team">Team and downloads <span aria-hidden="true">›</span></a></div></header>
   <div class="grid g2">
     <div class="panel pad"><h3>Supported by the measurements</h3><ul class="lim" id="can"></ul></div>
     <div class="panel pad"><h3>Not supported</h3><ul class="lim">
@@ -1228,7 +1257,7 @@ body[data-page="overview"] .ovhero{display:block}
 
 <!-- MODEL FACTS -->
 <section class="s ap" id="facts">
-  <header class="ap-hero"><div class="ap-eyebrow">Model facts</div><h2>A one-page summary, like a model card</h2><p>Short, plain statements of what this system is for, what it was tested on and where it should not be used.</p><div class="ap-cta"><a class="ap-btn" href="#limits">What we can claim</a><a class="ap-link" href="#team">Team and downloads <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Model facts</div><h1>A one-page summary, like a model card</h1><p>Short, plain statements of what this system is for, what it was tested on and where it should not be used.</p><div class="ap-cta"><a class="ap-btn" href="#limits">What we can claim</a><a class="ap-link" href="#team">Team and downloads <span aria-hidden="true">›</span></a></div></header>
   <div class="facts">
     <div class="panel pad"><h3>Intended use</h3><p class="note">A course research prototype that asks one question: do a small trained adapter and a medical knowledge graph add anything to a frozen vision-language model reading chest X-rays?</p>
       <h3 style="margin-top:14px">Not for</h3><ul class="lim"><li>Diagnosis, triage or any decision about a patient.</li><li>Other body parts, other scanners or children. None were tested.</li><li>Explaining why a lesion is where it is. The heat-map is not a localisation score.</li></ul></div>
@@ -1241,7 +1270,7 @@ body[data-page="overview"] .ovhero{display:block}
 
 <!-- TEAM -->
 <section class="s ap" id="team">
-  <header class="ap-hero"><div class="ap-eyebrow">Team and downloads</div><h2>Who built which part, and where to get everything</h2><p>Deep Learning Principles and Practice, School of Software, Yunnan University.</p><div class="ap-cta"><a class="ap-btn" href="#overview">Back to the overview</a><a class="ap-link" href="#workbench">Open the workbench <span aria-hidden="true">›</span></a></div></header>
+  <header class="ap-hero"><div class="ap-eyebrow">Team and downloads</div><h1>Who built which part, and where to get everything</h1><p>Deep Learning Principles and Practice, School of Software, Yunnan University.</p><div class="ap-cta"><a class="ap-btn" href="#overview">Back to the overview</a><a class="ap-link" href="#workbench">Open the workbench <span aria-hidden="true">›</span></a></div></header>
   <div class="team">
     <div class="panel pad"><div class="role">Part 1</div><b>Md Mamunur Rashid Mamun</b><p class="note">Data, frozen MedCLIP, CLAHE, Grad-CAM, knowledge graph, this website.</p></div>
     <div class="panel pad"><div class="role">Part 2</div><b>Md Fahim</b><p class="note">Adapter, graph evidence and the evidence-checking agent.</p></div>
@@ -1336,7 +1365,7 @@ function drawHeat() {
 function showCase(i) {
   ci = i; const c = D.cases[i];
   $$('#strip .thumb').forEach((b, j) => b.setAttribute('aria-pressed', j===i));
-  $('#vImg').src = D.public ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : c.img; $('#vImg').alt = `Chest X-ray, test image ${c.id}`;
+  $('#vImg').src = D.public ? 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' : c.img; $('#vImg').alt = D.public ? '' : `Chest X-ray, test image ${c.id}`; $('#vCan').setAttribute('role', 'img'); $('#vCan').setAttribute('aria-label', `Heat-map of where the frozen baseline is sensitive for test image ${c.id}, target finding ${c.target}. ` + (D.public ? 'The X-ray pixels are withheld in this public build.' : 'Drawn over the X-ray.'));
   $('#vTag').textContent = `test #${c.id} · target: ${c.target}`;
   const lv = $('#live'); if (lv) lv.textContent = `Case ${c.id}, target ${c.target}, ${i+1} of ${D.cases.length}`;
   const k = K.indexOf(c.target), thr = D.thr.base[k], sc = c.base[c.target], margin = sc - thr;
@@ -1798,7 +1827,7 @@ const PGH = {
 function pgHeadSync(id) {
   const h = $('#pgHead'), d = PGH[id];
   if (!d) { h.hidden = true; return; }
-  $('#pgT').textContent = d[0]; $('#pgP').textContent = d[1]; h.hidden = false;
+  $('#pgT').textContent = d[0]; $('#pgP').textContent = d[1]; h.hidden = false; document.body.style.setProperty('--pgh', h.offsetHeight + 'px');
 }
 let hrIO = null;
 function heroReveal() {
@@ -1850,7 +1879,7 @@ function show(id) {
     $('#crumb').innerHTML = 'Graph-RAG Lab / <b>' + crumbNames[id] + '</b>';
     document.title = crumbNames[id] + ' · Chest X-ray Graph-RAG Lab';
     $('#live').textContent = crumbNames[id] + ' page';
-    next.setAttribute('tabindex', '-1'); next.focus({preventScroll: true});
+    next.setAttribute('tabindex', '-1'); if (prev) next.focus({preventScroll: true});
     if (id === 'overview') countUp($('#ledger'));
     if (id === 'graph') requestAnimationFrame(bEnter);
     const on = $('.topnav a.on'); if (on && on.scrollIntoView) on.scrollIntoView({inline: 'nearest', block: 'nearest'});
@@ -1969,7 +1998,7 @@ showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); chatRebuild(
   nav.addEventListener('mouseleave',()=>{ clearTimeout(hoverT); if(matchMedia('(hover:hover)').matches) hoverT=setTimeout(closePanels,160); });
   nav.addEventListener('mouseenter',()=>clearTimeout(hoverT));
   scrim.addEventListener('click',closePanels);
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ if(!menu.hidden) closeMenu(); closePanels(); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const wasMenu=!menu.hidden, wasPanel=btns.find(b=>b.getAttribute('aria-expanded')==='true'); if(wasMenu) closeMenu(); closePanels(); if(wasMenu) burger.focus(); else if(wasPanel) wasPanel.focus(); } });
   function closeMenu(){ burger.setAttribute('aria-expanded','false'); menu.classList.remove('open'); setTimeout(()=>{ if(!menu.classList.contains('open')) menu.hidden=true; },300); document.body.style.overflow=''; }
   burger.addEventListener('click',()=>{
     if(burger.getAttribute('aria-expanded')==='true') return closeMenu();
@@ -1984,6 +2013,16 @@ showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); chatRebuild(
   };
   $('#railSearch') && 0;
 })();
+
+$$('svg:not([role]):not([aria-label]):not([aria-hidden])').forEach(sv => { if (!sv.closest('defs') && !sv.querySelector('title')) sv.setAttribute('aria-hidden', 'true'); });
+/* wrap wide chart SVGs so they can scroll sideways on a phone instead of shrinking to unreadable text */
+$$('.ap .panel > svg[viewBox]').forEach(sv => {
+  const vw = parseFloat(sv.getAttribute('viewBox').split(/\s+/)[2]) || 520;
+  if (vw < 400) return;
+  const w = document.createElement('div'); w.className = 'sx'; w.style.setProperty('--vw', vw);
+  sv.parentNode.insertBefore(w, sv); w.appendChild(sv);
+  if (matchMedia('(max-width:600px)').matches) { w.tabIndex = 0; w.setAttribute('role', 'group'); w.setAttribute('aria-label', (sv.getAttribute('aria-label') || 'Chart') + ' (scrolls sideways)'); }
+});
 </script>
 </body>
 </html>
