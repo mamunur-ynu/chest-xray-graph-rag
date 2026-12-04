@@ -585,6 +585,49 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
 .ohif .tabs button{padding:9px 8px}
 
 @media(max-width:1099px){.top .wrap{height:auto;min-height:44px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px;row-gap:2px}.top .topnav{order:5;flex:1 0 100%}.o-h{gap:10px}}
+
+/* ---------- overview: calm, sectioned, easy to scan ---------- */
+#overview{max-width:1040px;margin:0 auto;padding-top:44px}
+.ov-eyebrow{font:500 12.5px var(--body);color:var(--accent);letter-spacing:.01em;margin-bottom:10px}
+#overview h1{font-size:clamp(30px,3.4vw,40px);letter-spacing:-.03em;line-height:1.12}
+.ov-sub{font-size:16px;line-height:1.65;color:var(--muted);max-width:62ch;margin:14px 0 0}
+.ov-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 13px var(--body);text-decoration:none;transition:background .15s,border-color .15s,transform .2s var(--ease)}
+.btn:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--onacc)}
+.btn.primary .ic{transform:rotate(-90deg);width:14px;height:14px}
+.ov-sec{margin:44px 0 14px}
+.ov-sec h2{font-size:17px;letter-spacing:-.015em}
+.ov-sec p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+#overview .ledger{margin-top:0;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+#overview .ledger>div{padding:16px 18px;display:flex;flex-direction:column}
+#overview .ledger .k{font-size:12px;color:var(--muted)}
+#overview .ledger .v{font-size:28px;margin:10px 0 8px}
+#overview .ledger .note{font-size:12px;color:var(--muted);margin-top:auto}
+@media(max-width:1000px){#overview .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#overview .ledger{grid-template-columns:minmax(0,1fr)}}
+#overview .ll{margin-top:0}
+.ll .row{grid-template-columns:44px 18px minmax(0,1fr) auto;gap:12px;padding:0 16px}
+.ll .tt{padding:11px 0} .ll .tt b{font-size:13.5px} .ll .tt span{font-size:12.5px;margin-top:2px}
+.ll .id{font-size:11px;opacity:.7}
+.pill{font:500 11.5px var(--body);padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.pill.ok{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.pill.part{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
+.pill.no{color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.ov-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ov-cards a{display:flex;flex-direction:column;gap:6px;height:100%;padding:16px 16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .25s var(--ease),background .2s}
+.ov-cards a:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.ov-cards .ic{width:20px;height:20px;color:var(--accent);margin-bottom:4px}
+.ov-cards b{font:600 14px var(--body)} .ov-cards span{color:var(--muted);font-size:12.5px;line-height:1.5}
+@media(max-width:1000px){.ov-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ov-cards{grid-template-columns:minmax(0,1fr)}}
+.ov-key{margin-top:36px;border:1px solid var(--line);border-radius:10px;padding:0 16px;background:var(--panel)}
+.ov-key summary{cursor:pointer;list-style:none;padding:12px 0;font:500 13px var(--body);color:var(--muted);display:flex;justify-content:space-between}
+.ov-key summary::after{content:"+";font-size:16px;line-height:1} .ov-key[open] summary::after{content:"–"}
+.ov-key .layers{margin:0 0 14px} .ov-key .lay{font:500 12px var(--body)}
+.ov-foot{margin:28px 0 8px;color:var(--muted);font-size:12px;text-align:left}
+
+@media(max-width:700px){.ll .row{grid-template-columns:18px minmax(0,1fr);gap:4px 10px;padding:10px 14px}.ll .row .id{display:none}.ll .tt{padding:0}.ll .row .pill{grid-column:2;justify-self:start;margin-top:2px}}
 </style>
 </head>
 <body>
@@ -660,24 +703,36 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
 
 <main class="wrap" id="main">
 <section class="s hero" id="overview">
-  <h1>Chest X-ray Graph-RAG Lab</h1>
-  <p class="std">What a small trained adapter and a medical knowledge graph add to a frozen vision-language model reading chest X-rays. Every figure comes from a held-out test set, and every claim has its limit written beside it.</p>
-  <div class="layers" role="list" aria-label="How to read the marks on this page">
-    <span class="lay" role="listitem" style="--c:var(--blue)">Blue bar: model score</span>
-    <span class="lay" role="listitem" style="--c:var(--amber)">Amber tick: threshold chosen on validation</span>
-    <span class="lay" role="listitem" style="--c:#ffea46">Heat-map: where the frozen baseline is sensitive, not a lesion outline</span>
-    <span class="lay" role="listitem" style="--c:var(--t-anatomy)">Graph relation: hand-built, not clinically verified</span>
-  </div>
+  <header class="ov-head">
+    <div class="ov-eyebrow">Course project · Deep Learning Principles and Practice</div>
+    <h1>Chest X-ray Graph-RAG Lab</h1>
+    <p class="ov-sub">What a small trained adapter and a medical knowledge graph add to a frozen vision-language model reading chest X-rays. Every number comes from a held-out test set, and every claim shows its limit.</p>
+    <div class="ov-cta"><a class="btn primary" href="#workbench">Open the workbench <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></a><a class="btn" href="#limits">Read the limits</a></div>
+  </header>
+
+  <div class="ov-sec"><h2>Key results</h2><p>Measured on <span id="nTest"></span> held-out CheXpert test images. Patients never overlap with training.</p></div>
   <div class="ledger" id="ledger"></div>
+
+  <div class="ov-sec"><h2>What we can claim</h2><p>Each claim sits in one of three groups, with the evidence beside it.</p></div>
   <div class="ll" id="claims" aria-label="What this project can and cannot claim"></div>
-  <p class="note" style="margin-top:12px">Deep Learning Principles and Practice, Yunnan University. Part 1 Md Mamunur Rashid Mamun, Part 2 Md Fahim, Part 3 Md Imamul Hasan. Data: CheXpert, <span id="nTest"></span> test images, patients kept apart from training.</p>
-  <div class="tour-h">Get started</div>
-  <ol class="tour">
-    <li><a href="#workbench"><b>Pick a case</b><span>See the heat-map, both scores and the label for one test image.</span></a></li>
-    <li><a href="#lab"><b>Move the threshold</b><span>Drag a slider and watch precision and recall trade off.</span></a></li>
-    <li><a href="#results"><b>Check the results</b><span>What the adapter and the graph really added, with intervals.</span></a></li>
-    <li><a href="#limits"><b>Read the limits</b><span>What we can and cannot claim, in plain words.</span></a></li>
-  </ol>
+
+  <div class="ov-sec"><h2>Explore</h2><p>Four places to start.</p></div>
+  <ul class="ov-cards">
+    <li><a href="#workbench"><svg class="ic" aria-hidden="true"><use href="#i-view"/></svg><b>Pick a case</b><span>Heat-map, both scores and the label for one test image.</span></a></li>
+    <li><a href="#chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><b>Ask the evidence</b><span>Answers with numbered sources for one case.</span></a></li>
+    <li><a href="#graph"><svg class="ic" aria-hidden="true"><use href="#i-graph"/></svg><b>Explore the graph</b><span>Search, expand and inspect the knowledge graph.</span></a></li>
+    <li><a href="#results"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><b>Check the results</b><span>What the adapter and graph added, with intervals.</span></a></li>
+  </ul>
+
+  <details class="ov-key"><summary>How to read the marks on these pages</summary>
+    <div class="layers" role="list">
+      <span class="lay" role="listitem" style="--c:var(--blue)">Blue bar: model score</span>
+      <span class="lay" role="listitem" style="--c:var(--amber)">Amber tick: threshold chosen on validation</span>
+      <span class="lay" role="listitem" style="--c:#ffea46">Heat-map: where the frozen baseline is sensitive, not a lesion outline</span>
+      <span class="lay" role="listitem" style="--c:var(--t-anatomy)">Graph relation: hand-built, not clinically verified</span>
+    </div>
+  </details>
+  <p class="ov-foot">Part 1 Md Mamunur Rashid Mamun · Part 2 Md Fahim · Part 3 Md Imamul Hasan · Yunnan University</p>
 </section>
 
 <!-- WORKBENCH (viewer layout: toolbar, series panel, viewport with corner annotations, side panel) -->
@@ -938,10 +993,10 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => re
 /* ledger */
 const dAUC = ciRow(ADAP,'AUC'), g = retr('Graph'), ag = retr('Agent evidence reranking'), RS = D.retr_stats;
 $('#ledger').innerHTML = [
-  ['Macro AUC, frozen → with adapter', `${f3(macro(BASE))} → ${f3(macro(ADAP))}`, `Paired 95% interval for the gain: ${f4(dAUC.paired_delta_low_95)} to ${f4(dAUC.paired_delta_high_95)}`],
-  ['Graph weight chosen for scoring', '0', 'Validation rejected graph fusion. The graph supplies evidence, not scores.'],
-  ['Retrieval MRR, graph → agent', `${f3(g.MRR)} → ${f3(ag.MRR)}`, `Gain ${f4(RS.MRR.mean_difference)}, 95% interval ${f4(RS.MRR.patient_bootstrap_95_low)} to ${f4(RS.MRR.patient_bootstrap_95_high)}, over ${ag.queries} scored images`],
-  ['Simple linear probe, same features', f3(D.probe.linear_auc), `Not worse than the adapter (${f3(D.probe.adapter_auc)}) in the same rerun. The gain comes from supervised training, not the adapter design.`]
+  ['Test AUC · frozen → adapter', `${f3(macro(BASE))} → ${f3(macro(ADAP))}`, `Gain, 95% interval: ${f4(dAUC.paired_delta_low_95)} to ${f4(dAUC.paired_delta_high_95)}`],
+  ['Graph weight in scoring', '0', 'Validation chose zero. The graph gives evidence, not scores.'],
+  ['Retrieval MRR · graph → agent', `${f3(g.MRR)} → ${f3(ag.MRR)}`, `Gain, 95% interval: ${f4(RS.MRR.patient_bootstrap_95_low)} to ${f4(RS.MRR.patient_bootstrap_95_high)} (${ag.queries} images)`],
+  ['Linear probe · same features', f3(D.probe.linear_auc), `The adapter reaches ${f3(D.probe.adapter_auc)} in the same rerun. No clear edge for the adapter.`]
 ].map(t => `<div><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="note">${t[2]}</div></div>`).join('');
 
 /* ---------- colour scale (cividis-like, colour-vision safe) ---------- */
@@ -1321,7 +1376,7 @@ $('#leak').textContent = D.leak.status==='passed' ? 'Test labels were shuffled a
     ['no','CL-6','The graph improves classification',`Validation chose graph weight ${D.config.graph_alpha}. The graph supplies evidence, not scores.`,'Not supported'],
     ['no','CL-7','The contradiction check catches errors',`It raised ${af.counter} flags on ${af.n_val} validation and ${af.n_test} test images, so only the support bonus changes the ranking.`,'Not shown']];
   const grp = (k, name) => { const rows = R.filter(r => r[0] === k); return `<div class="gh2">${si[k]}<span>${name}</span><span class="ct">${rows.length}</span></div>` +
-    rows.map(r => `<div class="row"><span class="id">${r[1]}</span>${si[k]}<div class="tt"><b>${r[2]}</b><span>${r[3]}</span></div><span class="lab">${r[4]}</span></div>`).join(''); };
+    rows.map(r => `<div class="row"><span class="id">${r[1]}</span>${si[k]}<div class="tt"><b>${r[2]}</b><span>${r[3]}</span></div><span class="pill ${r[0]}">${r[4]}</span></div>`).join(''); };
   $('#claims').innerHTML = grp('ok','Supported by our data') + grp('part','Partly supported') + grp('no','Not supported');
 })();
 /* ---------- sidebar: collapsible groups, counts, search ---------- */
