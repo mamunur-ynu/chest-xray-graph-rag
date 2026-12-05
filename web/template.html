@@ -1675,6 +1675,30 @@ kq.addEventListener('blur', () => setTimeout(() => { kd.hidden = true; }, 120));
 function bEnter() { if (!bl.init) { bl.init = true; D.classes.forEach(c => bAdd(c)); bl.x = svgB.clientWidth / 2; bl.y = svgB.clientHeight / 2; bl.fitAfter = true; bBuild(); bApply(); bInspect(); bHeat(); } else bApply(); }
 function bloomRedraw() {}
 const live = t => { const l = $('#live'); if (l) l.textContent = t; };
+/* Copy with honest feedback: "Copied" is shown only after the browser confirms the write. Async Clipboard API first, then a hidden-textarea fallback (insecure context, denied permission, unfocused document); if both fail the button says so and the live region announces it. A copy already in flight ignores extra clicks; a finished one restarts the reset timer. */
+function legacyCopy(text) {
+  const keep = document.activeElement, sel = document.getSelection(), range = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+  const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.setAttribute('aria-hidden', 'true');
+  t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.appendChild(t); let ok = false;
+  try { t.select(); t.setSelectionRange(0, text.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  t.remove(); if (range && sel) { sel.removeAllRanges(); sel.addRange(range); }
+  if (keep && keep.focus) keep.focus({preventScroll: true});
+  return ok;
+}
+async function writeClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) { try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* denied / unfocused: try the fallback */ } }
+  try { return legacyCopy(text); } catch (e) { return false; }
+}
+async function copyWithFeedback(btn, label, idle, text) {
+  if (btn.dataset.busy === '1') return;
+  btn.dataset.busy = '1'; clearTimeout(btn._copyT);
+  let ok = false; try { ok = await writeClipboard(text); } catch (e) { ok = false; }
+  label.textContent = ok ? 'Copied' : 'Copy failed'; btn.dataset.copy = ok ? 'ok' : 'fail';
+  live(ok ? 'Copied to clipboard' : 'Copy failed. Select the text and press Ctrl+C or Cmd+C.');
+  btn.dataset.busy = '0';
+  btn._copyT = setTimeout(() => { label.textContent = idle; delete btn.dataset.copy; }, ok ? 1500 : 3500);
+}
 bInspect();
 
 /* ---------- method + claims ---------- */
@@ -1781,7 +1805,7 @@ function chatAsk(text, qid) {
   typing = setTimeout(() => {
     const html = chatAnswer(qid || chatMatch(text)), tmp = document.createElement('div'); tmp.innerHTML = html;
     const fin = () => { a.innerHTML = `<div class="bub">${html}<div class="acts"><button type="button" data-act="pin">${'<svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>'}Pin to notes</button><button type="button" data-act="copy">${'<svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>'}Copy</button></div></div>`; sc.scrollTo({top: sc.scrollHeight});
-      a.querySelector('[data-act=pin]').addEventListener('click', () => notePin(text, plain(html))); a.querySelector('[data-act=copy]').addEventListener('click', e => { navigator.clipboard && navigator.clipboard.writeText(plain(html)); e.currentTarget.lastChild.textContent = 'Copied'; }); };
+      a.querySelector('[data-act=pin]').addEventListener('click', () => notePin(text, plain(html))); a.querySelector('[data-act=copy]').addEventListener('click', e => copyWithFeedback(e.currentTarget, e.currentTarget.lastChild, 'Copy', plain(html))); };
     if (RM.matches) return fin();
     /* reveal the answer word by word, like a streamed reply */
     const walker = document.createTreeWalker(tmp, NodeFilter.SHOW_TEXT), nodes = []; while (walker.nextNode()) nodes.push([walker.currentNode, walker.currentNode.nodeValue]); nodes.forEach(([n]) => n.nodeValue = '');
@@ -1806,7 +1830,7 @@ $('#chPrev').addEventListener('click', () => showCase((ci + D.cases.length - 1) 
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chatIn').value; $('#chatIn').value = ''; chatAsk(v); });
 $('#srcAll').addEventListener('change', e => { chatOn = new Set(e.target.checked ? chatSrc.map(x => x.n) : []); $$('#srcList .src').forEach(el => { const on = chatOn.has(+el.dataset.n); el.classList.toggle('off', !on); el.querySelector('input').checked = on; }); chatCounts(); chatGuide(); });
 document.addEventListener('click', e => { const b = e.target.closest('.cite'); if (!b) return; const el = $('#src' + b.dataset.n); if (!el) return; el.classList.add('open'); el.scrollIntoView({block:'nearest', behavior: RM.matches ? 'auto' : 'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
-$('#nCopy').addEventListener('click', e => { const lab = e.currentTarget.querySelector('span'); navigator.clipboard && navigator.clipboard.writeText(D.cases[ci].explanation); lab.textContent = 'Copied'; setTimeout(() => { lab.textContent = 'Copy case explanation'; }, 1500); });
+$('#nCopy').addEventListener('click', e => copyWithFeedback(e.currentTarget, e.currentTarget.querySelector('span'), 'Copy case explanation', D.cases[ci].explanation));
 $('#nDl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({case:D.cases[ci].id, target:D.cases[ci].target, sources:chatSrc.filter(x => chatOn.has(x.n)).map(x => ({n:x.n, title:x.title, kind:x.kind, text:x.body}))}, null, 1)], {type:'application/json'})); a.download = `case-${D.cases[ci].id}-evidence.json`; a.click(); });
 /* content pages rise into view as you scroll (product-page style) */
 let apIO = null;
