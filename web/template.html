@@ -1975,13 +1975,14 @@ showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); chatRebuild(
 /* global nav: flyouts, mobile menu, active state */
 (function(){
   const nav=$('#gnav'), btns=$$('.gn-b',nav), panels=$$('.gn-panel',nav), scrim=$('#gnScrim'), burger=$('#gnBurger'), menu=$('#gnMenu');
-  let hoverT=0;
-  function closePanels(){ btns.forEach(b=>b.setAttribute('aria-expanded','false')); panels.forEach(p=>{p.classList.remove('open'); setTimeout(()=>{ if(!p.classList.contains('open')) p.hidden=true; },260);}); scrim.classList.remove('open'); setTimeout(()=>{ if(!scrim.classList.contains('open')) scrim.hidden=true; },260); }
+  /* State rule: aria-expanded is the single source of truth. A pending open (rAF) is cancelled on close, and hide timers are cleared on reopen, so a close that lands before the next frame (fast tap, hidden tab) can never be undone by a stale callback. */
+  let hoverT=0, panelRaf=0, panelT=0, menuRaf=0, menuT=0;
+  function closePanels(){ cancelAnimationFrame(panelRaf); btns.forEach(b=>b.setAttribute('aria-expanded','false')); panels.forEach(p=>p.classList.remove('open')); scrim.classList.remove('open'); clearTimeout(panelT); panelT=setTimeout(()=>{ panels.forEach(p=>{ if(!p.classList.contains('open')) p.hidden=true; }); if(!scrim.classList.contains('open')) scrim.hidden=true; },260); }
   function openPanel(b){
     const p=document.getElementById(b.dataset.p);
     btns.forEach(x=>x.setAttribute('aria-expanded', x===b?'true':'false'));
     panels.forEach(q=>{ if(q!==p){ q.classList.remove('open'); q.hidden=true; } });
-    p.hidden=false; scrim.hidden=false; requestAnimationFrame(()=>{ p.classList.add('open'); scrim.classList.add('open'); });
+    clearTimeout(panelT); cancelAnimationFrame(panelRaf); p.hidden=false; scrim.hidden=false; panelRaf=requestAnimationFrame(()=>{ p.classList.add('open'); scrim.classList.add('open'); });
   }
   btns.forEach(b=>{
     b.addEventListener('click',()=>{ b.getAttribute('aria-expanded')==='true' ? closePanels() : openPanel(b); });
@@ -1991,12 +1992,12 @@ showCase(0); resetThr(); aucChart(); forest(); charts2(); tables(); chatRebuild(
   nav.addEventListener('mouseenter',()=>clearTimeout(hoverT));
   scrim.addEventListener('click',closePanels);
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ const wasMenu=!menu.hidden, wasPanel=btns.find(b=>b.getAttribute('aria-expanded')==='true'); if(wasMenu) closeMenu(); closePanels(); if(wasMenu) burger.focus(); else if(wasPanel) wasPanel.focus(); } });
-  function closeMenu(){ burger.setAttribute('aria-expanded','false'); menu.classList.remove('open'); setTimeout(()=>{ if(!menu.classList.contains('open')) menu.hidden=true; },300); document.body.style.overflow=''; }
+  function closeMenu(){ cancelAnimationFrame(menuRaf); burger.setAttribute('aria-expanded','false'); menu.classList.remove('open'); clearTimeout(menuT); menuT=setTimeout(()=>{ if(burger.getAttribute('aria-expanded')!=='true') menu.hidden=true; },300); document.body.style.overflow=''; }
   burger.addEventListener('click',()=>{
     if(burger.getAttribute('aria-expanded')==='true') return closeMenu();
-    closePanels(); burger.setAttribute('aria-expanded','true'); menu.hidden=false;
+    closePanels(); clearTimeout(menuT); cancelAnimationFrame(menuRaf); burger.setAttribute('aria-expanded','true'); menu.hidden=false;
     $$('.gm-in a,.gm-h',menu).forEach((el,i)=>el.style.transitionDelay=(i*0.03)+'s');
-    requestAnimationFrame(()=>menu.classList.add('open')); document.body.style.overflow='hidden';
+    menuRaf=requestAnimationFrame(()=>menu.classList.add('open')); document.body.style.overflow='hidden';
   });
   $$('a',nav).forEach(a=>a.addEventListener('click',()=>{ closePanels(); if(!menu.hidden) closeMenu(); }));
   addEventListener('resize',()=>{ if(innerWidth>833 && !menu.hidden) closeMenu(); });
