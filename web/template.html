@@ -548,7 +548,7 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
 .nl-act button{display:flex;align-items:center;gap:10px;border:1px solid var(--nl-line);background:var(--nl-pan);color:var(--nl-ink);border-radius:12px;padding:10px 12px;font:500 12.5px var(--body);cursor:pointer;text-align:left}
 .nl-act button:hover{background:var(--nl-hov)} .nl-act .ic{width:16px;height:16px;color:var(--nl-acc)} .nl-act .dn{transform:rotate(180deg)}
 .nlm :focus-visible{outline:2px solid var(--nl-acc);outline-offset:2px}
-@media(max-width:1280px){.nl-grid{grid-template-columns:250px minmax(0,1fr)}.nl-studio{display:none}}
+@media(max-width:1280px){.nl-grid{grid-template-columns:250px minmax(0,1fr);height:auto}main>section.nlm.active{height:auto}.nl-chat{min-height:70vh}.nl-studio{grid-column:1/-1;min-height:220px}}
 @media(max-width:1099px){main>section.nlm.active{height:auto}.nl-grid{grid-template-columns:minmax(0,1fr);height:auto}.nl-src{max-height:260px}.nl-chat{min-height:70vh}}
 .o-link{font:500 12px var(--body);color:var(--o-acc);text-decoration:none} .o-link:hover{text-decoration:underline}
 
@@ -858,6 +858,7 @@ body[data-page="overview"] .ovhero{display:block}
 @media(max-width:420px){.nl-case{min-width:0;max-width:100%}.nl-case select{min-width:0;flex:1 1 auto;max-width:170px;text-overflow:ellipsis}.nl-case button{flex:0 0 30px}.nl-chat header,.nl-chat .nl-h{flex-wrap:wrap}}
 .ohif .tabs button{padding:9px 7px;font-size:12.5px}.ohif .tabs button kbd{display:none}
 .ohif .frow{grid-template-columns:minmax(88px,1.2fr) 72px minmax(0,1.6fr) minmax(0,1.6fr);gap:8px}.ohif .frow>:first-child{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:600px){.bl-bar{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);gap:2px}.bl-bar i{display:none}.bl-bar button{padding:0 9px;min-width:30px}}
 </style>
 </head>
 <body>
