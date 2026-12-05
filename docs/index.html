@@ -864,6 +864,11 @@ body[data-page="overview"] .ovhero{display:block}
 :root{--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
 body{font-family:var(--body)}
 select,input,textarea{font-family:inherit}
+/* type: Times New Roman for reading text; the sans stack (--hl) stays on headings, nav, buttons, links, labels, badges and form controls */
+:root{--hl:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--tnr:"Times New Roman",Times,"Liberation Serif","Nimbus Roman",serif;--body:var(--tnr);--sf:var(--tnr);--display:var(--hl);--mono:var(--tnr)}
+.ap,.ohif,.bloom,.nlm,.ovhero,.pghead{--sf:var(--tnr);--body:var(--tnr);--mono:var(--tnr);font-family:var(--tnr)}
+body,input,select,textarea,svg text{font-family:var(--tnr)}
+html body :is(h1,h2,h3,h4,h5,h6,summary,button,.btn,a,label,th,nav,nav *,.gnav,.gnav *,input,select,textarea,kbd,[role=tab],[role=button],[role=menuitem],.tl,.tl *,.hv-b,.hv-cta *,.fc-k,.fc-l,.fc b,.ap-eyebrow,.eyebrow,.big,.ledger b,.ll .id,.pager,.pager *,.bl-bar,.bl-bar *,.ohif button,.nlm button,.bloom button,.ov-cards b,.t1,.t2,.ov.tl,.chip,.pill,span.k,span.n,div.t,div.n,div.k,div.h,.sr,.bl-h,.o-h,.pr-eye,.role,.ct,.nl-cnt,.gt,.lay,.tp_,.fp_,.fn_,.tn_,.ori,:not(p,li,td)>b){font-family:var(--hl)!important}
 </style>
 </head>
 <body>
@@ -1005,8 +1010,8 @@ select,input,textarea{font-family:inherit}
         <rect x="90" y="40" width="340" height="300" rx="30" fill="#0e1f4d" stroke="#3a4f8f" stroke-width="2"/><ellipse cx="300" cy="150" rx="90" ry="70" fill="url(#th1)"/><ellipse cx="190" cy="120" rx="60" ry="46" fill="url(#th1)" opacity=".7"/></svg></article>
     <article class="tile t-light"><h2>Graph explorer</h2><p>Search 46 nodes and 97 relations. Expand, filter, inspect.</p>
       <div class="tl"><a href="#graph">Open the explorer ›</a><a href="#method">How it works ›</a></div>
-      <svg viewBox="0 0 520 260" aria-hidden="true"><g stroke="#b9bec9" stroke-width="2.5" stroke-linecap="round"><path d="M150 120L260 80M260 80L380 110M260 80L320 190M150 120L320 190M380 110L320 190M150 120L200 230M320 190L200 230"/></g>
-        <g fill="#f79767"><circle cx="150" cy="120" r="30"/><circle cx="260" cy="80" r="30"/><circle cx="380" cy="110" r="30"/><circle cx="320" cy="190" r="30"/></g><circle cx="200" cy="230" r="20" fill="#57c7e3"/><circle cx="440" cy="200" r="18" fill="#8dcc93"/></svg></article>
+      <svg viewBox="0 0 520 260" aria-hidden="true"><g stroke="#b9bec9" stroke-width="2.5" stroke-linecap="round"><path d="M150 120L260 80M260 80L380 110M260 80L320 190M150 120L320 190M380 110L320 190M150 120L210 196M320 190L210 196"/></g>
+        <g fill="#f79767"><circle cx="150" cy="120" r="30"/><circle cx="260" cy="80" r="30"/><circle cx="380" cy="110" r="30"/><circle cx="320" cy="190" r="30"/></g><circle cx="210" cy="196" r="20" fill="#57c7e3"/><circle cx="440" cy="200" r="18" fill="#8dcc93"/></svg></article>
   </div>
   <section class="promo" aria-labelledby="prT">
     <p class="pr-eye">What we found</p>
