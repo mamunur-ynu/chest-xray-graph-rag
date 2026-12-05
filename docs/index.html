@@ -477,7 +477,7 @@ main>section.bloom.active{display:block;height:var(--hh,auto);min-height:560px;b
 .bl-hint{position:absolute;left:50%;bottom:68px;translate:-50% 0;font:500 11.5px var(--body);color:var(--bl-mut);pointer-events:none;text-align:center;width:max-content;max-width:calc(100% - 40px)}
 .bloom :focus-visible{outline:2px solid #0066cc;outline-offset:2px}
 @media(max-width:1099px){main>section.bloom.active{height:auto}.bl-canvas{height:78vh;min-height:520px}}
-@media(max-width:860px){.bl-legend{display:none}.bl-insp{top:auto;bottom:128px;left:12px;right:12px;width:auto;max-height:34%}.bl-hint{display:none}}
+@media(max-width:860px){.bl-canvas{min-height:640px}.bl-legend{display:none}.bl-insp{top:auto;bottom:128px;left:12px;right:12px;width:auto;max-height:34%}.bl-hint{display:none}}
 
 /* =====================================================================
    EVIDENCE-CHAT LAYOUT: three rounded panels (sources with checkboxes |
@@ -490,7 +490,7 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
 .nl-grid{display:grid;grid-template-columns:292px minmax(0,1fr) 288px;gap:12px;height:100%;padding:12px}
 .nl-src,.nl-chat,.nl-studio{background:var(--nl-pan);border-radius:16px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
 .nl-ph,.nl-ch{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
-.nl-ph h3,.nl-ch h3{font:500 15px 'Google Sans','Inter',sans-serif;letter-spacing:0;color:var(--nl-ink)}
+.nl-ph h3,.nl-ch h3{font:500 15px var(--sf);letter-spacing:0;color:var(--nl-ink)}
 .nl-cnt{font:500 12px var(--body);color:var(--nl-mut)}
 .nl-all{display:flex;justify-content:space-between;align-items:center;margin:0 10px;padding:8px 10px;border-radius:10px;font-size:13px;color:var(--nl-mut);cursor:pointer}
 .nl-all:hover{background:var(--nl-hov)}
@@ -508,13 +508,13 @@ main>section.nlm.active{display:block;height:var(--hh,auto);min-height:560px;bac
 .src.open .b{display:block;animation:fadein .25s ease both}
 .src.off .t,.src.off .k{opacity:.45}
 .nl-case{display:flex;align-items:center;gap:4px}
-.nl-case button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--nl-mut);font-size:18px;cursor:pointer} .nl-case button:hover{background:var(--nl-hov)}
+.nl-case button{width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--nl-mut);font:18px var(--sf);cursor:pointer} .nl-case button:hover{background:var(--nl-hov)}
 .nl-case select{border:1px solid var(--nl-line);background:var(--nl-pan);color:var(--nl-ink);border-radius:999px;padding:6px 12px;font:500 13px var(--body)}
 .nl-scroll{flex:1;overflow:auto;padding:4px 0 12px}
 .nl-scroll>*{max-width:760px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
 .nl-guide{background:var(--nl-hov);border-radius:20px;padding:18px 20px;margin-top:8px;margin-bottom:6px;width:calc(100% - 44px);padding-left:20px;padding-right:20px;animation:rise .5s var(--ease) both}
 .nl-guide .gt{display:flex;align-items:center;gap:8px;font:500 12px var(--body);color:var(--nl-mut);margin-bottom:6px}
-.nl-guide h2{font:500 20px 'Google Sans','Inter',sans-serif;letter-spacing:-.01em;margin-bottom:8px}
+.nl-guide h2{font:500 20px var(--sf);letter-spacing:-.01em;margin-bottom:8px}
 .nl-guide p{font-size:14px;line-height:1.65}
 .nl-topics{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .nl-topics span{border:1px solid var(--nl-line);background:var(--nl-pan);border-radius:999px;padding:3px 11px;font-size:12px;color:var(--nl-mut)}
@@ -858,7 +858,12 @@ body[data-page="overview"] .ovhero{display:block}
 @media(max-width:420px){.nl-case{min-width:0;max-width:100%}.nl-case select{min-width:0;flex:1 1 auto;max-width:170px;text-overflow:ellipsis}.nl-case button{flex:0 0 30px}.nl-chat header,.nl-chat .nl-h{flex-wrap:wrap}}
 .ohif .tabs button{padding:9px 7px;font-size:12.5px}.ohif .tabs button kbd{display:none}
 .ohif .frow{grid-template-columns:minmax(88px,1.2fr) 72px minmax(0,1.6fr) minmax(0,1.6fr);gap:8px}.ohif .frow>:first-child{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:480px){#srcCount{display:none}}
 @media(max-width:600px){.bl-bar{flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);gap:2px}.bl-bar i{display:none}.bl-bar button{padding:0 9px;min-width:30px}}
+/* one type stack site-wide: footer, form controls and the palette used Inter-first while pages used the SF stack */
+:root{--body:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif}
+body{font-family:var(--body)}
+select,input,textarea{font-family:inherit}
 </style>
 </head>
 <body>
@@ -1451,9 +1456,10 @@ function labData() { const m = $('#labModel').value, k = +$('#labCls').value, ke
   const order = s.map((v,i)=>i).sort((a,b)=>s[b]-s[a]); const P = y.reduce((a,b)=>a+b,0), Nn = y.length-P; let tp=0, fp=0; const roc = [[0,0]];
   order.forEach(i => { if (y[i]) tp++; else fp++; roc.push([fp/Nn, tp/P]); });
   return labCache[key] = {s, y, roc, auc: auc(s,y), P, Nn, thr: D.thr[m][k]}; }
-function resetThr() { const d = labData(); $('#thr').value = d.thr; drawLab(); }
+let thrExact = null; /* the slider snaps to its 0.005 step; keep the exact validation threshold until the user moves it */
+function resetThr() { const d = labData(); thrExact = d.thr; $('#thr').value = d.thr; drawLab(); }
 function drawLab() {
-  const d = labData(), t = +$('#thr').value; $('#thrV').textContent = t.toFixed(3);
+  const d = labData(), t = thrExact !== null ? thrExact : +$('#thr').value; $('#thrV').textContent = t.toFixed(3);
   let tp=0, fp=0, fn=0, tn=0; d.s.forEach((v,i) => { const p = v >= t, y = d.y[i]; if (p&&y) tp++; else if (p&&!y) fp++; else if (!p&&y) fn++; else tn++; });
   const prec = tp+fp ? tp/(tp+fp) : 0, rec = tp/(tp+fn), spec = tn/(tn+fp), f1 = prec+rec ? 2*prec*rec/(prec+rec) : 0;
   $('#cm').innerHTML = `<div class="h"></div><div class="h">Radiologist positive</div><div class="h">Radiologist negative</div>
@@ -1478,7 +1484,7 @@ function drawLab() {
   el('rect',{x:HW-170,y:10,width:10,height:10,fill:css('--amber')},hs); txt(hs,{x:HW-155,y:19,'font-size':11},`radiologist positive (${d.P})`);
   el('rect',{x:HW-170,y:26,width:10,height:10,fill:css('--blue')},hs); txt(hs,{x:HW-155,y:35,'font-size':11},`radiologist negative (${d.Nn})`);
 }
-$('#labModel').addEventListener('change', resetThr); $('#labCls').addEventListener('change', resetThr); $('#thr').addEventListener('input', drawLab); $('#thrReset').addEventListener('click', resetThr);
+$('#labModel').addEventListener('change', resetThr); $('#labCls').addEventListener('change', resetThr); $('#thr').addEventListener('input', () => { thrExact = null; drawLab(); }); $('#thrReset').addEventListener('click', resetThr);
 
 /* ---------- results ---------- */
 function axes(svg, W, H, m, y0, y1, n, fmt) { for (let i=0;i<=n;i++) { const v=y0+(y1-y0)*i/n, y=H-m.b-(H-m.t-m.b)*i/n; el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:css('--line')},svg); txt(svg,{x:m.l-6,y:y+4,'text-anchor':'end','font-size':10.5,class:'m'},fmt(v)); } }
@@ -1593,8 +1599,14 @@ const bHeat = () => { bl.alpha = 1; bSim(); };
 function bFit(anim = true) {
   const ns = bVisible(); if (!ns.length) { bl.k = 1; bl.x = svgB.clientWidth / 2; bl.y = svgB.clientHeight / 2; return bApply(); }
   const xs = ns.map(n => n.x), ys = ns.map(n => n.y), minx = Math.min(...xs) - 70, maxx = Math.max(...xs) + 70, miny = Math.min(...ys) - 60, maxy = Math.max(...ys) + 80;
-  const W = svgB.clientWidth, H = svgB.clientHeight, k = Math.max(.25, Math.min(1.3, Math.min(W / (maxx - minx), H / (maxy - miny)) * .9));
-  const to = {k, x:W / 2 - (minx + maxx) / 2 * k, y:H / 2 - (miny + maxy) / 2 * k}, from = {k:bl.k, x:bl.x, y:bl.y}, t0 = performance.now();
+  // On phones the inspector and toolbar overlay the canvas: fit the scene into the space they leave free.
+  let top = 0, bot = 0;
+  if (window.innerWidth <= 860) {
+    const R = svgB.getBoundingClientRect(), sb = $('.bl-search').getBoundingClientRect(), ins = $('#kgcard').getBoundingClientRect(), bar = $('.bl-bar').getBoundingClientRect();
+    if (R.height > 0) { top = Math.max(0, sb.bottom - R.top + 8); bot = Math.max(0, R.bottom - Math.min(ins.height ? ins.top : 1e9, bar.top) + 8); if (svgB.clientHeight - top - bot < 160) top = bot = 0; }
+  }
+  const W = svgB.clientWidth, H = svgB.clientHeight - top - bot, k = Math.max(.25, Math.min(1.3, Math.min(W / (maxx - minx), H / (maxy - miny)) * .9));
+  const to = {k, x:W / 2 - (minx + maxx) / 2 * k, y:top + H / 2 - (miny + maxy) / 2 * k}, from = {k:bl.k, x:bl.x, y:bl.y}, t0 = performance.now();
   if (!anim || RM.matches) { Object.assign(bl, to); return bApply(); }
   (function st(now) { const u = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - u, 3); bl.k = from.k + (to.k - from.k) * e; bl.x = from.x + (to.x - from.x) * e; bl.y = from.y + (to.y - from.y) * e; bApply(); if (u < 1) requestAnimationFrame(st); })(t0);
 }
@@ -1794,8 +1806,8 @@ $('#chPrev').addEventListener('click', () => showCase((ci + D.cases.length - 1) 
 $('#chatForm').addEventListener('submit', e => { e.preventDefault(); const v = $('#chatIn').value; $('#chatIn').value = ''; chatAsk(v); });
 $('#srcAll').addEventListener('change', e => { chatOn = new Set(e.target.checked ? chatSrc.map(x => x.n) : []); $$('#srcList .src').forEach(el => { const on = chatOn.has(+el.dataset.n); el.classList.toggle('off', !on); el.querySelector('input').checked = on; }); chatCounts(); chatGuide(); });
 document.addEventListener('click', e => { const b = e.target.closest('.cite'); if (!b) return; const el = $('#src' + b.dataset.n); if (!el) return; el.classList.add('open'); el.scrollIntoView({block:'nearest', behavior: RM.matches ? 'auto' : 'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
-$('#nCopy').addEventListener('click', e => { navigator.clipboard && navigator.clipboard.writeText(D.cases[ci].explanation); e.currentTarget.querySelector('span').textContent = 'Copied'; setTimeout(() => { e.currentTarget.querySelector('span').textContent = 'Copy case explanation'; }, 1500); });
-$('#nDl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({case:D.cases[ci].id, target:D.cases[ci].target, sources:chatSrc.map(x => ({n:x.n, title:x.title, kind:x.kind, text:x.body}))}, null, 1)], {type:'application/json'})); a.download = `case-${D.cases[ci].id}-evidence.json`; a.click(); });
+$('#nCopy').addEventListener('click', e => { const lab = e.currentTarget.querySelector('span'); navigator.clipboard && navigator.clipboard.writeText(D.cases[ci].explanation); lab.textContent = 'Copied'; setTimeout(() => { lab.textContent = 'Copy case explanation'; }, 1500); });
+$('#nDl').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({case:D.cases[ci].id, target:D.cases[ci].target, sources:chatSrc.filter(x => chatOn.has(x.n)).map(x => ({n:x.n, title:x.title, kind:x.kind, text:x.body}))}, null, 1)], {type:'application/json'})); a.download = `case-${D.cases[ci].id}-evidence.json`; a.click(); });
 /* content pages rise into view as you scroll (product-page style) */
 let apIO = null;
 
