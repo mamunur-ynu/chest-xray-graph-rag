@@ -1,0 +1,40 @@
+{
+ "rules": {
+  "Blunted costophrenic angle": "blunt\\w*[^.]{0,40}(?:costophrenic|angle|sulc)|(?:costophrenic|sulc)[^.]{0,40}blunt",
+  "Volume loss": "volume loss|loss of volume|(?:lobe|lobar|lung) collapse|collapse of",
+  "Elevated hemidiaphragm": "elevat\\w+ (?:of )?(?:the )?(?:right |left )?hemi-?diaphragm|hemi-?diaphragm (?:is |remains )?(?:\\w+ )?elevat",
+  "Mediastinal shift": "(?:mediastinal|tracheal) (?:shift|deviation)|shift of the (?:mediastin|trache|heart)",
+  "Kerley B lines": "kerley|septal (?:lines|thickening)",
+  "Peribronchial cuffing": "cuffing|peribronchial thickening",
+  "Upper lobe vascular redistribution": "cephali[sz]|vascular redistribution|upper lobe (?:vascular|venous)",
+  "Enlarged cardiac silhouette": "enlarged (?:cardiac|heart|cardiomediastinal)|cardiac enlargement|enlargement of (?:the )?(?:cardiac|heart)|(?:cardiac silhouette|heart) (?:is |remains |appears )?(?:\\w+ )?enlarged",
+  "Air bronchogram": "air bronchogram",
+  "Silhouette sign": "silhouetting|obscur\\w+[^.]{0,40}(?:hemidiaphragm|heart border|cardiac border|diaphragm|costophrenic)",
+  "Ground-glass opacity": "ground.?glass|hazy opaci",
+  "Pleural thickening": "pleural thickening",
+  "Widened mediastinal contour": "widen\\w+[^.]{0,25}mediastin|mediastin\\w+[^.]{0,20}widen",
+  "Pulmonary nodule": "(?:lung|pulmonary|lobe|calcified|cm|mm)[^.]{0,25}nodule|nodule",
+  "Pulmonary mass": "(?:lung|pulmonary|lobe|hilar|cm)[^.]{0,25}\\bmass\\b",
+  "Cortical break": "fracture"
+ },
+ "keep": [
+  "Enlarged cardiac silhouette",
+  "Blunted costophrenic angle",
+  "Cortical break",
+  "Elevated hemidiaphragm",
+  "Pleural thickening",
+  "Pulmonary nodule",
+  "Ground-glass opacity",
+  "Volume loss",
+  "Widened mediastinal contour",
+  "Silhouette sign",
+  "Pulmonary mass",
+  "Mediastinal shift",
+  "Upper lobe vascular redistribution",
+  "Air bronchogram",
+  "Kerley B lines",
+  "Peribronchial cuffing"
+ ],
+ "negation_before": "\\b(?:no|without|negative for|free of|resolved|resolution of|not|rule out|exclude|absence of)\\b[^.;]{0,70}$",
+ "negation_after": "^[^.;]{0,30}\\b(?:has resolved|have resolved|is not seen|not identified|not visualized|is excluded)\\b"
+}

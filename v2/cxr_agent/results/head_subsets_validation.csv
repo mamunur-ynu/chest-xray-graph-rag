@@ -1,0 +1,16 @@
+heads,n,val_auc
+med_labels+med_reports+rad_labels,3,0.8272008885800124
+med_labels+rad_labels,2,0.826579417751463
+med_labels+med_reports+rad_labels+rad_reports,4,0.8263864698664609
+med_reports+rad_labels,2,0.8260588124403535
+med_labels+med_reports+rad_reports,3,0.8251652622340687
+med_labels+rad_labels+rad_reports,3,0.8249230957994975
+med_labels+rad_reports,2,0.8247583804983492
+med_reports+rad_labels+rad_reports,3,0.8234570740559436
+med_labels,1,0.8217883670169266
+med_reports+rad_reports,2,0.8208981608016226
+med_labels+med_reports,2,0.820505864117612
+med_reports,1,0.8154724677329345
+rad_labels,1,0.8143951702190424
+rad_labels+rad_reports,2,0.8134292332671842
+rad_reports,1,0.8049633780022851

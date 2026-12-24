@@ -1,0 +1,12 @@
+[project]
+name = "cxragent"
+version = "1.2.0"
+description = "Chest X-ray research system: classify, retrieve similar reported cases, check, answer or refer"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "scipy", "scikit-learn", "torch"]
+
+[tool.setuptools]
+packages = ["cxragent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

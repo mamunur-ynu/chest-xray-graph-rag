@@ -1,0 +1,21 @@
+finding,affirmed_reports,pattern
+Volume loss,3206,volume loss|low lung volumes?|collapse
+Blunted costophrenic angle,1151,blunt\w*
+Cortical break,1090,fractur
+Enlarged cardiac silhouette,1054,enlarged (?:cardiac|heart)|cardiac enlargement|(?:cardiac silhouette|heart) (?:is |remains )?(?:\w+ )?enlarged
+Pulmonary nodule,991,nodul
+Elevated hemidiaphragm,601,elevat\w+ (?:of )?(?:the )?(?:right |left )?hemidiaphragm
+Pleural thickening,589,pleural thickening
+Ground-glass opacity,572,ground.?glass|hazy|haz(?:e|iness)
+Silhouette sign,533,silhouett\w+ of|obscur\w+
+Pulmonary mass,507,\bmass\b
+Upper lobe vascular redistribution,425,cephaliz|redistribution|vascular (?:congestion|engorgement|prominence)
+Widened mediastinal contour,238,widen\w+ (?:of the )?(?:\w+ )?mediastin|mediastinal widening
+Mediastinal shift,174,(?:mediastinal|tracheal) shift|shift of the (?:mediastin|trache)
+Air bronchogram,158,air bronchogram
+Kerley B lines,152,kerley|septal (?:lines|thickening)
+Peribronchial cuffing,142,cuffing|peribronchial
+Deep sulcus sign,35,deep sulcus
+Visceral pleural line,24,pleural line
+Meniscus sign,6,meniscus
+Absent peripheral lung markings,0,absen\w+ (?:of )?lung markings

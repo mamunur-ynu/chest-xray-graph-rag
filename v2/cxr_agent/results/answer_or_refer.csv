@@ -1,0 +1,37 @@
+name,value,lo,hi,data,limits
+adapter|answered,0.501980198019802,0.4558783289435177,0.5460019607843137,CheXpert test,limits as they are
+adapter|kept_sensitivity,0.9326958874458875,0.9031236333361423,0.9592799544876972,CheXpert test,limits as they are
+adapter|kept_specificity,0.978081648441643,0.9655791528774101,0.9883876535131549,CheXpert test,limits as they are
+adapter|error_when_answered,0.07297830374753451,0.049584731200392765,0.09978892622166595,CheXpert test,limits as they are
+final|answered,0.5386138613861386,0.497029702970297,0.5805929611650484,CheXpert test,limits as they are
+final|kept_sensitivity,0.9227494588744589,0.8944287804945795,0.9484932302370774,CheXpert test,limits as they are
+final|kept_specificity,0.9816541222788328,0.9715843502999139,0.9906822509447274,CheXpert test,limits as they are
+final|error_when_answered,0.06985294117647059,0.04936014625228519,0.09286019246408239,CheXpert test,limits as they are
+final minus adapter|answered,0.036633663366336666,0.012787684729064004,0.061764705882352944,CheXpert test,limits as they are
+final minus adapter|kept_sensitivity,-0.009946428571428578,-0.034612415830037394,0.01426197402127271,CheXpert test,limits as they are
+final minus adapter|kept_specificity,0.003572473837189727,-0.006815445511256702,0.015005513488988119,CheXpert test,limits as they are
+final minus adapter|error_when_answered,-0.003125362571063925,-0.02291472157275211,0.01670082956506778,CheXpert test,limits as they are
+adapter|answered,0.5540553211439287,0.5388059959662266,0.5702920053402915,NIH test list,limits as they are
+adapter|kept_sensitivity,0.8962987268091807,0.8851661354632943,0.9053993890202592,NIH test list,limits as they are
+adapter|kept_specificity,0.928894721820647,0.9234887651150849,0.9341354009123568,NIH test list,limits as they are
+adapter|error_when_answered,0.13579567890788063,0.12599541983486967,0.14655063184878994,NIH test list,limits as they are
+final|answered,0.6036646350992343,0.5905818219886351,0.6159990705556223,NIH test list,limits as they are
+final|kept_sensitivity,0.8765213038998969,0.8639955242729673,0.8876001116359435,NIH test list,limits as they are
+final|kept_specificity,0.9443197668972122,0.9390305312493697,0.9498321495558185,NIH test list,limits as they are
+final|error_when_answered,0.09834707534592335,0.08979738293676681,0.10657636729910218,NIH test list,limits as they are
+final minus adapter|answered,0.049609313955305545,0.04140788413243372,0.05895555432080063,NIH test list,limits as they are
+final minus adapter|kept_sensitivity,-0.01977742290928375,-0.028187958508994613,-0.012043675458094769,NIH test list,limits as they are
+final minus adapter|kept_specificity,0.01542504507656517,0.012358087362497267,0.018665629111796894,NIH test list,limits as they are
+final minus adapter|error_when_answered,-0.03744860356195728,-0.042327655926925674,-0.032439095219776996,NIH test list,limits as they are
+adapter|answered,0.40949367088607597,0.39695300315843485,0.42466641481023315,NIH test list,scores shifted to this data set
+adapter|kept_sensitivity,0.9593393828537978,0.9528389593834826,0.9645268784691124,NIH test list,scores shifted to this data set
+adapter|kept_specificity,0.8963796424180497,0.8882568718705788,0.9044897400277083,NIH test list,scores shifted to this data set
+adapter|error_when_answered,0.2397389661686416,0.2208677156970301,0.25867626358894263,NIH test list,scores shifted to this data set
+final|answered,0.4759493670886076,0.46427345186623364,0.4880507086567963,NIH test list,scores shifted to this data set
+final|kept_sensitivity,0.9631237056066336,0.9573668630021337,0.9677247373332638,NIH test list,scores shifted to this data set
+final|kept_specificity,0.8873099881360591,0.8773957452202157,0.8961782758149002,NIH test list,scores shifted to this data set
+final|error_when_answered,0.22412660887838193,0.20645588089219558,0.24334173740839224,NIH test list,scores shifted to this data set
+final minus adapter|answered,0.06645569620253161,0.058535543012709246,0.07392724230569012,NIH test list,scores shifted to this data set
+final minus adapter|kept_sensitivity,0.0037843227528358003,-0.00047669548661982686,0.0077461008732017025,NIH test list,scores shifted to this data set
+final minus adapter|kept_specificity,-0.00906965428199058,-0.012080842175130358,-0.0064626144310561615,NIH test list,scores shifted to this data set
+final minus adapter|error_when_answered,-0.01561235729025967,-0.020392473540403667,-0.010913373718364053,NIH test list,scores shifted to this data set

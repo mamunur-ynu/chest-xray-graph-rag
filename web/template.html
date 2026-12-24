@@ -1717,7 +1717,6 @@ $('#flow').innerHTML = [
 $('#can').innerHTML = [
   `Adding a small adapter to the frozen MedCLIP features raises macro test AUC from ${f3(macro(BASE))} to ${f3(macro(ADAP))}, and the bootstrap interval for the gain excludes zero.`,
   `The adapter fixes the weakest baseline finding: Cardiomegaly AUC ${f3(M('test',BASE,'Cardiomegaly').AUC)} to ${f3(M('test',ADAP,'Cardiomegaly').AUC)}. It lowers Atelectasis, ${f3(M('test',BASE,'Atelectasis').AUC)} to ${f3(M('test',ADAP,'Atelectasis').AUC)}.`,
-  `Agent evidence reranking improves pathology retrieval over plain graph retrieval (MRR ${f3(g.MRR)} to ${f3(ag.MRR)}).`,
   'Every selection (adapter epoch, thresholds, fusion weights) was made on validation data only.',
   'Train, validation and test share no patients.'].map(t=>`<li>${t}</li>`).join('');
 $('#leak').textContent = D.leak.status==='passed' ? 'Test labels were shuffled at random and the whole pipeline rerun. The adapter weights, chosen epoch, fusion weights and thresholds came out identical, so test labels cannot influence any selection. Checked: ' + D.leak.selection_fields_checked.join(', ') + '.' : 'Leakage check did not pass.';
@@ -1732,8 +1731,9 @@ $('#leak').textContent = D.leak.status==='passed' ? 'Test labels were shuffled a
   const R = [
     ['ok','CL-1','The adapter raises macro test AUC',`${f3(macro(BASE))} → ${f3(macro(ADAP))}. The paired 95% interval for the gain excludes zero.`,'Supported'],
     ['ok','CL-2','Train, validation and test share no patients',`The label-shuffle leakage check ${D.leak.status === 'passed' ? 'passed' : 'did not pass'}: all selections came out identical.`,'Supported'],
-    ['part','CL-3','Agent evidence reranking improves retrieval',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)}, permutation p ${rs.MRR.permutation_p_two_sided.toFixed(3)}. Hit@1 is better for ${h1.agent_better} images and worse for ${h1.graph_better}; Hit@3 and Hit@5 do not change clearly.`,'Partly'],
+    ['no','CL-3','The graph and the agent improve retrieval',`MRR ${f3(g.MRR)} → ${f3(ag.MRR)} against the graph alone, but a later audit found that a fixed list that ignores the image reaches 0.386. We withdrew this claim. <a href="https://github.com/mamunur-ynu/chest-xray-graph-rag/blob/main/v2/results_notes/Retrieval_Audit_and_PreDeclared_Plan.md">Read the audit</a>.`,'Withdrawn'],
     ['part','CL-4','The knowledge graph is medically accurate',`Hand-built. ${sc.checked} of ${sc.total} relations were spot-checked against web sources by students. No clinician has reviewed it.`,'Partly'],
+    ['ok','CL-8','A second system works better, also at a hospital it had never seen',`Macro AUC at Indiana University: 0.935, first adapter 0.921. This site shows the first system. <a href="https://github.com/mamunur-ynu/chest-xray-graph-rag/blob/main/v2/README.md">Second system</a>.`,'Supported'],
     ['no','CL-5','The adapter design beats simple supervised training',`A linear probe on the same frozen features scores ${f3(D.probe.linear_auc)}, not lower than the adapter.`,'Not supported'],
     ['no','CL-6','The graph improves classification',`Validation chose graph weight ${D.config.graph_alpha}. The graph supplies evidence, not scores.`,'Not supported'],
     ['no','CL-7','The contradiction check catches errors',`It raised ${af.counter} flags on ${af.n_val} validation and ${af.n_test} test images, so only the support bonus changes the ranking.`,'Not shown']];
@@ -1926,7 +1926,7 @@ $('#factModel').textContent = 'Frozen MedCLIP (133.3 M parameters, none trained)
 $('#factRes').innerHTML = [
   `Macro AUC ${f3(macro(BASE))} (frozen) → ${f3(macro(ADAP))} (adapter).`,
   `Graph weight for scoring: ${nm('graph_alpha')}. The graph supplies evidence, not scores.`,
-  `Pathology retrieval MRR ${f3(g.MRR)} (graph) → ${f3(ag.MRR)} (agent reranking).`,
+  `Pathology retrieval MRR ${f3(g.MRR)} (graph) → ${f3(ag.MRR)} (agent reranking); a fixed list that ignores the image reaches 0.386, so no gain is claimed.`,
   `Intervals are patient-level bootstraps (${nm('bootstrap_reps')} resamples).`].map(s => `<li>${s}</li>`).join('');
 $('#factWeak').innerHTML = [
   `Only ${nm('n_test')} test images, so per-finding numbers are noisy.`,

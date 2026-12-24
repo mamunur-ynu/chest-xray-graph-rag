@@ -4,7 +4,7 @@ Deep Learning Principles and Practice, School of Software and Artificial Intelli
 
 **Live demo:** https://mamunur-ynu.github.io/chest-xray-graph-rag/ (GitHub Pages, built from [`docs/`](docs/index.html)). Each sidebar tab opens one page with a soft transition. The pages are: an overview with a claims list, a viewer-style workbench (case series, heat-map viewport with zoom, pan, corner labels and auto-play), an evidence chat (sources with checkboxes and numbered citations; the answers are fixed templates over the retrieved evidence, no language model runs), a graph explorer you build by searching and expanding nodes, a threshold lab, a model-facts page and a limits page that includes the linear-probe, contradiction-check and graph spot-check caveats. Keyboard use: `Ctrl/Cmd+K` opens a jump palette, `←/→` or `j/k` change case, `1`-`4` switch tabs. It also has chart export as PNG, data downloads, a dark and a light theme and a QR code.
 
-A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small trained adapter improves its scores, a hand-built medical knowledge graph supplies background evidence, and a deterministic evidence-checking agent writes an explanation with its limits. Everything is evaluated on a held-out, patient-level test split.
+A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small trained adapter improves its scores, a hand-built medical knowledge graph supplies background information, and a deterministic evidence-checking agent writes an explanation with its limits. Everything is evaluated on a held-out, patient-level test split.
 
 | Part | Content | Member |
 |---|---|---|
@@ -12,7 +12,20 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 | 2 | Graph-RAG retrieval and agent | Md Fahim |
 | 3 | Explanation, ablation, evaluation | Md Imamul Hasan |
 
-## Headline results (test split, 202 images, patients disjoint from training)
+## New: the second system (24 December 2026)
+
+After the course presentation we audited our own results and built a second system. Everything is in [`v2/`](v2/README.md). The full report is in [`report/`](report/Final_Report_public.pdf).
+
+| Macro AUC over five findings | CheXpert test (202 images) | NIH test list (25,596) | Indiana University (3,818) |
+|---|---|---|---|
+| Zero-shot MedCLIP | 0.743 | 0.678 | 0.764 |
+| First system (adapter) | 0.856 | 0.787 | 0.921 |
+| Second system, CheXpert training | **0.887** | **0.811** | 0.932 |
+| Second system, two-hospital version | 0.886 | 0.823 (not an outside test) | **0.935** |
+
+**Correction.** The retrieval gain below (MRR 0.319 to 0.388) does not hold against simple controls: a fixed list that ignores the image reaches 0.386. We do not claim it any more. See the [audit](v2/results_notes/Retrieval_Audit_and_PreDeclared_Plan.md).
+
+## First system: headline results (test split, 202 images, patients disjoint from training)
 
 | Measure | Frozen baseline | With adapter |
 |---|---|---|
@@ -66,7 +79,8 @@ src/             code (every function has a short docstring and simple comments)
 results/         verified metrics, bootstrap CIs, predictions, qualitative cases
 handover/        small Part 1 artefacts: knowledge graph, prompts, baseline AUCs
 kaggle/          how to set up the Kaggle dataset and notebook
-report/          course report template (the final report and slides contain CheXpert X-ray figures, so they are shared by the team outside this public repository)
+report/          final report, public copy (no X-ray images, no student numbers), and the course template
+v2/              the second system: Python package, plans, results, figures, Kaggle notebooks
 ```
 
 ## Reproduce
@@ -80,4 +94,4 @@ Code is MIT ([LICENSE](LICENSE)). CheXpert (Stanford ML Group) and CheXpert Plus
 
 ## Citation notes
 
-Irvin et al., CheXpert (AAAI 2019); Wang et al., MedCLIP (EMNLP 2022); Chambon et al., CheXpert Plus (2024).
+Irvin et al., CheXpert (AAAI 2019); Wang et al., MedCLIP (EMNLP 2022); Chambon et al., CheXpert Plus (2024); Pérez-García et al., RAD-DINO (Nature Machine Intelligence 2025); Wang et al., ChestX-ray8 (CVPR 2017); Demner-Fushman et al., Open-I (JAMIA 2016).
