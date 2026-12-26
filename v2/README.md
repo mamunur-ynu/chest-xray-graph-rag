@@ -11,7 +11,7 @@ Two frozen encoders (MedCLIP, RAD-DINO), small linear heads taught by labels and
 
 ## What did not work
 - The first retrieval gain did not survive an audit (`results_notes/Retrieval_Audit_and_PreDeclared_Plan.md`).
-- The knowledge graph is still not shown to help. AP images stay weaker than PA images. The word rule for Edema is too generous.
+- The knowledge graph is still not shown to help. AP images stay weaker than PA images. The word rule for Edema was too generous; a stricter rule is now an option and does not change the results (`results_notes/Results_U10_Final_Audit.md`). The model is weaker on images with tubes and other devices.
 
 ## Folders
 | Folder | Content |

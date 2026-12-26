@@ -7,7 +7,7 @@ Author: Md Mamunur Rashid Mamun, Yunnan University
 
 | File | Content |
 |---|---|
-| splits.csv | all images used, with split (train / val / test), patient and the 14 CheXpert labels (0/1) |
+| splits.csv | not in this repository: it lists CheXpert patient numbers and labels, which come under the CheXpert licence |
 | image_embeddings.npz | paths, split, embeddings [N, 512] (chosen setting), embeddings_no_clahe, embeddings_clahe, use_clahe, zero_shot_scores [N, 5], score_method, scores for every setting, class_names, labels |
 | baseline_zero_shot_auc.csv | baseline zero-shot AUC per class for every scoring method, with and without CLAHE |
 | reports.csv | CheXpert Plus reports, one row per study: study, patient, findings, impression |

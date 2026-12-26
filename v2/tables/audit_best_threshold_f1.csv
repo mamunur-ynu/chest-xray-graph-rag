@@ -1,0 +1,11 @@
+model,finding,best_f1_on_test
+frozen MedCLIP,Atelectasis,0.7721518987341772
+frozen MedCLIP,Cardiomegaly,0.5019011406844106
+frozen MedCLIP,Consolidation,0.6410256410256411
+frozen MedCLIP,Edema,0.4444444444444444
+frozen MedCLIP,Pleural Effusion,0.6712328767123288
+adapter,Atelectasis,0.7340425531914894
+adapter,Cardiomegaly,0.6580645161290323
+adapter,Consolidation,0.6105263157894737
+adapter,Edema,0.7010309278350515
+adapter,Pleural Effusion,0.7547169811320755

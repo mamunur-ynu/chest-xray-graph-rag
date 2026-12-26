@@ -23,6 +23,10 @@ NEG_INSIDE = re.compile(r"\b(?:not|no|never|without)\b")          # "the heart i
 DOUBT = re.compile(r"\b(?:possib\w+|may|might|could|versus|vs|question\w*|suspicious|cannot be excluded|not excluded|cannot exclude|potential\w*|suggest\w*|concern\w*|differential|either|probabl\w+|likely)\b")
 # Diseases for which a sentence with a doubt word is skipped (chosen on 324 labelled training images).
 SKIP_DOUBT = {"Cardiomegaly", "Consolidation", "Pleural Effusion", "Pneumonia", "Pneumothorax", "Pleural Other"}
+# Stricter Edema rule (version 1.3): only the word "edema", without "vascular congestion" or "heart failure".
+# On the Indiana reports it raises precision from 0.42 to 0.56 and keeps recall 1.00. The tested model was taught with the
+# rule in RULES, so that one stays the default. Swapping them changes the macro AUC by less than 0.0002.
+EDEMA_STRICT = re.compile(r"edema")
 _COMPILED = {d: re.compile(p) for d, p in RULES.items()}
 
 
@@ -33,18 +37,19 @@ def sentences(text):
     return [p.strip() for p in parts if len(p.strip()) > 3]
 
 
-def affirming_sentence(sents, disease):
+def affirming_sentence(sents, disease, strict_edema=False):
     """First sentence that states the disease is present, or None."""
+    pattern = EDEMA_STRICT if strict_edema and disease == "Edema" else _COMPILED[disease]
     for s in sents:
         if disease in SKIP_DOUBT and DOUBT.search(s):
             continue
-        for m in _COMPILED[disease].finditer(s):
+        for m in pattern.finditer(s):
             if not NEG_INSIDE.search(m.group()) and not NEG_BEFORE.search(s[:m.start()]) and not NEG_AFTER.search(s[m.end():]):
                 return s
     return None
 
 
-def read_report(findings, impression=""):
+def read_report(findings, impression="", strict_edema=False):
     """0/1 vector over the 12 diseases."""
     sents = sentences(f"{findings} . {impression}")
-    return np.array([affirming_sentence(sents, d) is not None for d in TWELVE], dtype=np.int8)
+    return np.array([affirming_sentence(sents, d, strict_edema) is not None for d in TWELVE], dtype=np.int8)

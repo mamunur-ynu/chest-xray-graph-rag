@@ -10,3 +10,4 @@ reports.csv
 *.pt
 web/data/data.full.json
 /data/
+handover/splits.csv

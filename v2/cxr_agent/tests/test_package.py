@@ -191,3 +191,13 @@ def test_few_labels_start_from_the_source_hospital():
     low, high, a, b = limits_from_prior(y[:200], s[:200], slope, np.array([-1.0]), unlabelled=s)
     assert b[0] < -2.2                                          # labels correct a wrong starting point
     assert (s[y == 1] >= low[0]).mean() > .9 and y[s >= high[0]].mean() > .55
+
+
+def test_strict_edema_rule():
+    from cxragent.reports import read_report
+    from cxragent import TWELVE
+    j = TWELVE.index("Edema")
+    assert read_report("Mild vascular congestion.")[j] == 1
+    assert read_report("Mild vascular congestion.", strict_edema=True)[j] == 0
+    assert read_report("Mild pulmonary edema.", strict_edema=True)[j] == 1
+    assert read_report("No pulmonary edema.", strict_edema=True)[j] == 0

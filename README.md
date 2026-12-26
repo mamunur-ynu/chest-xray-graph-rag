@@ -14,7 +14,7 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 ## New: the second system (24 December 2026)
 
-After the course presentation we audited our own results and built a second system. Everything is in [`v2/`](v2/README.md). The full report (updated 25 December 2026) is in [`report/`](report/Final_Report_public.pdf); its Section 1.5 lists what changed after the presentation.
+After the course presentation we audited our own results and built a second system. Everything is in [`v2/`](v2/README.md). The full report (updated 27 December 2026) is in [`report/`](report/Final_Report_public.pdf); its Section 1.5 lists what changed after the presentation.
 
 | Macro AUC over five findings | CheXpert test (202 images) | NIH test list (25,596) | Indiana University (3,818) |
 |---|---|---|---|
