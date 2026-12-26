@@ -8,13 +8,13 @@ A frozen medical vision-language model (MedCLIP) reads a chest X-ray, a small tr
 
 | Part | Content | Member |
 |---|---|---|
-| 1 | CheXpert subset, frozen MedCLIP, CLAHE, Grad-CAM, 46-node knowledge graph, embeddings, handover export | Md Mamunur Rashid Mamun |
+| 1 | CheXpert subset, frozen MedCLIP, CLAHE, Grad-CAM, 46-node knowledge graph, embeddings, handover export | Md Mamunur Rashid Mamun (team leader) |
 | 2 | Graph-RAG retrieval and agent | Md Fahim |
 | 3 | Explanation, ablation, evaluation | Md Imamul Hasan |
 
 ## New: the second system (24 December 2026)
 
-After the course presentation we audited our own results and built a second system. Everything is in [`v2/`](v2/README.md). The full report is in [`report/`](report/Final_Report_public.pdf).
+After the course presentation we audited our own results and built a second system. Everything is in [`v2/`](v2/README.md). The full report (updated 25 December 2026) is in [`report/`](report/Final_Report_public.pdf); its Section 1.5 lists what changed after the presentation.
 
 | Macro AUC over five findings | CheXpert test (202 images) | NIH test list (25,596) | Indiana University (3,818) |
 |---|---|---|---|
@@ -67,7 +67,7 @@ A label-randomisation check (shuffle test labels, rerun everything) leaves every
 ```
 docs/            GitHub Pages site (public build, no X-ray pixels)
 web/             site template, data and build script (python web/build_site.py); web/tools/add_extras.py adds the Part 4 numbers to the site data from results/
-notebooks/       Chest_XRay_GraphRAG_Final_Team.ipynb (run this one); extra/ has the GPU full rerun
+notebooks/       Team_Notebook_with_Part5.ipynb (the full notebook with outputs); Chest_XRay_GraphRAG_Final_Team.ipynb (run this one); extra/ has the GPU full rerun
 src/             code (every function has a short docstring and simple comments)
                    pipeline.py              Part 2 + Part 3: adapter, graph, agent, metrics (reference copy of the notebook code)
                    cache_loader.py          loads the Part 1 files
@@ -87,6 +87,8 @@ v2/              the second system: Python package, plans, results, figures, Kag
 
 1. Verified Kaggle run: [team notebook](https://www.kaggle.com/code/fahimm2882/deep-learning) (private, ask for access). To recreate it, follow [`kaggle/README.md`](kaggle/README.md): upload the Part 1 cache as a **private** Kaggle Dataset, attach it to the notebook, Run All. CPU is enough (about 8 to 9 minutes).
 2. Rebuild the site locally: `python web/build_site.py`, then open `docs/index.html`. Run `python web/tools/check_numbers.py` to confirm every number on the site matches `results/` (the deploy workflow runs this check too).
+
+3. Check the main numbers without any private data: `python check_results.py` (plain Python, no packages).
 
 ## Data and licences
 
