@@ -37,7 +37,7 @@ After the course presentation we audited our own results and built a second syst
 |---|---|---|---|---|
 | Graph retrieval | 0.319 | 0.307 | 0.078 | 0.414 |
 | Agent evidence reranking | **0.388** | 0.352 | 0.172 | 0.469 |
-| Paired gain, 95% patient-bootstrap interval | +0.069 (0.027 to 0.113) | | +0.094 (0.031 to 0.156) | +0.055 (-0.008 to 0.117, includes 0) |
+| Paired gain, 95% patient-bootstrap interval | +0.069 (0.026 to 0.113) | | +0.094 (0.031 to 0.156) | +0.055 (-0.008 to 0.117, includes 0) |
 
 The retrieval gain is clear for MRR and Hit@1 and not for Hit@3 or Hit@5 (Hit@5: +0.008, -0.039 to 0.055). MRR was the main metric; the test was added after the first results (post hoc), no multiple-testing correction. Files: `results/retrieval_paired_stats_kaggle_v20.csv`, `results/part4b_kaggle_v20_printed.md`, code `src/extra_retrieval_stats.py`.
 
