@@ -26,3 +26,9 @@ Weights between the present two-hospital score and the new score: grid 0 to 1 in
 
 The NIH test list, the CheXpert test set and Indiana were used in earlier analyses. They are no longer untouched.
 A result that shows no gain will be reported as such.
+
+## Added on 27 December, 02:50, after part B was run with the PRESENT model (no result of the new model was known)
+- Present model, limits from the same list: 40% answered (training-list limits: 29%), 4.9% of the positives called absent, 2.4% of the answers wrong.
+- But the promise holds only on average. For PA images 11% of the positives (mean over findings) are called absent, for AP images 4%.
+- So the final test also reports one limit per view (AP and PA apart), with 3,000 and 6,000 local images. Present model: 32% and 34% answered, and the promise holds in both groups (5% and 3 to 4%).
+- Both rules will be reported for the new model, with the numbers per view next to the 40%.
