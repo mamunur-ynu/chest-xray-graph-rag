@@ -40,6 +40,21 @@ def limits_for_site(y, s, miss=.05, present_probability=.6):
     return low, np.maximum(high, low), a, b
 
 
+def limits_by_group(y, s, group, miss=.05, present_probability=.6):
+    """The final rule, set apart for each group of images, for example AP and PA views.
+    One limit for all images keeps the promise only on average: at NIH it missed 11% of the positives on PA images and 4% on AP images.
+    Returns {group name: (low, high)}. A finding with too few local positives in a group is never called absent there."""
+    group = np.asarray(group)
+    return {g: limits_for_site(y[group == g], s[group == g], miss, present_probability)[:2] for g in np.unique(group)}
+
+
+def limits_for_rows(limits, group, n):
+    """One row of limits per image, ready for decide(). An unknown group gets limits that always refer."""
+    refer = (np.full(n, -np.inf), np.full(n, np.inf))
+    rows = [limits.get(g, refer) for g in group]
+    return np.array([r[0] for r in rows]).reshape(-1, n), np.array([r[1] for r in rows]).reshape(-1, n)
+
+
 def limits_from_prior(y, s, slope, intercept, miss=.05, present_probability=.6, unlabelled=None, pull=(.3, 1.0)):
     """The rule for a new hospital with FEW labelled images (0 to about 1,000).
     slope, intercept: calibration of the source hospital, the starting point. Local labels only correct it; `pull` is how far

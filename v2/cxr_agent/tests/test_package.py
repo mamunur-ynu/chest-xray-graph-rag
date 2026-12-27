@@ -201,3 +201,22 @@ def test_strict_edema_rule():
     assert read_report("Mild vascular congestion.", strict_edema=True)[j] == 0
     assert read_report("Mild pulmonary edema.", strict_edema=True)[j] == 1
     assert read_report("No pulmonary edema.", strict_edema=True)[j] == 0
+
+
+def test_limits_by_group_keep_the_promise_in_each_group():
+    import numpy as np
+    from cxragent.agent import decide
+    from cxragent.calibrate import limits_by_group, limits_for_rows, limits_for_site
+    g = np.random.default_rng(0)
+    n = 20000
+    view = np.where(g.random(n) < .5, "AP", "PA")
+    y = (g.random((n, 2)) < np.where(view == "AP", .3, .1)[:, None]).astype(int)
+    s = g.normal(size=(n, 2)) + 1.5 * y + np.where(view == "AP", 1., 0.)[:, None]      # sicker AP patients get higher scores
+    a, b = slice(0, n // 2), slice(n // 2, n)
+    missed = lambda d, v: (d[view[b] == v] == -1)[y[b][view[b] == v] == 1].mean()
+    low, high = limits_for_rows(limits_by_group(y[a], s[a], view[a]), view[b], 2)
+    one = limits_for_site(y[a], s[a])
+    assert max(missed(decide(s[b], low, high), v) for v in ("AP", "PA")) < .07
+    assert missed(decide(s[b], one[0], one[1]), "PA") > .07
+    low, high = limits_for_rows({}, ["LL"], 2)
+    assert (decide(s[:1], low, high) == 0).all()

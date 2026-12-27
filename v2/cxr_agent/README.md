@@ -30,7 +30,7 @@ H, F, U and V are the private data folders, A is the old adapter file. They are 
 | `cxragent/baseline.py` | zero-shot MedCLIP and the old adapter, for comparison |
 | `cxragent/system.py` | puts the model together, save and load |
 | `cxragent/metrics.py` | AUC, average precision, calibration, patient bootstrap |
-| `cxragent/calibrate.py` | sets the limits for a new hospital |
+| `cxragent/calibrate.py` | sets the limits for a new hospital, also apart for AP and PA images (`limits_by_group`) |
 | `cxragent/locate.py` | where the finding is |
 | `cxragent/encode.py` | image to features |
 | `MODEL_CARD.md` | results, limits, data, what not to claim |

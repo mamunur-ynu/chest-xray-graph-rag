@@ -6,7 +6,7 @@ Two frozen encoders (MedCLIP, RAD-DINO), small linear heads taught by labels and
 ## Main results
 - Outside test at Indiana University, 3,818 images, never used before: macro AUC **0.935** (95% interval 0.923 to 0.946), first adapter 0.921.
 - CheXpert test 0.887 (first adapter 0.856). NIH test list, 25,596 images, 0.811 (0.787).
-- With limits set on 3,000 local images, wrong answers at NIH fall from 9.8% to 2.4%. The price: only 30% of the questions are answered.
+- With limits set on 3,000 local images, wrong answers at NIH fall from 9.8% to 2.4%. The price: only 30% of the questions are answered. With separate limits for AP and PA images (6,000 local images) it answers 34%, and the promise of at most 5% missed findings holds on average in both groups (`results_notes/Results_U11_Limits_per_View.md`).
 - Maps taught by radiologists' boxes hit the right place in 54% (Atelectasis) and 64% (Pleural Effusion) of images, before 24% and 28%.
 
 ## What did not work
@@ -18,7 +18,7 @@ Two frozen encoders (MedCLIP, RAD-DINO), small linear heads taught by labels and
 |---|---|
 | `cxr_agent/` | Python package with tests, model card and result tables |
 | `plans/` | plans written before the tests; parts added later are marked |
-| `results_notes/` | one note per step, U1 to U9, also the negative results |
+| `results_notes/` | one note per step, U1 to U11, also the negative results |
 | `tables/`, `figures/` | result tables and figures |
 | `notebooks/` | Kaggle notebooks that make the features and train the whole networks |
 | `analysis/` | analysis scripts as they were run (paths point to our working machine) |

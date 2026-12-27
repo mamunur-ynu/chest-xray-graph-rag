@@ -8,3 +8,5 @@ Ready for the report later. The report itself has not been changed.
 **fig_feature_map.png.** The adapter hardly changes how images group by finding. t-SNE of 977 validation images before and after the adapter; orange marks images with the finding. The neighbour AUC uses the 15 nearest images of other patients in the full feature space (mean 0.754 before, 0.756 after). t-SNE distances and shapes have no direct meaning.
 
 **fig_learning_curves.png.** Pre-trained networks reach their best validation AUC early; the small CNN trained from zero is still low after 15 epochs. Three seeds per network at the learning rate chosen on validation. Dots mark the kept epoch.
+
+**fig_view_limits.png.** Limits for AP and PA images. (a) Positive findings called absent with one limit for all images or one for each view (6,000 local images, promise 5%). (b) Questions answered when more misses are allowed, one limit for each view. Mean of 20 random halves of the NIH test patients; bars show one standard deviation.

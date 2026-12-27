@@ -36,6 +36,8 @@ On the CheXpert test its AUC is 0.886. NIH is not an outside test for this versi
 
 A new hospital needs local labelled images: 100 to 1,000 with `limits_from_prior`, about 3,000 or more with `limits_for_site` (`cxragent/calibrate.py`). Without local labels, up to 20% of the answers were wrong (NIH).
 
+**Set the limits for AP and PA images apart** (`limits_by_group`, new in 1.4). One limit for all images keeps the promise of 5% only on average: with limits from 3,000 images of the NIH test list, 11% of the positives on PA images were called absent. With one limit per view and 6,000 images it was 4.8% (AP) and 3.9% (PA), and 33.8% of the questions were answered. Mean of 20 random halves of the patients. This was found on the NIH test list itself, so it still needs a test elsewhere. The limits stored in the model file are the older ones, one per finding.
+
 Location (`locator.npz`): shown only when the map is sure. Such a point lay in the radiologist's box in 69% of Atelectasis and 80% of Pleural Effusion images (tested where the finding is present). No location for Consolidation and Edema (no boxes to learn from).
 
 ## Known weaknesses of the final model with its CheXpert limits
