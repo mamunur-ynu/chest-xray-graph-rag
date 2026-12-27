@@ -21,7 +21,8 @@ After the course presentation we audited our own results and built a second syst
 | Zero-shot MedCLIP | 0.743 | 0.678 | 0.764 |
 | First system (adapter) | 0.856 | 0.787 | 0.921 |
 | Second system, CheXpert training | **0.887** | **0.811** | 0.932 |
-| Second system, two-hospital version | 0.886 | 0.823 (not an outside test) | **0.935** |
+| Second system, two-hospital version | 0.886 | 0.823 (not an outside test) | 0.935 |
+| **Last step: with a whole network (EVA-X) trained on NIH and CheXpert images** | 0.891 | 0.839 (not an outside test) | **0.943** |
 
 **Correction.** The retrieval gain below (MRR 0.319 to 0.388) does not hold against simple controls: a fixed list that ignores the image reaches 0.386. We do not claim it any more. See the [audit](v2/results_notes/Retrieval_Audit_and_PreDeclared_Plan.md).
 
