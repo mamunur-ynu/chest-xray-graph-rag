@@ -1,12 +1,12 @@
 """U11 analysis, exactly as in Plan_U11_Finetune_and_Answer_More.md. Usage: analysis.py <folder with pred_*.npz and u11_rows.csv> <output folder>"""
-import sys, glob, os; sys.path.insert(0, '/home/claude/cxr_agent')
+import sys, glob, os; H = os.environ.get('U11', '/home/claude/exp/u11'); sys.path.insert(0, os.environ.get('U11', '/home/claude/cxr_agent'))
 import numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score
 from cxragent import FIVE
-from cxragent.calibrate import limits_for_site
+from cxragent.calibrate import limits_for_site, limits_by_group, limits_for_rows
 from cxragent.agent import decide, decision_quality
 from cxragent.metrics import macro_auc, patient_bootstrap
-D, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); o = np.load('/home/claude/exp/u11/old_scores.npz', allow_pickle=False); NB = 2000 if 'quick' not in sys.argv else 50
+D, OUT = sys.argv[1], sys.argv[2]; os.makedirs(OUT, exist_ok=True); o = np.load(f'{H}/old_scores.npz', allow_pickle=False); NB = 2000 if 'quick' not in sys.argv else 50
 R = pd.read_csv(f'{D}/u11_rows.csv', dtype=dict(patient=str, key=str)); NI, CI = [0, 1, 2, 3, 4], [14 + i for i in (8, 2, 6, 5, 10)]
 def rows(src, keys):
     m = pd.Series(np.flatnonzero(R.src == src), index=R.key[R.src == src]); assert m.index.is_unique; return m.loc[keys].to_numpy()
@@ -32,8 +32,8 @@ def test(name, y, p, a, b, c):
 Y, P, V = o['YT'], o['PT'], o['VT']
 for n, k in (('NIH, AP view (PRIMARY A)', V == 'AP'), ('NIH, PA view', V == 'PA'), ('NIH, all', V != '')): test(n, Y[k], P[k], sTo[k], sTn[k], sT[k])
 test('CheXpert test', o['Yt'], o['pt'], old(o['chex_test']), new[ct], mix(o['chex_test'], ct))
-if os.path.exists('/home/claude/exp/u11/indiana_old.npz'):
-    q = np.load('/home/claude/exp/u11/indiana_old.npz'); i = rows(2, q['key']); test('Indiana', q['Y'], q['patient'], old(q['s']), new[i], mix(q['s'], i))
+if os.path.exists(f'{H}/indiana_old.npz'):
+    q = np.load(f'{H}/indiana_old.npz'); i = rows(2, q['key']); test('Indiana', q['Y'], q['patient'], old(q['s']), new[i], mix(q['s'], i))
 T = pd.DataFrame(T); T.to_csv(f'{OUT}/u11_auc.csv', index=False); print(T.round(4).to_string(index=False))
 # ---- answering
 def qual(y, d):
@@ -49,4 +49,17 @@ for t in range(20):
                 for vw in ('AP', 'PA'): k = V[e] == vw; r.update({f'{a}_{vw}': b for a, b in qual(Y[e][k], dd[k]).items() if a in ('answered', 'called_absent', 'wrong')})
                 A.append(r)
 A = pd.DataFrame(A); A.to_csv(f'{OUT}/u11_answers.csv', index=False); print(A.drop(columns='draw').groupby(['allowed', 'limits', 'model']).mean().round(3).to_string())
+# ---- one limit per view (added to the plan on 27 December, 02:50)
+B = []
+for t in range(20):
+    c = np.isin(P, np.random.default_rng(1000 + t).choice(up, len(up) // 2, replace=False)); e = ~c; jj = np.flatnonzero(c)
+    for mn, st_ in (('two-hospital', sTo), ('three encoders', sT)):
+        for n in (3000, 6000):
+            j = jj[draw(P[c], n, np.random.default_rng(t))]
+            for miss in ((.05,) if n == 3000 else (.025, .05, .075, .1, .15, .2)):
+                dd = decide(st_[e], *limits_for_rows(limits_by_group(Y[j], st_[j], V[j], miss), V[e], 5)); r = dict(draw=t, model=mn, n=n, allowed=miss, **qual(Y[e], dd))
+                for vw in ('AP', 'PA'): k = V[e] == vw; r.update({f'{a}_{vw}': b for a, b in qual(Y[e][k], dd[k]).items() if a in ('answered', 'called_absent', 'wrong')})
+                B.append(r)
+B = pd.DataFrame(B); B.to_csv(f'{OUT}/u11_answers_per_view.csv', index=False); print(B.drop(columns='draw').groupby(['n', 'allowed', 'model']).mean().round(3).to_string())
+q = B[(B.n == 6000) & (B.allowed == .05)].pivot(index='draw', columns='model', values='answered'); print('answered, three encoders minus two-hospital, 6,000 images per view rule: mean', round((q['three encoders'] - q['two-hospital']).mean(), 4), 'higher in', int((q['three encoders'] > q['two-hospital']).sum()), 'of 20')
 np.savez(f'{OUT}/u11_scores_private.npz', sT=sT, new=new, w=w, mu=mu, sd=sd); print('OK')

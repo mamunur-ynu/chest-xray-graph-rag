@@ -44,6 +44,7 @@ Location (`locator.npz`): shown only when the map is sure. Such a point lay in t
 - The 95% sensitivity target is missed on new data, clearly on NIH (0.877). About 1 in 8 positive findings there is called absent.
 - At the balanced threshold it finds only 52% of Cardiomegaly on the CheXpert test.
 - Probabilities do not transfer: too low on CheXpert test by 0.076, too high on NIH by 0.087. They must be recalibrated at each hospital.
+- A later step (whole EVA-X network, `../results_notes/Results_U11_Limits_per_View.md`) reaches 0.806 on AP views; it is not in this package.
 - Weaker on AP views (0.773) than PA views (0.829), and in patients of 65 and older (0.793). Version 1.1: 0.786, 0.839, 0.804.
 - The old heat maps showed the right place only for the heart. They are replaced by the locator above, which shows a place only when it is sure.
 - The knowledge graph and extra agent signals did not help and are not in the model.
