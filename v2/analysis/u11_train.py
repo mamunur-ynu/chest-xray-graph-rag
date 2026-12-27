@@ -2,7 +2,7 @@
 import sys, time, math, copy, numpy as np, pandas as pd, torch, torch.nn.functional as F
 from sklearn.metrics import roc_auc_score
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
-from eva_x import EVA_X, checkpoint_filter_fn
+from eva_x import EVA_X, checkpoint_filter_fn, load_weights
 size, seed, epochs, weights, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], sys.argv[5]; D = sys.argv[6] if len(sys.argv) > 6 else "/tmp/u11"
 dev = "cuda" if torch.cuda.is_available() else "cpu"; torch.manual_seed(seed); np.random.seed(seed); T0 = time.time(); IMG = 256
 NI, CI = [0, 1, 2, 3, 4], [14 + i for i in (8, 2, 6, 5, 10)]       # the five findings in the NIH block and in the CheXpert block
@@ -12,7 +12,7 @@ kw = dict(img_size=IMG, patch_size=16, mlp_ratio=4 * 2 / 3, swiglu_mlp=True, use
 kw.update(dict(S=dict(embed_dim=384, depth=12, num_heads=6), B=dict(embed_dim=768, depth=12, num_heads=12, qkv_fused=False, scale_mlp=True))[size])
 net = EVA_X(**kw)
 if weights != "none":
-    sd = checkpoint_filter_fn(torch.load(weights, map_location="cpu", weights_only=True), net); msg = net.load_state_dict(sd, strict=False); print("missing", msg.missing_keys, "unexpected", msg.unexpected_keys, flush=True)
+    sd = checkpoint_filter_fn(load_weights(weights), net); msg = net.load_state_dict(sd, strict=False); print("missing", msg.missing_keys, "unexpected", msg.unexpected_keys, flush=True)
     assert not msg.unexpected_keys and all(k.startswith(("head", "fc_norm")) for k in msg.missing_keys), "weights do not fit"
 torch.nn.init.trunc_normal_(net.head.weight, std=2e-5); torch.nn.init.zeros_(net.head.bias); net.to(dev); ema = copy.deepcopy(net).eval().requires_grad_(False)
 BS, ACC, LR, LD = (128, 1, 1.25e-4, .55) if size == "S" else (64, 2, 1.25e-4, .65)      # peak 2.5e-4 for a batch of 256
